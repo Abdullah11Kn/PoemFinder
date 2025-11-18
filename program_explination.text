@@ -1,0 +1,197 @@
+
+> **PROJECT OVERVIEW**
+> I am building an AI-powered Arabic poetry assistant.
+> The system:
+>
+> * Takes a user message (usually in Arabic, sometimes mixed Arabic/English) describing feelings, a situation, or a story.
+> * Uses AI to **analyze the feelings** and convert them into structured JSON.
+> * Uses that JSON to **search a large corpus of *existing* Arabic poems** (classical + modern) using embeddings + vector search (FAISS/Chroma/etc.).
+> * **Never generates new poems**. It only retrieves real poems from the dataset.
+> * Optionally uses an LLM to explain why a chosen poem matches the user’s feelings and to explain difficult words.
+>
+> The part I want to design now is the **“Feelings / Query Understanding JSON”** that will be produced by an LLM (ALLaM-7B-Instruct) and consumed by my search pipeline.
+>
+> ---
+>
+> **CORE CONSTRAINTS**
+>
+> 1. **No poem generation**
+>
+>    * The LLM must *never* invent verses.
+>    * It should only analyze the user’s feelings and output structured data (JSON) to help select a poem.
+> 2. **Main language**
+>
+>    * User messages are mostly in **Arabic** (including dialect), sometimes mixed with English.
+>    * The JSON field names and values (except where noted) should be in **Arabic**, because the search is over Arabic poems.
+> 3. **Local, low-cost**
+>
+>    * I run ALLaM locally on an RTX 3080, so there is **no API cost constraint**, but I still want the JSON to be compact and consistent.
+> 4. **“Infinite” poems**
+>
+>    * I will continuously add new poems to the poetry corpus.
+>    * The JSON design must not assume a small, fixed set of poems; it should describe *feelings and preferences* in a generic way so it works with any future corpus.
+>
+> ---
+>
+> **FUNCTIONAL GOAL OF THE JSON**
+>
+> The JSON produced by the LLM will be used to:
+>
+> 1. Build **embedding queries** (natural-language descriptions, keyword lists) for semantic search.
+> 2. Apply **filters** (e.g., prefer classical vs modern style, short vs long, etc.).
+> 3. Provide context for a **re-ranking step** where the LLM chooses the best poem among search candidates.
+> 4. Optionally control how detailed the explanation should be for the user.
+>
+> Think of it as:
+>
+> > “A structured description of the user’s emotional state + preferences that guides retrieval and explanation.”
+>
+> ---
+>
+> **FIELDS I DEFINITELY WANT IN THE JSON**
+>
+> Please design a JSON object (not an array) that includes at least the following fields, with these *intents*:
+>
+> 1. `emotions` (array of strings, Arabic)
+>
+>    * Main feelings extracted from the user’s text, e.g.:
+>
+>      * `"حب"`, `"شوق"`, `"حنين"`, `"سعادة"`, `"حزن"`, `"وحدة"`, `"غيرة"`, `"خوف"`, `"أمل"`, `"فخر"`, etc.
+>    * Should be **high level**, not super-specific sentences.
+> 2. `intensity` (integer 1–5)
+>
+>    * 1 = very calm, light emotion
+>      5 = extremely intense, overwhelming emotion
+>    * Used to decide between gentle vs dramatic poems.
+> 3. `tone` (string, Arabic)
+>
+>    * The “vibe” / tone of the desired poem: e.g.
+>
+>      * `"رومانسي"`, `"حزين"`, `"متفائل"`, `"ساخر"`, `"تأملي"`, `"حماسي"`, `"ملهم"`.
+> 4. `relationship_stage` (string, Arabic)
+>
+>    * Helps capture the story context, for example:
+>
+>      * `"بداية حب"`
+>      * `"حب من طرف واحد"`
+>      * `"شوق بعد غياب"`
+>      * `"فراق"`
+>      * `"حب سري"`
+>      * `"حب قديم"`
+>      * `"غير محدد"` if unclear.
+> 5. `preferred_style` (string, Arabic)
+>
+>    * Preference for poem style / era / feel:
+>
+>      * `"كلاسيكي"` (traditional / old)
+>      * `"حديث"` (modern)
+>      * `"قصير"`
+>      * `"طويل"`
+>      * `"أيّهما"`
+>      * `"غير محدد"` if user doesn’t care.
+> 6. `keywords` (array of strings, Arabic)
+>
+>    * A bag of important words to use for **keyword / BM25 search**.
+>    * Can be directly taken from or inferred from the user’s text.
+>    * Examples: `"قلب"`, `"سهر"`, `"ليل"`, `"دموع"`, `"فراق"`, `"حنين"`, `"لقاء"`, `"وعد"`, etc.
+> 7. `name_mentioned` (string or null)
+>
+>    * If the user mentions a person’s name (e.g. “لينا”), put that name as a plain string.
+>    * Otherwise use `null`.
+>    * This is just for context and narration; I don’t expect poems to match the exact name.
+> 8. `sentiment_polarity` (string, Arabic)
+>
+>    * Overall sentiment label:
+>
+>      * `"إيجابي"`
+>      * `"سلبي"`
+>      * `"مختلط"`
+>      * `"محايد"`.
+> 9. `length_preference` (string, Arabic)
+>
+>    * Desired poem length if implied by the user:
+>
+>      * `"قصيرة"`
+>      * `"متوسطة"`
+>      * `"طويلة"`
+>      * `"غير محدد"`.
+> 10. `language_register` (string, Arabic)
+>
+>     * Preferred flavor of Arabic (if detectable):
+>
+>       * `"فصحى"`
+>       * `"عامية"`
+>       * `"مزيج"`
+>       * `"غير محدد"`.
+> 11. `nsfw` (boolean)
+>
+>     * `true` if the request is inappropriate (sexual / highly explicit / culturally unacceptable for general users).
+>     * `false` otherwise.
+>     * This allows me to block or adjust results if needed.
+> 12. `explanation_level` (string, Arabic)
+>
+>     * How detailed the explanation of the poem should be later:
+>
+>       * `"بسيط"`
+>       * `"متوسط"`
+>       * `"تفصيلي"`.
+>     * If the user explicitly asks for deep explanation, use `"تفصيلي"`. If unclear, choose `"متوسط"`.
+> 13. `confidence` (integer 1–5)
+>
+>     * How confident the model is about this analysis overall.
+>     * 1 = low confidence, 5 = very high confidence.
+> 14. `debug_notes` (string, optional)
+>
+>     * Optional free-text notes to help me debug / improve the system.
+>     * The main application will **ignore** this field.
+>     * This can include short comments like:
+>
+>       * `"المستخدم غامض، قد تكون هذه مشاعر فراق أو حنين"`
+>       * `"يبدو أن المستخدم يمزح، لكن اخترت نبرة رومانسي ساخر"`.
+>
+> You can also propose **additional fields** if you think they would practically help with:
+>
+> * poem selection,
+> * filtering,
+> * explanation,
+> * safety,
+>   as long as they are *clearly defined* and not overly specific to one dataset.
+>
+> ---
+>
+> **JSON FORMAT & VALIDATION REQUIREMENTS**
+>
+> Please design the JSON so that:
+>
+> 1. It is always a **single JSON object**, not an array.
+> 2. All fields have **clear type expectations** (string / number / boolean / array / null).
+> 3. If something is unknown, the model should use:
+>
+>    * `null` for unknown strings;
+>    * `[]` for empty lists;
+>    * `"غير محدد"` for “not specified” in some categorical fields;
+>    * a middle value (e.g., `3`) if it must choose an intensity but is unsure.
+> 4. There should be **no extra text** outside the JSON (no explanations, no “Here is the JSON:” prefix).
+> 5. Fields should be **mandatory** except `debug_notes` (which can be optional).
+> 6. You can assume that my application will use a JSON parser and may **validate** the result (e.g., using Pydantic or a JSON schema), so consistency is important.
+>
+> Following current best practices for structured LLM output, it is fine to:
+>
+> * Show a **JSON template** in the prompt;
+> * Provide one or two **few-shot examples** of user text → JSON;
+> * Use “prefilling” so the model starts its answer with `{` to encourage JSON-only output. ([DEV Community][1])
+>
+> ---
+>
+> **WHAT I WANT FROM YOU (THE AI)**
+>
+> 1. Refine / improve this field list if needed.
+> 2. Output the final **JSON schema / description** in a clear way, with:
+>
+>    * field name,
+>    * type,
+>    * description,
+>    * allowed values (if categorical),
+>    * examples.
+> 3. Optionally: generate a **prompt template** that I can give to ALLaM so it reliably outputs JSON conforming to that schema.
+> 4. The final schema must stay **close to these requirements** but you’re allowed to improve naming / structure if that makes it more practical and robust.

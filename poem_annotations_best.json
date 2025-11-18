@@ -1,0 +1,2770 @@
+[
+  {
+    "poem_id": 1,
+    "era": "Pre_Islam",
+    "poem_title": "إيهاً جُدابُ سَيِّدَ الْأَعْرابِ",
+    "poet": "صَفِيَّة بنت ثَعْلَبَة الشَّيْبانِيَّة",
+    "poet_gender": "f",
+    "meter": "rajaz",
+    "sub_meter": "majzuu",
+    "bahr": "رجز",
+    "bahr_part": "مجزوء",
+    "rhyme": "baa",
+    "qafiyah": "ب",
+    "type_ar": "",
+    "type_en": "unspecified",
+    "link": "https://poetry.dctabudhabi.ae/#/poems/261793-%D8%A5%D9%8A%D9%87%D8%A7-%D8%AC%D8%AF%D8%A7%D8%A8-%D8%B3%D9%8A%D8%AF-%D8%A7%D9%84%D8%A3%D8%B9%D8%B1%D8%A7%D8%A8",
+    "sample_verses": [
+      {
+        "first_hemistich": "إيها جداب سيد الأعراب",
+        "second_hemistich": "يا معدن الطعان والضراب"
+      },
+      {
+        "first_hemistich": "يا طيب الأحساب والأنساب",
+        "second_hemistich": "قم لي مقام سيدي شهاب"
+      },
+      {
+        "first_hemistich": "بالعزم والحزم وبالعذاب",
+        "second_hemistich": "شمر وقم يا ويك في النقاب"
+      },
+      {
+        "first_hemistich": "قد حل ديني واقتضى حسابي",
+        "second_hemistich": ""
+      }
+    ],
+    "analysis_template": {
+      "query_summary": "مستخدم يريد قصيدة عربية كلاسيكية تحمل معاني العزة والفخر بالنسب والذات.",
+      "situation_context": "يريد مقطعاً عربيًا فصيحاً يحفّز السامعين على الثبات والاعتزاز.",
+      "emotions": [
+        "فخر",
+        "عزة",
+        "أمل"
+      ],
+      "intensity": 3,
+      "tone": "حماسي",
+      "relationship_stage": "غير محدد",
+      "preferred_style": "كلاسيكي قديم",
+      "poetic_form": "شعر عمودي",
+      "preferred_bahr": "رجز",
+      "preferred_bahr_subtype": "مجزوء",
+      "preferred_rhyme_letter": "ب",
+      "poem_categories": [
+        "قصائد عامه"
+      ],
+      "keywords": [
+        "إيها",
+        "جداب",
+        "سيد",
+        "الأعراب",
+        "معدن",
+        "الطعان",
+        "والضراب",
+        "طيب",
+        "الأحساب",
+        "والأنساب"
+      ],
+      "location_mentions": [],
+      "time_reference": "زمن ممتد",
+      "poetic_goal": "نصح وإرشاد",
+      "story_perspective": "أنا",
+      "audience_focus": "الجمهور العام",
+      "name_mentioned": null,
+      "sentiment_polarity": "محايد إيجابي",
+      "length_preference": "متوسطة",
+      "language_register": "فصحى كلاسيكية",
+      "regional_dialect": "فصحى",
+      "themes": [
+        "العدل والظلم",
+        "الفخر والاعتزاز"
+      ],
+      "avoid_topics": [],
+      "metaphor_density": "متوسط",
+      "rhyme_preference": "موحد (قافية واحدة)",
+      "pace": "سريع وحيوي",
+      "complexity_level": "معقد",
+      "era_preference": "جاهلي",
+      "poet_gender_preference": "أنثى",
+      "nsfw": false,
+      "explanation_level": "تفصيلي",
+      "embedding_prompt": "ابحث عن قصيدة بأسلوب كلاسيكي قديم من بحر رجز بقافية ب تحكي عن العدل والظلم، الفخر والاعتزاز وتعبر عن مشاعر فخر، عزة، أمل، تباهي بانسب، لتلبي هدف نصح وإرشاد.",
+      "confidence": 3,
+      "ambiguity_level": 3,
+      "context_clarity": 3,
+      "debug_notes": "المعطيات مبنية على بيانات التعريف والأبيات المختارة وقد تحتاج مراجعة بشرية."
+    }
+  },
+  {
+    "poem_id": 2,
+    "era": "Pre_Islam",
+    "poem_title": "إِنَّ الْجُنُودَ حَثُّها طِلابُها",
+    "poet": "صَفِيَّة بنت ثَعْلَبَة الشَّيْبانِيَّة",
+    "poet_gender": "f",
+    "meter": "rajaz",
+    "sub_meter": "majzuu",
+    "bahr": "رجز",
+    "bahr_part": "مجزوء",
+    "rhyme": "baa",
+    "qafiyah": "ب",
+    "type_ar": "",
+    "type_en": "unspecified",
+    "link": "https://poetry.dctabudhabi.ae/#/poems/261792-%D8%A5%D9%86-%D8%A7%D9%84%D8%AC%D9%86%D9%88%D8%AF-%D8%AD%D8%AB%D9%87%D8%A7-%D8%B7%D9%84%D8%A7%D8%A8%D9%87%D8%A7",
+    "sample_verses": [
+      {
+        "first_hemistich": "إن الجنود حثها طلابها",
+        "second_hemistich": "والأرقميون فذا شهابها"
+      },
+      {
+        "first_hemistich": "مقدامها طعانها ضرابها",
+        "second_hemistich": "زعيمها فارسها غلابها"
+      },
+      {
+        "first_hemistich": "متلافها مخلافها كتابها",
+        "second_hemistich": "وأنت من بعد الفتى ثقابها"
+      }
+    ],
+    "analysis_template": {
+      "query_summary": "مستخدم يريد قصيدة عربية كلاسيكية تحمل معاني العزة والإرشاد.",
+      "situation_context": "يريد مقطعاً عربيًا فصيحاً يحفّز السامعين على الثبات والاعتزاز.",
+      "emotions": [
+        "فخر",
+        "عزة",
+        "أمل"
+      ],
+      "intensity": 3,
+      "tone": "حماسي",
+      "relationship_stage": "غير محدد",
+      "preferred_style": "كلاسيكي قديم",
+      "poetic_form": "شعر عمودي",
+      "preferred_bahr": "رجز",
+      "preferred_bahr_subtype": "مجزوء",
+      "preferred_rhyme_letter": "ب",
+      "poem_categories": [
+        "قصائد عامه"
+      ],
+      "keywords": [
+        "الجنود",
+        "حثها",
+        "طلابها",
+        "والأرقميون",
+        "فذا",
+        "شهابها",
+        "مقدامها",
+        "طعانها",
+        "ضرابها",
+        "زعيمها"
+      ],
+      "location_mentions": [],
+      "time_reference": "زمن ممتد",
+      "poetic_goal": "نصح وإرشاد",
+      "story_perspective": "أنا",
+      "audience_focus": "الجمهور العام",
+      "name_mentioned": null,
+      "sentiment_polarity": "محايد إيجابي",
+      "length_preference": "متوسطة",
+      "language_register": "فصحى كلاسيكية",
+      "regional_dialect": "فصحى",
+      "themes": [
+        "العدل والظلم",
+        "الفخر والاعتزاز"
+      ],
+      "avoid_topics": [],
+      "metaphor_density": "متوسط",
+      "rhyme_preference": "موحد (قافية واحدة)",
+      "pace": "سريع وحيوي",
+      "complexity_level": "معقد",
+      "era_preference": "جاهلي",
+      "poet_gender_preference": "أنثى",
+      "nsfw": false,
+      "explanation_level": "تفصيلي",
+      "embedding_prompt": "ابحث عن قصيدة بأسلوب كلاسيكي قديم من البحر رجز بقافية ب تحكي عن العدل والظلم، الفخر والاعتزاز وتعبر عن مشاعر فخر، عزة، أمل لتلبي هدف نصح وإرشاد.",
+      "confidence": 3,
+      "ambiguity_level": 3,
+      "context_clarity": 3,
+      "debug_notes": "المعطيات مبنية على بيانات التعريف والأبيات المختارة وقد تحتاج مراجعة بشرية."
+    }
+  },
+  {
+    "poem_id": 3,
+    "era": "Abbasid",
+    "poem_title": "لَيسَ مَن ماتَ فَاِستَراحَ بِميت",
+    "poet": "صالح بن عبد القدوس",
+    "poet_gender": "m",
+    "meter": "khafif",
+    "sub_meter": "complete",
+    "bahr": "خفيف",
+    "bahr_part": "تام",
+    "rhyme": "alif",
+    "qafiyah": "ا",
+    "type_ar": "قصائد رثاء",
+    "type_en": "elegy poems",
+    "link": "https://poetry.dctabudhabi.ae/#/poems/89700-%D9%84%D9%8A%D8%B3-%D9%85%D9%86-%D9%85%D8%A7%D8%AA-%D9%81%D8%A7%D8%B3%D8%AA%D8%B1%D8%A7%D8%AD-%D8%A8%D9%85%D9%8A%D8%AA",
+    "sample_verses": [
+      {
+        "first_hemistich": "ليس من مات فاستراح بميت",
+        "second_hemistich": "إنما الميت ميت الاحياء"
+      },
+      {
+        "first_hemistich": "ليس من مات فاستراح بميت",
+        "second_hemistich": "إنما الميت ميت الاحياء"
+      },
+      {
+        "first_hemistich": "ليس من مات فاستراح بميت",
+        "second_hemistich": "إنما الميت ميت الاحياء"
+      },
+      {
+        "first_hemistich": "إنما الميت من يعيش كئيبا",
+        "second_hemistich": "كاسفا باله قليل الرجاء"
+      }
+    ],
+    "analysis_template": {
+      "query_summary": "مستخدم يبحث عن قصيدة رثاء عباسي تفيض حزناً على الراحل وتستحضر وفاءه وشجاعته.",
+      "situation_context": "يرغب في نص يواسي به أهل الفقيد ويذكّر بأيام المجد المشتركة بعد رحيل قائد عزيز.",
+      "emotions": [
+        "حزن",
+        "حنين",
+        "ألم"
+      ],
+      "intensity": 4,
+      "tone": "حزين",
+      "relationship_stage": "ذكرى قديمة",
+      "preferred_style": "كلاسيكي قديم",
+      "poetic_form": "شعر عمودي",
+      "preferred_bahr": "خفيف",
+      "preferred_bahr_subtype": "تام",
+      "preferred_rhyme_letter": "ا",
+      "poem_categories": [
+        "قصائد رثاء"
+      ],
+      "keywords": [
+        "ليس",
+        "مات",
+        "فاستراح",
+        "بميت",
+        "إنما",
+        "الميت",
+        "ميت",
+        "الاحياء",
+        "يعيش",
+        "كئيبا"
+      ],
+      "location_mentions": [],
+      "time_reference": "الماضي القريب",
+      "poetic_goal": "تفريغ حزن",
+      "story_perspective": "أنا",
+      "audience_focus": "المفقود",
+      "name_mentioned": null,
+      "sentiment_polarity": "سلبي",
+      "length_preference": "متوسطة",
+      "language_register": "فصحى كلاسيكية",
+      "regional_dialect": "فصحى",
+      "themes": [
+        "الفراق والبعد",
+        "الحنين والذكريات"
+      ],
+      "avoid_topics": [],
+      "metaphor_density": "كثيف",
+      "rhyme_preference": "موحد (قافية واحدة)",
+      "pace": "متوسط",
+      "complexity_level": "معقد",
+      "era_preference": "عباسي",
+      "poet_gender_preference": "ذكر",
+      "nsfw": false,
+      "explanation_level": "تفصيلي",
+      "embedding_prompt": "ابحث عن قصيدة بأسلوب كلاسيكي قديم من البحر خفيف بقافية ا تحكي عن الفراق والبعد، الحنين والذكريات وتعبر عن مشاعر حزن، حنين، ألم لتلبي هدف تفريغ حزن.",
+      "confidence": 3,
+      "ambiguity_level": 3,
+      "context_clarity": 3,
+      "debug_notes": "المعطيات مبنية على بيانات التعريف والأبيات المختارة وقد تحتاج مراجعة بشرية."
+    }
+  },
+  {
+    "poem_id": 4,
+    "era": "Abbasid",
+    "poem_title": "يا قَتيلاً لِلِّحيَةِ السَوداءِ",
+    "poet": "البُحتُرِيّ",
+    "poet_gender": "m",
+    "meter": "khafif",
+    "sub_meter": "complete",
+    "bahr": "خفيف",
+    "bahr_part": "تام",
+    "rhyme": "alif",
+    "qafiyah": "ا",
+    "type_ar": "قصائد رثاء",
+    "type_en": "elegy poems",
+    "link": "https://poetry.dctabudhabi.ae/#/poems/4526-%D9%8A%D8%A7-%D9%82%D8%AA%D9%8A%D9%84%D8%A7-%D9%84%D9%84%D8%AD%D9%8A%D8%A9-%D8%A7%D9%84%D8%B3%D9%88%D8%AF%D8%A7%D8%A1",
+    "sample_verses": [
+      {
+        "first_hemistich": "ليس من مات فاستراح بميت",
+        "second_hemistich": "إنما الميت ميت الأحياء"
+      },
+      {
+        "first_hemistich": "ليس من مات فاستراح بميت",
+        "second_hemistich": "إنما الميت ميت الأحياء"
+      },
+      {
+        "first_hemistich": "ليس من مات فاستراح بميت",
+        "second_hemistich": "إنما الميت ميت الأحياء"
+      },
+      {
+        "first_hemistich": "يا قتيلا للحية السوداء",
+        "second_hemistich": "أفة المرد في خروج اللحاء"
+      }
+    ],
+    "analysis_template": {
+      "query_summary": "مستخدم يبحث عن قصيدة رثاء عباسي تفيض حزناً على الراحل وتستحضر وفاءه وشجاعته.",
+      "situation_context": "يرغب في نص يواسي به أهل الفقيد ويذكّر بأيام المجد المشتركة بعد رحيل قائد عزيز.",
+      "emotions": [
+        "حزن",
+        "حنين",
+        "ألم"
+      ],
+      "intensity": 4,
+      "tone": "حزين",
+      "relationship_stage": "ذكرى قديمة",
+      "preferred_style": "كلاسيكي قديم",
+      "poetic_form": "شعر عمودي",
+      "preferred_bahr": "خفيف",
+      "preferred_bahr_subtype": "تام",
+      "preferred_rhyme_letter": "ا",
+      "poem_categories": [
+        "قصائد رثاء"
+      ],
+      "keywords": [
+        "ليس",
+        "مات",
+        "فاستراح",
+        "بميت",
+        "إنما",
+        "الميت",
+        "ميت",
+        "الأحياء",
+        "قتيلا",
+        "للحية"
+      ],
+      "location_mentions": [],
+      "time_reference": "الماضي القريب",
+      "poetic_goal": "تفريغ حزن",
+      "story_perspective": "أنا",
+      "audience_focus": "المفقود",
+      "name_mentioned": null,
+      "sentiment_polarity": "سلبي",
+      "length_preference": "متوسطة",
+      "language_register": "فصحى كلاسيكية",
+      "regional_dialect": "فصحى",
+      "themes": [
+        "الفراق والبعد",
+        "الحنين والذكريات"
+      ],
+      "avoid_topics": [],
+      "metaphor_density": "كثيف",
+      "rhyme_preference": "موحد (قافية واحدة)",
+      "pace": "متوسط",
+      "complexity_level": "معقد",
+      "era_preference": "عباسي",
+      "poet_gender_preference": "ذكر",
+      "nsfw": false,
+      "explanation_level": "تفصيلي",
+      "embedding_prompt": "ابحث عن قصيدة بأسلوب كلاسيكي قديم من البحر خفيف بقافية ا تحكي عن الفراق والبعد، الحنين والذكريات وتعبر عن مشاعر حزن، حنين، ألم لتلبي هدف تفريغ حزن.",
+      "confidence": 3,
+      "ambiguity_level": 3,
+      "context_clarity": 3,
+      "debug_notes": "المعطيات مبنية على بيانات التعريف والأبيات المختارة وقد تحتاج مراجعة بشرية."
+    }
+  },
+  {
+    "poem_id": 5,
+    "era": "Seasoned",
+    "poem_title": "أَلَمْ تَأْرَقْ لِذا الْبَرْقِ الْيَماني",
+    "poet": "عَمْرُو بنُ مَعْدِي كَرِب الزُّبَيْدِيّ",
+    "poet_gender": "m",
+    "meter": "wafer",
+    "sub_meter": "complete",
+    "bahr": "وافر",
+    "bahr_part": "تام",
+    "rhyme": "noon",
+    "qafiyah": "ن",
+    "type_ar": "قصائد عامه",
+    "type_en": "general",
+    "link": "https://poetry.dctabudhabi.ae/#/poems/95894-%D8%A3%D9%84%D9%85-%D8%AA%D8%A3%D8%B1%D9%82-%D9%84%D8%B0%D8%A7-%D8%A7%D9%84%D8%A8%D8%B1%D9%82-%D8%A7%D9%84%D9%8A%D9%85%D8%A7%D9%86%D9%8A",
+    "sample_verses": [
+      {
+        "first_hemistich": "فكان إجابتي إياه أني",
+        "second_hemistich": "عطفت عليه خوار العنان"
+      },
+      {
+        "first_hemistich": "وقرن قد تركت لدى مكر",
+        "second_hemistich": "عليه سبائب كالأرجوان"
+      },
+      {
+        "first_hemistich": "فما أوهى مراس الحرب ركني",
+        "second_hemistich": "ولكن ما تقادم من زماني"
+      },
+      {
+        "first_hemistich": "ألم تأرق لذا البرق اليماني",
+        "second_hemistich": "يلوح كأنه مصباح بان"
+      }
+    ],
+    "analysis_template": {
+      "query_summary": "مستخدم يريد قصيدة عربية كلاسيكية تحمل معاني العزة والإرشاد.",
+      "situation_context": "يريد مقطعاً عربيًا فصيحاً يحفّز السامعين على الثبات والاعتزاز.",
+      "emotions": [
+        "فخر",
+        "عزة",
+        "أمل"
+      ],
+      "intensity": 3,
+      "tone": "حماسي",
+      "relationship_stage": "غير محدد",
+      "preferred_style": "حديث معاصر",
+      "poetic_form": "شعر عمودي",
+      "preferred_bahr": "وافر",
+      "preferred_bahr_subtype": "تام",
+      "preferred_rhyme_letter": "ن",
+      "poem_categories": [
+        "قصائد عامه"
+      ],
+      "keywords": [
+        "فكان",
+        "إجابتي",
+        "إياه",
+        "أني",
+        "عطفت",
+        "عليه",
+        "خوار",
+        "العنان",
+        "وقرن",
+        "تركت"
+      ],
+      "location_mentions": [],
+      "time_reference": "زمن ممتد",
+      "poetic_goal": "نصح وإرشاد",
+      "story_perspective": "أنا",
+      "audience_focus": "الجمهور العام",
+      "name_mentioned": null,
+      "sentiment_polarity": "محايد إيجابي",
+      "length_preference": "متوسطة طويلة",
+      "language_register": "فصحى حديثة",
+      "regional_dialect": "فصحى",
+      "themes": [
+        "العدل والظلم",
+        "الفخر والاعتزاز"
+      ],
+      "avoid_topics": [],
+      "metaphor_density": "متوسط",
+      "rhyme_preference": "موحد (قافية واحدة)",
+      "pace": "متوسط",
+      "complexity_level": "متوسط",
+      "era_preference": "معاصر (1950-الآن)",
+      "poet_gender_preference": "ذكر",
+      "nsfw": false,
+      "explanation_level": "متوسط",
+      "embedding_prompt": "ابحث عن قصيدة بأسلوب حديث معاصر من البحر وافر بقافية ن تحكي عن العدل والظلم، الفخر والاعتزاز وتعبر عن مشاعر فخر، عزة، أمل لتلبي هدف نصح وإرشاد.",
+      "confidence": 3,
+      "ambiguity_level": 3,
+      "context_clarity": 3,
+      "debug_notes": "المعطيات مبنية على بيانات التعريف والأبيات المختارة وقد تحتاج مراجعة بشرية."
+    }
+  },
+  {
+    "poem_id": 6,
+    "era": "Dual_eras",
+    "poem_title": "يا عائِبَ الفقرِ ألا تزدجِر",
+    "poet": "عبد الله بن المبارك",
+    "poet_gender": "m",
+    "meter": "saree",
+    "sub_meter": "complete",
+    "bahr": "سريع",
+    "bahr_part": "تام",
+    "rhyme": "raa",
+    "qafiyah": "ر",
+    "type_ar": "",
+    "type_en": "unspecified",
+    "link": "https://poetry.dctabudhabi.ae/#/poems/117001-%D9%8A%D8%A7-%D8%B9%D8%A7%D8%A6%D8%A8-%D8%A7%D9%84%D9%81%D9%82%D8%B1-%D8%A3%D9%84%D8%A7-%D8%AA%D8%B2%D8%AF%D8%AC%D8%B1",
+    "sample_verses": [
+      {
+        "first_hemistich": "يا عائب الفقر ألا تزدجر",
+        "second_hemistich": "عيب الغنى أكبر لو تعتبر"
+      },
+      {
+        "first_hemistich": "من شرف الفقر ومن فضله",
+        "second_hemistich": "على الغنى إن صح منك النظر"
+      },
+      {
+        "first_hemistich": "أنك تعصي كي تنال الغنى",
+        "second_hemistich": "وليس تعصى الله كي تفتقر"
+      }
+    ],
+    "analysis_template": {
+      "query_summary": "مستخدم يريد قصيدة عربية كلاسيكية تحمل معاني العزة والإرشاد.",
+      "situation_context": "يريد مقطعاً عربيًا فصيحاً يحفّز السامعين على الثبات والاعتزاز.",
+      "emotions": [
+        "فخر",
+        "عزة",
+        "أمل"
+      ],
+      "intensity": 3,
+      "tone": "حماسي",
+      "relationship_stage": "غير محدد",
+      "preferred_style": "كلاسيكي حديث",
+      "poetic_form": "شعر عمودي",
+      "preferred_bahr": "سريع",
+      "preferred_bahr_subtype": "تام",
+      "preferred_rhyme_letter": "ر",
+      "poem_categories": [
+        "قصائد عامه"
+      ],
+      "keywords": [
+        "عائب",
+        "الفقر",
+        "ألا",
+        "تزدجر",
+        "عيب",
+        "الغنى",
+        "أكبر",
+        "تعتبر",
+        "شرف",
+        "ومن"
+      ],
+      "location_mentions": [],
+      "time_reference": "زمن ممتد",
+      "poetic_goal": "نصح وإرشاد",
+      "story_perspective": "أنا",
+      "audience_focus": "الجمهور العام",
+      "name_mentioned": null,
+      "sentiment_polarity": "محايد إيجابي",
+      "length_preference": "متوسطة",
+      "language_register": "فصحى حديثة",
+      "regional_dialect": "فصحى",
+      "themes": [
+        "العدل والظلم",
+        "الفخر والاعتزاز"
+      ],
+      "avoid_topics": [],
+      "metaphor_density": "متوسط",
+      "rhyme_preference": "موحد (قافية واحدة)",
+      "pace": "سريع وحيوي",
+      "complexity_level": "متوسط",
+      "era_preference": "حديث (1800-1950)",
+      "poet_gender_preference": "ذكر",
+      "nsfw": false,
+      "explanation_level": "تفصيلي",
+      "embedding_prompt": "ابحث عن قصيدة بأسلوب كلاسيكي حديث من البحر سريع بقافية ر تحكي عن العدل والظلم، الفخر والاعتزاز وتعبر عن مشاعر فخر، عزة، أمل لتلبي هدف نصح وإرشاد.",
+      "confidence": 3,
+      "ambiguity_level": 3,
+      "context_clarity": 3,
+      "debug_notes": "المعطيات مبنية على بيانات التعريف والأبيات المختارة وقد تحتاج مراجعة بشرية."
+    }
+  },
+  {
+    "poem_id": 7,
+    "era": "Abbasid",
+    "poem_title": "يا عائِبَ الفَقرِ أَلا تَزدَجِر",
+    "poet": "محمود الوراق",
+    "poet_gender": "m",
+    "meter": "saree",
+    "sub_meter": "complete",
+    "bahr": "سريع",
+    "bahr_part": "تام",
+    "rhyme": "raa",
+    "qafiyah": "ر",
+    "type_ar": "قصائد قصيره",
+    "type_en": "short poems",
+    "link": "https://poetry.dctabudhabi.ae/#/poems/76378-%D9%8A%D8%A7-%D8%B9%D8%A7%D8%A6%D8%A8-%D8%A7%D9%84%D9%81%D9%82%D8%B1-%D8%A3%D9%84%D8%A7-%D8%AA%D8%B2%D8%AF%D8%AC%D8%B1",
+    "sample_verses": [
+      {
+        "first_hemistich": "من شرف الفقر ومن فضله",
+        "second_hemistich": "على الغنى إن صح منك النظر"
+      },
+      {
+        "first_hemistich": "يا عائب الفقر ألا تزدجر",
+        "second_hemistich": "عيب الغنى أكثر لو تعتبر"
+      },
+      {
+        "first_hemistich": "إنك تعصي الله تبغي الغنى",
+        "second_hemistich": "ولست تعصي الله كي تفتقر"
+      },
+      {
+        "first_hemistich": "إنك تعصي الله تبغي الغنى",
+        "second_hemistich": "ولست تعصي الله كي تفتقر"
+      }
+    ],
+    "analysis_template": {
+      "query_summary": "قارئ يحتاج مقطعاً قصيراً من الحكمة يلخص دروس الحياة بلغة رشيقة.",
+      "situation_context": "يبحث عن ومضة شعرية قصيرة يقولها في مجلس ثقافي لتلخيص الحكمة.",
+      "emotions": [
+        "أمل",
+        "تفاؤل",
+        "رضا"
+      ],
+      "intensity": 3,
+      "tone": "تأملي",
+      "relationship_stage": "غير محدد",
+      "preferred_style": "كلاسيكي قديم",
+      "poetic_form": "شعر عمودي",
+      "preferred_bahr": "سريع",
+      "preferred_bahr_subtype": "تام",
+      "preferred_rhyme_letter": "ر",
+      "poem_categories": [
+        "قصائد قصيره"
+      ],
+      "keywords": [
+        "شرف",
+        "الفقر",
+        "ومن",
+        "فضله",
+        "الغنى",
+        "منك",
+        "النظر",
+        "عائب",
+        "ألا",
+        "تزدجر"
+      ],
+      "location_mentions": [],
+      "time_reference": "زمن ممتد",
+      "poetic_goal": "نصح وإرشاد",
+      "story_perspective": "أنا",
+      "audience_focus": "الجمهور العام",
+      "name_mentioned": null,
+      "sentiment_polarity": "محايد إيجابي",
+      "length_preference": "قصيرة",
+      "language_register": "فصحى كلاسيكية",
+      "regional_dialect": "فصحى",
+      "themes": [
+        "الفلسفة والحكمة",
+        "القيم البدوية"
+      ],
+      "avoid_topics": [],
+      "metaphor_density": "متوسط",
+      "rhyme_preference": "موحد (قافية واحدة)",
+      "pace": "سريع وحيوي",
+      "complexity_level": "معقد",
+      "era_preference": "عباسي",
+      "poet_gender_preference": "ذكر",
+      "nsfw": false,
+      "explanation_level": "تفصيلي",
+      "embedding_prompt": "ابحث عن قصيدة بأسلوب كلاسيكي قديم من البحر سريع بقافية ر تحكي عن الفلسفة والحكمة، القيم البدوية وتعبر عن مشاعر أمل، تفاؤل، رضا لتلبي هدف نصح وإرشاد.",
+      "confidence": 3,
+      "ambiguity_level": 3,
+      "context_clarity": 3,
+      "debug_notes": "المعطيات مبنية على بيانات التعريف والأبيات المختارة وقد تحتاج مراجعة بشرية."
+    }
+  },
+  {
+    "poem_id": 8,
+    "era": "Umayyad",
+    "poem_title": "أَمِن دِمَنٍ بِشاجِنَةِ الحَجونِ",
+    "poet": "الطرماح بن حكيم الطائي",
+    "poet_gender": "m",
+    "meter": "wafer",
+    "sub_meter": "complete",
+    "bahr": "وافر",
+    "bahr_part": "تام",
+    "rhyme": "noon",
+    "qafiyah": "ن",
+    "type_ar": "قصائد عامه",
+    "type_en": "general",
+    "link": "https://poetry.dctabudhabi.ae/#/poems/22851-%D8%A3%D9%85%D9%86-%D8%AF%D9%85%D9%86-%D8%A8%D8%B4%D8%A7%D8%AC%D9%86%D8%A9-%D8%A7%D9%84%D8%AD%D8%AC%D9%88%D9%86",
+    "sample_verses": [
+      {
+        "first_hemistich": "بمنخرق تحن الريح فيه",
+        "second_hemistich": "حنين الجلب في البلد السنين"
+      },
+      {
+        "first_hemistich": "أمن دمن بشاجنة الحجون",
+        "second_hemistich": "عفت منها المعارف منذ حين"
+      },
+      {
+        "first_hemistich": "وضنت بالكلام ولم تكلم",
+        "second_hemistich": "بكيت وكيف تبكي للضنين"
+      },
+      {
+        "first_hemistich": "وندى الماء جفن العين حتى",
+        "second_hemistich": "ترقرق ثم فاض من الجفون"
+      }
+    ],
+    "analysis_template": {
+      "query_summary": "مستخدم يريد قصيدة عربية كلاسيكية تحمل معاني العزة والإرشاد.",
+      "situation_context": "يريد مقطعاً عربيًا فصيحاً يحفّز السامعين على الثبات والاعتزاز.",
+      "emotions": [
+        "فخر",
+        "عزة",
+        "أمل"
+      ],
+      "intensity": 3,
+      "tone": "حماسي",
+      "relationship_stage": "غير محدد",
+      "preferred_style": "كلاسيكي قديم",
+      "poetic_form": "شعر عمودي",
+      "preferred_bahr": "وافر",
+      "preferred_bahr_subtype": "تام",
+      "preferred_rhyme_letter": "ن",
+      "poem_categories": [
+        "قصائد عامه"
+      ],
+      "keywords": [
+        "بمنخرق",
+        "تحن",
+        "الريح",
+        "فيه",
+        "حنين",
+        "الجلب",
+        "البلد",
+        "السنين",
+        "أمن",
+        "دمن"
+      ],
+      "location_mentions": [],
+      "time_reference": "زمن ممتد",
+      "poetic_goal": "نصح وإرشاد",
+      "story_perspective": "أنا",
+      "audience_focus": "الجمهور العام",
+      "name_mentioned": null,
+      "sentiment_polarity": "محايد إيجابي",
+      "length_preference": "متوسطة طويلة",
+      "language_register": "فصحى كلاسيكية",
+      "regional_dialect": "فصحى",
+      "themes": [
+        "العدل والظلم",
+        "الفخر والاعتزاز"
+      ],
+      "avoid_topics": [],
+      "metaphor_density": "متوسط",
+      "rhyme_preference": "موحد (قافية واحدة)",
+      "pace": "متوسط",
+      "complexity_level": "معقد",
+      "era_preference": "إسلامي مبكر",
+      "poet_gender_preference": "ذكر",
+      "nsfw": false,
+      "explanation_level": "تفصيلي",
+      "embedding_prompt": "ابحث عن قصيدة بأسلوب كلاسيكي قديم من البحر وافر بقافية ن تحكي عن العدل والظلم، الفخر والاعتزاز وتعبر عن مشاعر فخر، عزة، أمل لتلبي هدف نصح وإرشاد.",
+      "confidence": 3,
+      "ambiguity_level": 3,
+      "context_clarity": 3,
+      "debug_notes": "المعطيات مبنية على بيانات التعريف والأبيات المختارة وقد تحتاج مراجعة بشرية."
+    }
+  },
+  {
+    "poem_id": 9,
+    "era": "Umayyad",
+    "poem_title": "أَرى البَنانَةَ أَقوَت بَعدَ ساكِنِها",
+    "poet": "النابِغَة الشيباني",
+    "poet_gender": "m",
+    "meter": "baseet",
+    "sub_meter": "complete",
+    "bahr": "بسيط",
+    "bahr_part": "تام",
+    "rhyme": "raa",
+    "qafiyah": "ر",
+    "type_ar": "قصائد قصيره",
+    "type_en": "short poems",
+    "link": "https://poetry.dctabudhabi.ae/#/poems/26401-%D8%A3%D8%B1%D9%89-%D8%A7%D9%84%D8%A8%D9%86%D8%A7%D9%86%D8%A9-%D8%A3%D9%82%D9%88%D8%AA-%D8%A8%D8%B9%D8%AF-%D8%B3%D8%A7%D9%83%D9%86%D9%87%D8%A7",
+    "sample_verses": [
+      {
+        "first_hemistich": "أرى البنانة أقوت بعد ساكنها",
+        "second_hemistich": "فذا سدير وأقوى منهم أقر"
+      }
+    ],
+    "analysis_template": {
+      "query_summary": "قارئ يحتاج مقطعاً قصيراً من الحكمة يلخص دروس الحياة بلغة رشيقة.",
+      "situation_context": "يبحث عن ومضة شعرية قصيرة يقولها في مجلس ثقافي لتلخيص الحكمة.",
+      "emotions": [
+        "أمل",
+        "تفاؤل",
+        "رضا"
+      ],
+      "intensity": 3,
+      "tone": "تأملي",
+      "relationship_stage": "غير محدد",
+      "preferred_style": "كلاسيكي قديم",
+      "poetic_form": "شعر عمودي",
+      "preferred_bahr": "بسيط",
+      "preferred_bahr_subtype": "تام",
+      "preferred_rhyme_letter": "ر",
+      "poem_categories": [
+        "قصائد قصيره"
+      ],
+      "keywords": [
+        "أرى",
+        "البنانة",
+        "أقوت",
+        "بعد",
+        "ساكنها",
+        "فذا",
+        "سدير",
+        "وأقوى",
+        "منهم",
+        "أقر"
+      ],
+      "location_mentions": [],
+      "time_reference": "زمن ممتد",
+      "poetic_goal": "نصح وإرشاد",
+      "story_perspective": "أنا",
+      "audience_focus": "الجمهور العام",
+      "name_mentioned": null,
+      "sentiment_polarity": "محايد إيجابي",
+      "length_preference": "قصيرة",
+      "language_register": "فصحى كلاسيكية",
+      "regional_dialect": "فصحى",
+      "themes": [
+        "الفلسفة والحكمة",
+        "القيم البدوية"
+      ],
+      "avoid_topics": [],
+      "metaphor_density": "متوسط",
+      "rhyme_preference": "موحد (قافية واحدة)",
+      "pace": "متوسط",
+      "complexity_level": "معقد",
+      "era_preference": "إسلامي مبكر",
+      "poet_gender_preference": "ذكر",
+      "nsfw": false,
+      "explanation_level": "تفصيلي",
+      "embedding_prompt": "ابحث عن قصيدة بأسلوب كلاسيكي قديم من البحر بسيط بقافية ر تحكي عن الفلسفة والحكمة، القيم البدوية وتعبر عن مشاعر أمل، تفاؤل، رضا لتلبي هدف نصح وإرشاد.",
+      "confidence": 3,
+      "ambiguity_level": 3,
+      "context_clarity": 3,
+      "debug_notes": "المعطيات مبنية على بيانات التعريف والأبيات المختارة وقد تحتاج مراجعة بشرية."
+    }
+  },
+  {
+    "poem_id": 10,
+    "era": "Abbasid",
+    "poem_title": "من قال في الناس قالوا فيه ما فيه",
+    "poet": "إبراهيم بن المهدي",
+    "poet_gender": "m",
+    "meter": "baseet",
+    "sub_meter": "complete",
+    "bahr": "بسيط",
+    "bahr_part": "تام",
+    "rhyme": "yaa",
+    "qafiyah": "ي",
+    "type_ar": "قصائد هجاء",
+    "type_en": "satire poems",
+    "link": "https://poetry.dctabudhabi.ae/#/poems/139467-%D9%85%D9%86-%D9%82%D8%A7%D9%84-%D9%81%D9%8A-%D8%A7%D9%84%D9%86%D8%A7%D8%B3-%D9%82%D8%A7%D9%84%D9%88%D8%A7-%D9%81%D9%8A%D9%87-%D9%85%D8%A7-%D9%81%D9%8A%D9%87",
+    "sample_verses": [
+      {
+        "first_hemistich": "من قال في الناس قالوا فيه ما فيه",
+        "second_hemistich": "وحسبه ذاك من خزي ويكفيه"
+      },
+      {
+        "first_hemistich": "لو فر من رزقه عبد إلى جبل",
+        "second_hemistich": "دون السماء لألفى رزقه فيه"
+      },
+      {
+        "first_hemistich": "من نم في الناس لم تؤمن عقاربه",
+        "second_hemistich": "عن الصديق ولم تؤمن أفاعيه"
+      },
+      {
+        "first_hemistich": "كالسيل يجري ولا يدري به أحد",
+        "second_hemistich": "من أين ولا من أين يأتيه"
+      }
+    ],
+    "analysis_template": {
+      "query_summary": "شاعر يريد أبيات هجاء قوية توجه اللوم والانتقاد اللاذع لخصم متكبر.",
+      "situation_context": "يريد الرد على إساءة خصم في المجلس بقصيدة هجاء تبين عيوبه وتدافع عن الكرامة.",
+      "emotions": [
+        "غضب",
+        "سخط",
+        "استياء"
+      ],
+      "intensity": 4,
+      "tone": "غضبي",
+      "relationship_stage": "غير محدد",
+      "preferred_style": "كلاسيكي قديم",
+      "poetic_form": "شعر عمودي",
+      "preferred_bahr": "بسيط",
+      "preferred_bahr_subtype": "تام",
+      "preferred_rhyme_letter": "ي",
+      "poem_categories": [
+        "قصائد هجاء"
+      ],
+      "keywords": [
+        "قال",
+        "الناس",
+        "قالوا",
+        "فيه",
+        "وحسبه",
+        "ذاك",
+        "خزي",
+        "ويكفيه",
+        "رزقه",
+        "عبد"
+      ],
+      "location_mentions": [],
+      "time_reference": "الحاضر",
+      "poetic_goal": "تحدي/قوة",
+      "story_perspective": "أنا",
+      "audience_focus": "الخصم",
+      "name_mentioned": null,
+      "sentiment_polarity": "سلبي جداً",
+      "length_preference": "متوسطة",
+      "language_register": "فصحى كلاسيكية",
+      "regional_dialect": "فصحى",
+      "themes": [
+        "العدل والظلم",
+        "الغدر والخيانة"
+      ],
+      "avoid_topics": [],
+      "metaphor_density": "قليل من المجاز",
+      "rhyme_preference": "موحد (قافية واحدة)",
+      "pace": "متوسط",
+      "complexity_level": "معقد",
+      "era_preference": "عباسي",
+      "poet_gender_preference": "ذكر",
+      "nsfw": false,
+      "explanation_level": "تفصيلي",
+      "embedding_prompt": "ابحث عن قصيدة بأسلوب كلاسيكي قديم من البحر بسيط بقافية ي تحكي عن العدل والظلم، الغدر والخيانة وتعبر عن مشاعر غضب، سخط، استياء لتلبي هدف تحدي/قوة.",
+      "confidence": 3,
+      "ambiguity_level": 3,
+      "context_clarity": 3,
+      "debug_notes": "المعطيات مبنية على بيانات التعريف والأبيات المختارة وقد تحتاج مراجعة بشرية."
+    }
+  },
+  {
+    "poem_id": 11,
+    "era": "Andalusian",
+    "poem_title": "ورَوضَةِ وَردٍ حُفَّ بالسَّوسَنِ الغَضِّ",
+    "poet": "ابن عبد ربه الأندلسي",
+    "poet_gender": "m",
+    "meter": "taweel",
+    "sub_meter": "complete",
+    "bahr": "طويل",
+    "bahr_part": "تام",
+    "rhyme": "dhad",
+    "qafiyah": "ض",
+    "type_ar": "قصائد قصيره",
+    "type_en": "short poems",
+    "link": "https://poetry.dctabudhabi.ae/#/poems/39370-%D9%88%D8%B1%D9%88%D8%B6%D8%A9-%D9%88%D8%B1%D8%AF-%D8%AD%D9%81-%D8%A8%D8%A7%D9%84%D8%B3%D9%88%D8%B3%D9%86-%D8%A7%D9%84%D8%BA%D8%B6",
+    "sample_verses": [
+      {
+        "first_hemistich": "أبا منذر أفنيت فاستبق بعضنا",
+        "second_hemistich": "حنانيك بعض الشر أهون من بعض"
+      },
+      {
+        "first_hemistich": "أبا منذر أفنيت فاستبق بعضنا",
+        "second_hemistich": "حنانيك بعض الشر أهون من بعض"
+      },
+      {
+        "first_hemistich": "أبا منذر أفنيت فاستبق بعضنا",
+        "second_hemistich": "حنانيك بعض الشر أهون من بعض"
+      },
+      {
+        "first_hemistich": "وروضة ورد حف بالسوسن الغض",
+        "second_hemistich": "تحلت بلون السام والذهب المحض"
+      }
+    ],
+    "analysis_template": {
+      "query_summary": "قارئ يحتاج مقطعاً قصيراً من الحكمة يلخص دروس الحياة بلغة رشيقة.",
+      "situation_context": "يبحث عن ومضة شعرية قصيرة يقولها في مجلس ثقافي لتلخيص الحكمة.",
+      "emotions": [
+        "أمل",
+        "تفاؤل",
+        "رضا"
+      ],
+      "intensity": 3,
+      "tone": "تأملي",
+      "relationship_stage": "غير محدد",
+      "preferred_style": "كلاسيكي قديم",
+      "poetic_form": "شعر عمودي",
+      "preferred_bahr": "طويل",
+      "preferred_bahr_subtype": "تام",
+      "preferred_rhyme_letter": "ض",
+      "poem_categories": [
+        "قصائد قصيره"
+      ],
+      "keywords": [
+        "أبا",
+        "منذر",
+        "أفنيت",
+        "فاستبق",
+        "بعضنا",
+        "حنانيك",
+        "بعض",
+        "الشر",
+        "أهون",
+        "وروضة"
+      ],
+      "location_mentions": [],
+      "time_reference": "زمن ممتد",
+      "poetic_goal": "نصح وإرشاد",
+      "story_perspective": "أنا",
+      "audience_focus": "الجمهور العام",
+      "name_mentioned": null,
+      "sentiment_polarity": "محايد إيجابي",
+      "length_preference": "قصيرة",
+      "language_register": "فصحى كلاسيكية",
+      "regional_dialect": "فصحى",
+      "themes": [
+        "الفلسفة والحكمة",
+        "القيم البدوية"
+      ],
+      "avoid_topics": [],
+      "metaphor_density": "متوسط",
+      "rhyme_preference": "موحد (قافية واحدة)",
+      "pace": "بطيء وتأملي",
+      "complexity_level": "معقد",
+      "era_preference": "أندلسي",
+      "poet_gender_preference": "ذكر",
+      "nsfw": false,
+      "explanation_level": "تفصيلي",
+      "embedding_prompt": "ابحث عن قصيدة بأسلوب كلاسيكي قديم من البحر طويل بقافية ض تحكي عن الفلسفة والحكمة، القيم البدوية وتعبر عن مشاعر أمل، تفاؤل، رضا لتلبي هدف نصح وإرشاد.",
+      "confidence": 3,
+      "ambiguity_level": 3,
+      "context_clarity": 3,
+      "debug_notes": "المعطيات مبنية على بيانات التعريف والأبيات المختارة وقد تحتاج مراجعة بشرية."
+    }
+  },
+  {
+    "poem_id": 12,
+    "era": "Mamluk",
+    "poem_title": "أقول وقد جئنا إلى الوجه جمعنا",
+    "poet": "برهان الدين القيراطي",
+    "poet_gender": "m",
+    "meter": "taweel",
+    "sub_meter": "complete",
+    "bahr": "طويل",
+    "bahr_part": "تام",
+    "rhyme": "haa",
+    "qafiyah": "ه",
+    "type_ar": "قصائد رثاء",
+    "type_en": "elegy poems",
+    "link": "https://poetry.dctabudhabi.ae/#/poems/138985-%D8%A3%D9%82%D9%88%D9%84-%D9%88%D9%82%D8%AF-%D8%AC%D8%A6%D9%86%D8%A7-%D8%A5%D9%84%D9%89-%D8%A7%D9%84%D9%88%D8%AC%D9%87-%D8%AC%D9%85%D8%B9%D9%86%D8%A7",
+    "sample_verses": [
+      {
+        "first_hemistich": "إذا قل ماء الوجه قل حياؤه",
+        "second_hemistich": "ولا خير في وجه إذا قل ماؤه"
+      },
+      {
+        "first_hemistich": "أقول وقد جئنا إلى الوجه جمعنا",
+        "second_hemistich": "عطاشا وكل خاب فيه رجاؤه"
+      }
+    ],
+    "analysis_template": {
+      "query_summary": "مستخدم يبحث عن قصيدة رثاء إسلامي مبكر تفيض حزناً على الراحل وتستحضر وفاءه وشجاعته.",
+      "situation_context": "يرغب في نص يواسي به أهل الفقيد ويذكّر بأيام المجد المشتركة بعد رحيل قائد عزيز.",
+      "emotions": [
+        "حزن",
+        "حنين",
+        "ألم"
+      ],
+      "intensity": 4,
+      "tone": "حزين",
+      "relationship_stage": "ذكرى قديمة",
+      "preferred_style": "كلاسيكي قديم",
+      "poetic_form": "شعر عمودي",
+      "preferred_bahr": "طويل",
+      "preferred_bahr_subtype": "تام",
+      "preferred_rhyme_letter": "ه",
+      "poem_categories": [
+        "قصائد رثاء"
+      ],
+      "keywords": [
+        "إذا",
+        "ماء",
+        "الوجه",
+        "حياؤه",
+        "خير",
+        "وجه",
+        "ماؤه",
+        "أقول",
+        "وقد",
+        "جئنا"
+      ],
+      "location_mentions": [],
+      "time_reference": "الماضي القريب",
+      "poetic_goal": "تفريغ حزن",
+      "story_perspective": "أنا",
+      "audience_focus": "المفقود",
+      "name_mentioned": null,
+      "sentiment_polarity": "سلبي",
+      "length_preference": "متوسطة طويلة",
+      "language_register": "فصحى كلاسيكية",
+      "regional_dialect": "فصحى",
+      "themes": [
+        "الفراق والبعد",
+        "الحنين والذكريات"
+      ],
+      "avoid_topics": [],
+      "metaphor_density": "كثيف",
+      "rhyme_preference": "موحد (قافية واحدة)",
+      "pace": "بطيء وتأملي",
+      "complexity_level": "معقد",
+      "era_preference": "إسلامي مبكر",
+      "poet_gender_preference": "ذكر",
+      "nsfw": false,
+      "explanation_level": "تفصيلي",
+      "embedding_prompt": "ابحث عن قصيدة بأسلوب كلاسيكي قديم من البحر طويل بقافية ه تحكي عن الفراق والبعد، الحنين والذكريات وتعبر عن مشاعر حزن، حنين، ألم لتلبي هدف تفريغ حزن.",
+      "confidence": 3,
+      "ambiguity_level": 3,
+      "context_clarity": 3,
+      "debug_notes": "المعطيات مبنية على بيانات التعريف والأبيات المختارة وقد تحتاج مراجعة بشرية."
+    }
+  },
+  {
+    "poem_id": 13,
+    "era": "Islamic",
+    "poem_title": "وليلةِ من ليالي الدهر صالحة",
+    "poet": "عبد العزيز بن زرارة الكلابي",
+    "poet_gender": "m",
+    "meter": "baseet",
+    "sub_meter": "complete",
+    "bahr": "بسيط",
+    "bahr_part": "تام",
+    "rhyme": "eain",
+    "qafiyah": "ع",
+    "type_ar": "",
+    "type_en": "unspecified",
+    "link": "https://poetry.dctabudhabi.ae/#/poems/116918-%D9%88%D9%84%D9%8A%D9%84%D8%A9-%D9%85%D9%86-%D9%84%D9%8A%D8%A7%D9%84%D9%8A-%D8%A7%D9%84%D8%AF%D9%87%D8%B1-%D8%B5%D8%A7%D9%84%D8%AD%D8%A9",
+    "sample_verses": [
+      {
+        "first_hemistich": "كلا لبست فلا النعماء تبطرني",
+        "second_hemistich": "ولا تخشعت من لأوائها جزعا"
+      },
+      {
+        "first_hemistich": "وليلة من ليالي الدهر صالحة",
+        "second_hemistich": "باشرت في هولها مرأى ومستمعا"
+      },
+      {
+        "first_hemistich": "ونكبة لو رمى الرامي بها حجرا",
+        "second_hemistich": "أصم من جندل الصمان لانصدعا"
+      },
+      {
+        "first_hemistich": "مرت علي فلم اطرح لها سلبي",
+        "second_hemistich": "ولا استكنت لها وهنا ولا جزعا"
+      }
+    ],
+    "analysis_template": {
+      "query_summary": "مستخدم يريد قصيدة عربية كلاسيكية تحمل معاني العزة والإرشاد.",
+      "situation_context": "يريد مقطعاً عربيًا فصيحاً يحفّز السامعين على الثبات والاعتزاز.",
+      "emotions": [
+        "فخر",
+        "عزة",
+        "أمل"
+      ],
+      "intensity": 3,
+      "tone": "حماسي",
+      "relationship_stage": "غير محدد",
+      "preferred_style": "كلاسيكي قديم",
+      "poetic_form": "شعر عمودي",
+      "preferred_bahr": "بسيط",
+      "preferred_bahr_subtype": "تام",
+      "preferred_rhyme_letter": "ع",
+      "poem_categories": [
+        "قصائد عامه"
+      ],
+      "keywords": [
+        "كلا",
+        "لبست",
+        "فلا",
+        "النعماء",
+        "تبطرني",
+        "تخشعت",
+        "لأوائها",
+        "جزعا",
+        "وليلة",
+        "ليالي"
+      ],
+      "location_mentions": [],
+      "time_reference": "زمن ممتد",
+      "poetic_goal": "نصح وإرشاد",
+      "story_perspective": "أنا",
+      "audience_focus": "الجمهور العام",
+      "name_mentioned": null,
+      "sentiment_polarity": "محايد إيجابي",
+      "length_preference": "متوسطة",
+      "language_register": "فصحى كلاسيكية",
+      "regional_dialect": "فصحى",
+      "themes": [
+        "العدل والظلم",
+        "الفخر والاعتزاز"
+      ],
+      "avoid_topics": [],
+      "metaphor_density": "متوسط",
+      "rhyme_preference": "موحد (قافية واحدة)",
+      "pace": "متوسط",
+      "complexity_level": "معقد",
+      "era_preference": "إسلامي مبكر",
+      "poet_gender_preference": "ذكر",
+      "nsfw": false,
+      "explanation_level": "تفصيلي",
+      "embedding_prompt": "ابحث عن قصيدة بأسلوب كلاسيكي قديم من البحر بسيط بقافية ع تحكي عن العدل والظلم، الفخر والاعتزاز وتعبر عن مشاعر فخر، عزة، أمل لتلبي هدف نصح وإرشاد.",
+      "confidence": 3,
+      "ambiguity_level": 3,
+      "context_clarity": 3,
+      "debug_notes": "المعطيات مبنية على بيانات التعريف والأبيات المختارة وقد تحتاج مراجعة بشرية."
+    }
+  },
+  {
+    "poem_id": 14,
+    "era": "Mamluk",
+    "poem_title": "وعدت بوصل والزمان يسوف",
+    "poet": "ابن مليك الحموي",
+    "poet_gender": "m",
+    "meter": "kamel",
+    "sub_meter": "complete",
+    "bahr": "كامل",
+    "bahr_part": "تام",
+    "rhyme": "faa",
+    "qafiyah": "ف",
+    "type_ar": "قصائد رومنسيه",
+    "type_en": "romantic poems",
+    "link": "https://poetry.dctabudhabi.ae/#/poems/129096-%D9%88%D8%B9%D8%AF%D8%AA-%D8%A8%D9%88%D8%B5%D9%84-%D9%88%D8%A7%D9%84%D8%B2%D9%85%D8%A7%D9%86-%D9%8A%D8%B3%D9%88%D9%81",
+    "sample_verses": [
+      {
+        "first_hemistich": "وعدت بوصل والزمان يسوف",
+        "second_hemistich": "حوراء ناظرها حسام مرهف"
+      },
+      {
+        "first_hemistich": "يا بانة قد اطلعت اغصانها",
+        "second_hemistich": "وردا جنيا باللواحظ يقطف"
+      },
+      {
+        "first_hemistich": "نشوانة خصباء منهل ثغرها",
+        "second_hemistich": "در وريقتها سلاف قرقف"
+      },
+      {
+        "first_hemistich": "يختال بين البدر منها والنقا",
+        "second_hemistich": "غصن يميل به النسيم مهفهف"
+      }
+    ],
+    "analysis_template": {
+      "query_summary": "شخص يريد قصيدة حب كلاسيكية تعكس شوقاً عميقاً واعترافاً صادقاً بالمشاعر.",
+      "situation_context": "يحن إلى لقاء محبوبته بعد طول غياب ويريد إرسال أبيات تعترف بالشوق وتعد بالوفاء.",
+      "emotions": [
+        "حب",
+        "شوق",
+        "وله"
+      ],
+      "intensity": 4,
+      "tone": "رومانسي",
+      "relationship_stage": "حب عميق",
+      "preferred_style": "كلاسيكي قديم",
+      "poetic_form": "شعر عمودي",
+      "preferred_bahr": "كامل",
+      "preferred_bahr_subtype": "تام",
+      "preferred_rhyme_letter": "ف",
+      "poem_categories": [
+        "قصائد رومنسيه"
+      ],
+      "keywords": [
+        "وعدت",
+        "بوصل",
+        "والزمان",
+        "يسوف",
+        "حوراء",
+        "ناظرها",
+        "حسام",
+        "مرهف",
+        "بانة",
+        "اطلعت"
+      ],
+      "location_mentions": [],
+      "time_reference": "الماضي القريب",
+      "poetic_goal": "تعبير عن شوق",
+      "story_perspective": "أنا",
+      "audience_focus": "الحبيب/الشريك",
+      "name_mentioned": null,
+      "sentiment_polarity": "مختلط بميل إيجابي",
+      "length_preference": "متوسطة طويلة",
+      "language_register": "فصحى كلاسيكية",
+      "regional_dialect": "فصحى",
+      "themes": [
+        "الحب والرومانسية",
+        "الشوق واللقاء"
+      ],
+      "avoid_topics": [],
+      "metaphor_density": "كثيف",
+      "rhyme_preference": "موحد (قافية واحدة)",
+      "pace": "متوسط",
+      "complexity_level": "معقد",
+      "era_preference": "إسلامي مبكر",
+      "poet_gender_preference": "ذكر",
+      "nsfw": false,
+      "explanation_level": "تفصيلي",
+      "embedding_prompt": "ابحث عن قصيدة بأسلوب كلاسيكي قديم من البحر كامل بقافية ف تحكي عن الحب والرومانسية، الشوق واللقاء وتعبر عن مشاعر حب، شوق، وله لتلبي هدف تعبير عن شوق.",
+      "confidence": 3,
+      "ambiguity_level": 3,
+      "context_clarity": 3,
+      "debug_notes": "المعطيات مبنية على بيانات التعريف والأبيات المختارة وقد تحتاج مراجعة بشرية."
+    }
+  },
+  {
+    "poem_id": 15,
+    "era": "Ayyubid",
+    "poem_title": "لا يَمنَعنّكَ مِن بِغا",
+    "poet": "السهروردي المقتول",
+    "poet_gender": "m",
+    "meter": "kamel",
+    "sub_meter": "complete",
+    "bahr": "كامل",
+    "bahr_part": "تام",
+    "rhyme": "meem",
+    "qafiyah": "م",
+    "type_ar": "قصائد عامه",
+    "type_en": "general",
+    "link": "https://poetry.dctabudhabi.ae/#/poems/36172-%D9%84%D8%A7-%D9%8A%D9%85%D9%86%D8%B9%D9%86%D9%83-%D9%85%D9%86-%D8%A8%D8%BA%D8%A7",
+    "sample_verses": [
+      {
+        "first_hemistich": "وكذاك لا خير ولا",
+        "second_hemistich": "شر على أحد بدائم"
+      },
+      {
+        "first_hemistich": "وكذاك لا خير ولا",
+        "second_hemistich": "شر على أحد بدائم"
+      },
+      {
+        "first_hemistich": "لا يمنعنك من بغا",
+        "second_hemistich": "ء الخير تعقاد التمائم"
+      },
+      {
+        "first_hemistich": "قد خط ذلك في الزبو",
+        "second_hemistich": "ر الأوليات القدائم"
+      }
+    ],
+    "analysis_template": {
+      "query_summary": "مستخدم يريد قصيدة عربية كلاسيكية تحمل معاني العزة والإرشاد.",
+      "situation_context": "يريد مقطعاً عربيًا فصيحاً يحفّز السامعين على الثبات والاعتزاز.",
+      "emotions": [
+        "فخر",
+        "عزة",
+        "أمل"
+      ],
+      "intensity": 3,
+      "tone": "حماسي",
+      "relationship_stage": "غير محدد",
+      "preferred_style": "كلاسيكي قديم",
+      "poetic_form": "شعر عمودي",
+      "preferred_bahr": "كامل",
+      "preferred_bahr_subtype": "تام",
+      "preferred_rhyme_letter": "م",
+      "poem_categories": [
+        "قصائد عامه"
+      ],
+      "keywords": [
+        "وكذاك",
+        "خير",
+        "أحد",
+        "بدائم",
+        "يمنعنك",
+        "بغا",
+        "الخير",
+        "تعقاد",
+        "التمائم",
+        "ذلك"
+      ],
+      "location_mentions": [],
+      "time_reference": "زمن ممتد",
+      "poetic_goal": "نصح وإرشاد",
+      "story_perspective": "أنا",
+      "audience_focus": "الجمهور العام",
+      "name_mentioned": null,
+      "sentiment_polarity": "محايد إيجابي",
+      "length_preference": "متوسطة طويلة",
+      "language_register": "فصحى كلاسيكية",
+      "regional_dialect": "فصحى",
+      "themes": [
+        "العدل والظلم",
+        "الفخر والاعتزاز"
+      ],
+      "avoid_topics": [],
+      "metaphor_density": "متوسط",
+      "rhyme_preference": "موحد (قافية واحدة)",
+      "pace": "متوسط",
+      "complexity_level": "معقد",
+      "era_preference": "إسلامي مبكر",
+      "poet_gender_preference": "ذكر",
+      "nsfw": false,
+      "explanation_level": "تفصيلي",
+      "embedding_prompt": "ابحث عن قصيدة بأسلوب كلاسيكي قديم من البحر كامل بقافية م تحكي عن العدل والظلم، الفخر والاعتزاز وتعبر عن مشاعر فخر، عزة، أمل لتلبي هدف نصح وإرشاد.",
+      "confidence": 3,
+      "ambiguity_level": 3,
+      "context_clarity": 3,
+      "debug_notes": "المعطيات مبنية على بيانات التعريف والأبيات المختارة وقد تحتاج مراجعة بشرية."
+    }
+  },
+  {
+    "poem_id": 16,
+    "era": "Modern",
+    "poem_title": "بالأمس آتاينا أربابثه كَثُرت",
+    "poet": "محمد الأمين البوصادي",
+    "poet_gender": "m",
+    "meter": "baseet",
+    "sub_meter": "complete",
+    "bahr": "بسيط",
+    "bahr_part": "تام",
+    "rhyme": "baa",
+    "qafiyah": "ب",
+    "type_ar": "",
+    "type_en": "unspecified",
+    "link": "https://poetry.dctabudhabi.ae/#/poems/124453-%D8%A8%D8%A7%D9%84%D8%A3%D9%85%D8%B3-%D8%A2%D8%AA%D8%A7%D9%8A%D9%86%D8%A7-%D8%A3%D8%B1%D8%A8%D8%A7%D8%A8%D8%AB%D9%87-%D9%83%D8%AB%D8%B1%D8%AA",
+    "sample_verses": [
+      {
+        "first_hemistich": "منا الذي هو ما إن طر شاربه",
+        "second_hemistich": "والعانسون ومنا المرد والشيب"
+      },
+      {
+        "first_hemistich": "بالأمس أتاينا أربابثه كثرت",
+        "second_hemistich": "وناسنا بأناس غيرنا شيبوا"
+      }
+    ],
+    "analysis_template": {
+      "query_summary": "مستخدم يريد قصيدة عربية كلاسيكية تحمل معاني العزة والإرشاد.",
+      "situation_context": "يريد مقطعاً عربيًا فصيحاً يحفّز السامعين على الثبات والاعتزاز.",
+      "emotions": [
+        "فخر",
+        "عزة",
+        "أمل"
+      ],
+      "intensity": 3,
+      "tone": "حماسي",
+      "relationship_stage": "غير محدد",
+      "preferred_style": "حديث معاصر",
+      "poetic_form": "شعر عمودي",
+      "preferred_bahr": "بسيط",
+      "preferred_bahr_subtype": "تام",
+      "preferred_rhyme_letter": "ب",
+      "poem_categories": [
+        "قصائد عامه"
+      ],
+      "keywords": [
+        "منا",
+        "الذي",
+        "شاربه",
+        "والعانسون",
+        "ومنا",
+        "المرد",
+        "والشيب",
+        "بالأمس",
+        "أتاينا",
+        "أربابثه"
+      ],
+      "location_mentions": [],
+      "time_reference": "زمن ممتد",
+      "poetic_goal": "نصح وإرشاد",
+      "story_perspective": "أنا",
+      "audience_focus": "الجمهور العام",
+      "name_mentioned": null,
+      "sentiment_polarity": "محايد إيجابي",
+      "length_preference": "متوسطة",
+      "language_register": "فصحى حديثة",
+      "regional_dialect": "فصحى",
+      "themes": [
+        "العدل والظلم",
+        "الفخر والاعتزاز"
+      ],
+      "avoid_topics": [],
+      "metaphor_density": "متوسط",
+      "rhyme_preference": "موحد (قافية واحدة)",
+      "pace": "متوسط",
+      "complexity_level": "متوسط",
+      "era_preference": "معاصر (1950-الآن)",
+      "poet_gender_preference": "ذكر",
+      "nsfw": false,
+      "explanation_level": "متوسط",
+      "embedding_prompt": "ابحث عن قصيدة بأسلوب حديث معاصر من البحر بسيط بقافية ب تحكي عن العدل والظلم، الفخر والاعتزاز وتعبر عن مشاعر فخر، عزة، أمل لتلبي هدف نصح وإرشاد.",
+      "confidence": 3,
+      "ambiguity_level": 3,
+      "context_clarity": 3,
+      "debug_notes": "المعطيات مبنية على بيانات التعريف والأبيات المختارة وقد تحتاج مراجعة بشرية."
+    }
+  },
+  {
+    "poem_id": 17,
+    "era": "Fatimid",
+    "poem_title": "لَو شِئتِ أَقصَرتِ مِن لَومي وَمِن عَذَلي",
+    "poet": "ابن أبي حصينة",
+    "poet_gender": "m",
+    "meter": "baseet",
+    "sub_meter": "complete",
+    "bahr": "بسيط",
+    "bahr_part": "تام",
+    "rhyme": "lam",
+    "qafiyah": "ل",
+    "type_ar": "قصائد قصيره",
+    "type_en": "short poems",
+    "link": "https://poetry.dctabudhabi.ae/#/poems/69343-%D9%84%D9%88-%D8%B4%D8%A6%D8%AA-%D8%A3%D9%82%D8%B5%D8%B1%D8%AA-%D9%85%D9%86-%D9%84%D9%88%D9%85%D9%8A-%D9%88%D9%85%D9%86-%D8%B9%D8%B0%D9%84%D9%8A",
+    "sample_verses": [
+      {
+        "first_hemistich": "يبكى علينا ولا نبكي على أحد",
+        "second_hemistich": "لنحن أغلظ أكبادا من الإبل"
+      },
+      {
+        "first_hemistich": "يبكى علينا ولا نبكي على أحد",
+        "second_hemistich": "لنحن أغلظ أكبادا من الإبل"
+      },
+      {
+        "first_hemistich": "لو شئت أقصرت من لومي ومن عذلي",
+        "second_hemistich": "فالدهر قسم يوميه علي ولي"
+      },
+      {
+        "first_hemistich": "لا تحسبيني أغض الطرف من جزع",
+        "second_hemistich": "فالحزن للخود ليس الحزن للرجل"
+      }
+    ],
+    "analysis_template": {
+      "query_summary": "قارئ يحتاج مقطعاً قصيراً من الحكمة يلخص دروس الحياة بلغة رشيقة.",
+      "situation_context": "يبحث عن ومضة شعرية قصيرة يقولها في مجلس ثقافي لتلخيص الحكمة.",
+      "emotions": [
+        "أمل",
+        "تفاؤل",
+        "رضا"
+      ],
+      "intensity": 3,
+      "tone": "تأملي",
+      "relationship_stage": "غير محدد",
+      "preferred_style": "كلاسيكي قديم",
+      "poetic_form": "شعر عمودي",
+      "preferred_bahr": "بسيط",
+      "preferred_bahr_subtype": "تام",
+      "preferred_rhyme_letter": "ل",
+      "poem_categories": [
+        "قصائد قصيره"
+      ],
+      "keywords": [
+        "يبكى",
+        "علينا",
+        "نبكي",
+        "أحد",
+        "لنحن",
+        "أغلظ",
+        "أكبادا",
+        "الإبل",
+        "شئت",
+        "أقصرت"
+      ],
+      "location_mentions": [],
+      "time_reference": "زمن ممتد",
+      "poetic_goal": "نصح وإرشاد",
+      "story_perspective": "أنا",
+      "audience_focus": "الجمهور العام",
+      "name_mentioned": null,
+      "sentiment_polarity": "محايد إيجابي",
+      "length_preference": "قصيرة",
+      "language_register": "فصحى كلاسيكية",
+      "regional_dialect": "فصحى",
+      "themes": [
+        "الفلسفة والحكمة",
+        "القيم البدوية"
+      ],
+      "avoid_topics": [],
+      "metaphor_density": "متوسط",
+      "rhyme_preference": "موحد (قافية واحدة)",
+      "pace": "متوسط",
+      "complexity_level": "معقد",
+      "era_preference": "إسلامي مبكر",
+      "poet_gender_preference": "ذكر",
+      "nsfw": false,
+      "explanation_level": "تفصيلي",
+      "embedding_prompt": "ابحث عن قصيدة بأسلوب كلاسيكي قديم من البحر بسيط بقافية ل تحكي عن الفلسفة والحكمة، القيم البدوية وتعبر عن مشاعر أمل، تفاؤل، رضا لتلبي هدف نصح وإرشاد.",
+      "confidence": 3,
+      "ambiguity_level": 3,
+      "context_clarity": 3,
+      "debug_notes": "المعطيات مبنية على بيانات التعريف والأبيات المختارة وقد تحتاج مراجعة بشرية."
+    }
+  },
+  {
+    "poem_id": 18,
+    "era": "Fatimid",
+    "poem_title": "خليلي في بغداد هل أنتما ليا",
+    "poet": "أبو سعد الهمذاني النِيرَماني",
+    "poet_gender": "m",
+    "meter": "taweel",
+    "sub_meter": "complete",
+    "bahr": "طويل",
+    "bahr_part": "تام",
+    "rhyme": "yaa",
+    "qafiyah": "ي",
+    "type_ar": "قصائد غزل",
+    "type_en": "spinning poems",
+    "link": "https://poetry.dctabudhabi.ae/#/poems/204058-%D8%AE%D9%84%D9%8A%D9%84%D9%8A-%D9%81%D9%8A-%D8%A8%D8%BA%D8%AF%D8%A7%D8%AF-%D9%87%D9%84-%D8%A3%D9%86%D8%AA%D9%85%D8%A7-%D9%84%D9%8A%D8%A7",
+    "sample_verses": [
+      {
+        "first_hemistich": "فقد يجمع الله الشتيتين بعدما",
+        "second_hemistich": "يظنان كل الظن أن لا تلاقيا"
+      },
+      {
+        "first_hemistich": "فقد يجمع الله الشتيتين بعدما",
+        "second_hemistich": "يظنان كل الظن أن لا تلاقيا"
+      },
+      {
+        "first_hemistich": "وخبرتماني أن تيماء منزل",
+        "second_hemistich": "لليلى إذا ما الصيف ألقى المراسيا"
+      },
+      {
+        "first_hemistich": "وخبرتماني أن تيماء منزل",
+        "second_hemistich": "لليلى إذا ما الصيف ألقى المراسيا"
+      }
+    ],
+    "analysis_template": {
+      "query_summary": "شخص يريد قصيدة حب كلاسيكية تعكس شوقاً عميقاً واعترافاً صادقاً بالمشاعر.",
+      "situation_context": "يحن إلى لقاء محبوبته بعد طول غياب ويريد إرسال أبيات تعترف بالشوق وتعد بالوفاء.",
+      "emotions": [
+        "حب",
+        "شوق",
+        "لهفة"
+      ],
+      "intensity": 4,
+      "tone": "رومانسي",
+      "relationship_stage": "حب متقلب",
+      "preferred_style": "كلاسيكي قديم",
+      "poetic_form": "شعر عمودي",
+      "preferred_bahr": "طويل",
+      "preferred_bahr_subtype": "تام",
+      "preferred_rhyme_letter": "ي",
+      "poem_categories": [
+        "قصائد غزل"
+      ],
+      "keywords": [
+        "فقد",
+        "يجمع",
+        "الله",
+        "الشتيتين",
+        "بعدما",
+        "يظنان",
+        "الظن",
+        "تلاقيا",
+        "وخبرتماني",
+        "تيماء"
+      ],
+      "location_mentions": [],
+      "time_reference": "الماضي القريب",
+      "poetic_goal": "اعتراف حب",
+      "story_perspective": "أنا",
+      "audience_focus": "الحبيب/الشريك",
+      "name_mentioned": null,
+      "sentiment_polarity": "مختلط متوازن",
+      "length_preference": "متوسطة طويلة",
+      "language_register": "فصحى كلاسيكية",
+      "regional_dialect": "فصحى",
+      "themes": [
+        "الحب والرومانسية",
+        "الحنين والذكريات"
+      ],
+      "avoid_topics": [],
+      "metaphor_density": "كثيف",
+      "rhyme_preference": "موحد (قافية واحدة)",
+      "pace": "بطيء وتأملي",
+      "complexity_level": "معقد",
+      "era_preference": "إسلامي مبكر",
+      "poet_gender_preference": "ذكر",
+      "nsfw": false,
+      "explanation_level": "تفصيلي",
+      "embedding_prompt": "ابحث عن قصيدة بأسلوب كلاسيكي قديم من البحر طويل بقافية ي تحكي عن الحب والرومانسية، الحنين والذكريات وتعبر عن مشاعر حب، شوق، لهفة لتلبي هدف اعتراف حب.",
+      "confidence": 3,
+      "ambiguity_level": 3,
+      "context_clarity": 3,
+      "debug_notes": "المعطيات مبنية على بيانات التعريف والأبيات المختارة وقد تحتاج مراجعة بشرية."
+    }
+  },
+  {
+    "poem_id": 19,
+    "era": "Mamluk",
+    "poem_title": "هل البانُ يحكي من معاطفك القدا",
+    "poet": "يوسف الثالث",
+    "poet_gender": "m",
+    "meter": "taweel",
+    "sub_meter": "complete",
+    "bahr": "طويل",
+    "bahr_part": "تام",
+    "rhyme": "dal",
+    "qafiyah": "د",
+    "type_ar": "قصائد عامه",
+    "type_en": "general",
+    "link": "https://poetry.dctabudhabi.ae/#/poems/59592-%D9%87%D9%84-%D8%A7%D9%84%D8%A8%D8%A7%D9%86-%D9%8A%D8%AD%D9%83%D9%8A-%D9%85%D9%86-%D9%85%D8%B9%D8%A7%D8%B7%D9%81%D9%83-%D8%A7%D9%84%D9%82%D8%AF%D8%A7",
+    "sample_verses": [
+      {
+        "first_hemistich": "تخيرت من نعمان عود أراكة",
+        "second_hemistich": "لهند ولكن من يبلغه هندا"
+      },
+      {
+        "first_hemistich": "هل البان يحكي من معاطفك القدا",
+        "second_hemistich": "أو الورد في توريده يشبه الخدا"
+      },
+      {
+        "first_hemistich": "لقد أخطأ التشبيه من حسب السها",
+        "second_hemistich": "يقاوم في أفاقه القمر السعدا"
+      },
+      {
+        "first_hemistich": "وهل لحلي ليلى نطير وإن هم",
+        "second_hemistich": "يظنون منها الثغر قد أشبه العقدا"
+      }
+    ],
+    "analysis_template": {
+      "query_summary": "مستخدم يريد قصيدة عربية كلاسيكية تحمل معاني العزة والإرشاد.",
+      "situation_context": "يريد مقطعاً عربيًا فصيحاً يحفّز السامعين على الثبات والاعتزاز.",
+      "emotions": [
+        "فخر",
+        "عزة",
+        "أمل"
+      ],
+      "intensity": 3,
+      "tone": "حماسي",
+      "relationship_stage": "غير محدد",
+      "preferred_style": "كلاسيكي قديم",
+      "poetic_form": "شعر عمودي",
+      "preferred_bahr": "طويل",
+      "preferred_bahr_subtype": "تام",
+      "preferred_rhyme_letter": "د",
+      "poem_categories": [
+        "قصائد عامه"
+      ],
+      "keywords": [
+        "تخيرت",
+        "نعمان",
+        "عود",
+        "أراكة",
+        "لهند",
+        "ولكن",
+        "يبلغه",
+        "هندا",
+        "البان",
+        "يحكي"
+      ],
+      "location_mentions": [],
+      "time_reference": "زمن ممتد",
+      "poetic_goal": "نصح وإرشاد",
+      "story_perspective": "أنا",
+      "audience_focus": "الجمهور العام",
+      "name_mentioned": null,
+      "sentiment_polarity": "محايد إيجابي",
+      "length_preference": "متوسطة طويلة",
+      "language_register": "فصحى كلاسيكية",
+      "regional_dialect": "فصحى",
+      "themes": [
+        "العدل والظلم",
+        "الفخر والاعتزاز"
+      ],
+      "avoid_topics": [],
+      "metaphor_density": "متوسط",
+      "rhyme_preference": "موحد (قافية واحدة)",
+      "pace": "بطيء وتأملي",
+      "complexity_level": "معقد",
+      "era_preference": "إسلامي مبكر",
+      "poet_gender_preference": "ذكر",
+      "nsfw": false,
+      "explanation_level": "تفصيلي",
+      "embedding_prompt": "ابحث عن قصيدة بأسلوب كلاسيكي قديم من البحر طويل بقافية د تحكي عن العدل والظلم، الفخر والاعتزاز وتعبر عن مشاعر فخر، عزة، أمل لتلبي هدف نصح وإرشاد.",
+      "confidence": 3,
+      "ambiguity_level": 3,
+      "context_clarity": 3,
+      "debug_notes": "المعطيات مبنية على بيانات التعريف والأبيات المختارة وقد تحتاج مراجعة بشرية."
+    }
+  },
+  {
+    "poem_id": 20,
+    "era": "Andalusian",
+    "poem_title": "يَا مُقْلةَ الرَّشإِ الغَري",
+    "poet": "ابن عبد ربه الأندلسي",
+    "poet_gender": "m",
+    "meter": "kamel",
+    "sub_meter": "complete",
+    "bahr": "كامل",
+    "bahr_part": "تام",
+    "rhyme": "raa",
+    "qafiyah": "ر",
+    "type_ar": "قصائد قصيره",
+    "type_en": "short poems",
+    "link": "https://poetry.dctabudhabi.ae/#/poems/39318-%D9%8A%D8%A7-%D9%85%D9%82%D9%84%D8%A9-%D8%A7%D9%84%D8%B1%D8%B4%D8%A5-%D8%A7%D9%84%D8%BA%D8%B1%D9%8A",
+    "sample_verses": [
+      {
+        "first_hemistich": "أبني لا تظلم بمك",
+        "second_hemistich": "كة لا الصغير ولا الكبير"
+      },
+      {
+        "first_hemistich": "يا مقلة الرشإ الغري",
+        "second_hemistich": "ر وشقة القمر المنير"
+      },
+      {
+        "first_hemistich": "ما رنقت عيناك لي",
+        "second_hemistich": "بين الأكلة والستور"
+      },
+      {
+        "first_hemistich": "إلا وضعت يدي على",
+        "second_hemistich": "قلبي مخافة أن يطير"
+      }
+    ],
+    "analysis_template": {
+      "query_summary": "قارئ يحتاج مقطعاً قصيراً من الحكمة يلخص دروس الحياة بلغة رشيقة.",
+      "situation_context": "يبحث عن ومضة شعرية قصيرة يقولها في مجلس ثقافي لتلخيص الحكمة.",
+      "emotions": [
+        "أمل",
+        "تفاؤل",
+        "رضا"
+      ],
+      "intensity": 3,
+      "tone": "تأملي",
+      "relationship_stage": "غير محدد",
+      "preferred_style": "كلاسيكي قديم",
+      "poetic_form": "شعر عمودي",
+      "preferred_bahr": "كامل",
+      "preferred_bahr_subtype": "تام",
+      "preferred_rhyme_letter": "ر",
+      "poem_categories": [
+        "قصائد قصيره"
+      ],
+      "keywords": [
+        "أبني",
+        "تظلم",
+        "بمك",
+        "الصغير",
+        "الكبير",
+        "مقلة",
+        "الرشإ",
+        "الغري",
+        "وشقة",
+        "القمر"
+      ],
+      "location_mentions": [],
+      "time_reference": "زمن ممتد",
+      "poetic_goal": "نصح وإرشاد",
+      "story_perspective": "أنا",
+      "audience_focus": "الجمهور العام",
+      "name_mentioned": null,
+      "sentiment_polarity": "محايد إيجابي",
+      "length_preference": "قصيرة",
+      "language_register": "فصحى كلاسيكية",
+      "regional_dialect": "فصحى",
+      "themes": [
+        "الفلسفة والحكمة",
+        "القيم البدوية"
+      ],
+      "avoid_topics": [],
+      "metaphor_density": "متوسط",
+      "rhyme_preference": "موحد (قافية واحدة)",
+      "pace": "متوسط",
+      "complexity_level": "معقد",
+      "era_preference": "أندلسي",
+      "poet_gender_preference": "ذكر",
+      "nsfw": false,
+      "explanation_level": "تفصيلي",
+      "embedding_prompt": "ابحث عن قصيدة بأسلوب كلاسيكي قديم من البحر كامل بقافية ر تحكي عن الفلسفة والحكمة، القيم البدوية وتعبر عن مشاعر أمل، تفاؤل، رضا لتلبي هدف نصح وإرشاد.",
+      "confidence": 3,
+      "ambiguity_level": 3,
+      "context_clarity": 3,
+      "debug_notes": "المعطيات مبنية على بيانات التعريف والأبيات المختارة وقد تحتاج مراجعة بشرية."
+    }
+  },
+  {
+    "poem_id": 21,
+    "era": "Andalusian",
+    "poem_title": "وذي حاجةٍ ما باح وقد بدت",
+    "poet": "زينب بنت فروة المرية",
+    "poet_gender": "f",
+    "meter": "taweel",
+    "sub_meter": "complete",
+    "bahr": "طويل",
+    "bahr_part": "تام",
+    "rhyme": "lam",
+    "qafiyah": "ل",
+    "type_ar": "",
+    "type_en": "unspecified",
+    "link": "https://poetry.dctabudhabi.ae/#/poems/97573-%D9%88%D8%B0%D9%8A-%D8%AD%D8%A7%D8%AC%D8%A9-%D9%85%D8%A7-%D8%A8%D8%A7%D8%AD-%D9%88%D9%82%D8%AF-%D8%A8%D8%AF%D8%AA",
+    "sample_verses": [
+      {
+        "first_hemistich": "تخالك تهوى غيرها فكأنما",
+        "second_hemistich": "لها في تظنيها عليك دليل"
+      },
+      {
+        "first_hemistich": "وذي حاجة ما باح وقد بدت",
+        "second_hemistich": "شواكل منها ما إليك سبيل"
+      },
+      {
+        "first_hemistich": "لنا صاحب لا نشتهي أن نخونه",
+        "second_hemistich": "وأنت لأخرى فارع ذاك خليل"
+      }
+    ],
+    "analysis_template": {
+      "query_summary": "مستخدم يريد قصيدة عربية كلاسيكية تحمل معاني العزة والإرشاد.",
+      "situation_context": "يريد مقطعاً عربيًا فصيحاً يحفّز السامعين على الثبات والاعتزاز.",
+      "emotions": [
+        "فخر",
+        "عزة",
+        "أمل"
+      ],
+      "intensity": 3,
+      "tone": "حماسي",
+      "relationship_stage": "غير محدد",
+      "preferred_style": "كلاسيكي قديم",
+      "poetic_form": "شعر عمودي",
+      "preferred_bahr": "طويل",
+      "preferred_bahr_subtype": "تام",
+      "preferred_rhyme_letter": "ل",
+      "poem_categories": [
+        "قصائد عامه"
+      ],
+      "keywords": [
+        "تخالك",
+        "تهوى",
+        "غيرها",
+        "فكأنما",
+        "لها",
+        "تظنيها",
+        "عليك",
+        "دليل",
+        "وذي",
+        "حاجة"
+      ],
+      "location_mentions": [],
+      "time_reference": "زمن ممتد",
+      "poetic_goal": "نصح وإرشاد",
+      "story_perspective": "أنا",
+      "audience_focus": "الجمهور العام",
+      "name_mentioned": null,
+      "sentiment_polarity": "محايد إيجابي",
+      "length_preference": "متوسطة طويلة",
+      "language_register": "فصحى كلاسيكية",
+      "regional_dialect": "فصحى",
+      "themes": [
+        "العدل والظلم",
+        "الفخر والاعتزاز"
+      ],
+      "avoid_topics": [],
+      "metaphor_density": "متوسط",
+      "rhyme_preference": "موحد (قافية واحدة)",
+      "pace": "بطيء وتأملي",
+      "complexity_level": "معقد",
+      "era_preference": "أندلسي",
+      "poet_gender_preference": "أنثى",
+      "nsfw": false,
+      "explanation_level": "تفصيلي",
+      "embedding_prompt": "ابحث عن قصيدة بأسلوب كلاسيكي قديم من البحر طويل بقافية ل تحكي عن العدل والظلم، الفخر والاعتزاز وتعبر عن مشاعر فخر، عزة، أمل لتلبي هدف نصح وإرشاد.",
+      "confidence": 3,
+      "ambiguity_level": 3,
+      "context_clarity": 3,
+      "debug_notes": "المعطيات مبنية على بيانات التعريف والأبيات المختارة وقد تحتاج مراجعة بشرية."
+    }
+  },
+  {
+    "poem_id": 22,
+    "era": "Dual_eras",
+    "poem_title": "وَأُعرِضُ عَن مَطاعِمَ قَد أَراها",
+    "poet": "بَشّارِ بنِ بُرد",
+    "poet_gender": "m",
+    "meter": "wafer",
+    "sub_meter": "complete",
+    "bahr": "وافر",
+    "bahr_part": "تام",
+    "rhyme": "alif",
+    "qafiyah": "ا",
+    "type_ar": "قصائد قصيره",
+    "type_en": "short poems",
+    "link": "https://poetry.dctabudhabi.ae/#/poems/6844-%D9%88%D8%A3%D8%B9%D8%B1%D8%B6-%D8%B9%D9%86-%D9%85%D8%B7%D8%A7%D8%B9%D9%85-%D9%82%D8%AF-%D8%A3%D8%B1%D8%A7%D9%87%D8%A7",
+    "sample_verses": [
+      {
+        "first_hemistich": "فلا وأبيك ما في العيش خير",
+        "second_hemistich": "ولا الدنيا إذا ذهب الحياء"
+      },
+      {
+        "first_hemistich": "وأعرض عن مطاعم قد أراها",
+        "second_hemistich": "فأتركها وفي بطني انطواء"
+      }
+    ],
+    "analysis_template": {
+      "query_summary": "قارئ يحتاج مقطعاً قصيراً من الحكمة يلخص دروس الحياة بلغة رشيقة.",
+      "situation_context": "يبحث عن ومضة شعرية قصيرة يقولها في مجلس ثقافي لتلخيص الحكمة.",
+      "emotions": [
+        "أمل",
+        "تفاؤل",
+        "رضا"
+      ],
+      "intensity": 3,
+      "tone": "تأملي",
+      "relationship_stage": "غير محدد",
+      "preferred_style": "كلاسيكي حديث",
+      "poetic_form": "شعر عمودي",
+      "preferred_bahr": "وافر",
+      "preferred_bahr_subtype": "تام",
+      "preferred_rhyme_letter": "ا",
+      "poem_categories": [
+        "قصائد قصيره"
+      ],
+      "keywords": [
+        "فلا",
+        "وأبيك",
+        "العيش",
+        "خير",
+        "الدنيا",
+        "إذا",
+        "ذهب",
+        "الحياء",
+        "وأعرض",
+        "مطاعم"
+      ],
+      "location_mentions": [],
+      "time_reference": "زمن ممتد",
+      "poetic_goal": "نصح وإرشاد",
+      "story_perspective": "أنا",
+      "audience_focus": "الجمهور العام",
+      "name_mentioned": null,
+      "sentiment_polarity": "محايد إيجابي",
+      "length_preference": "قصيرة",
+      "language_register": "فصحى حديثة",
+      "regional_dialect": "فصحى",
+      "themes": [
+        "الفلسفة والحكمة",
+        "القيم البدوية"
+      ],
+      "avoid_topics": [],
+      "metaphor_density": "متوسط",
+      "rhyme_preference": "موحد (قافية واحدة)",
+      "pace": "متوسط",
+      "complexity_level": "متوسط",
+      "era_preference": "حديث (1800-1950)",
+      "poet_gender_preference": "ذكر",
+      "nsfw": false,
+      "explanation_level": "تفصيلي",
+      "embedding_prompt": "ابحث عن قصيدة بأسلوب كلاسيكي حديث من البحر وافر بقافية ا تحكي عن الفلسفة والحكمة، القيم البدوية وتعبر عن مشاعر أمل، تفاؤل، رضا لتلبي هدف نصح وإرشاد.",
+      "confidence": 3,
+      "ambiguity_level": 3,
+      "context_clarity": 3,
+      "debug_notes": "المعطيات مبنية على بيانات التعريف والأبيات المختارة وقد تحتاج مراجعة بشرية."
+    }
+  },
+  {
+    "poem_id": 23,
+    "era": "Modern",
+    "poem_title": "لك النصح يا ذات العفاف المسود",
+    "poet": "عبد العزيز صبري",
+    "poet_gender": "m",
+    "meter": "taweel",
+    "sub_meter": "complete",
+    "bahr": "طويل",
+    "bahr_part": "تام",
+    "rhyme": "dal",
+    "qafiyah": "د",
+    "type_ar": "قصائد عامه",
+    "type_en": "general",
+    "link": "https://poetry.dctabudhabi.ae/#/poems/130817-%D9%84%D9%83-%D8%A7%D9%84%D9%86%D8%B5%D8%AD-%D9%8A%D8%A7-%D8%B0%D8%A7%D8%AA-%D8%A7%D9%84%D8%B9%D9%81%D8%A7%D9%81-%D8%A7%D9%84%D9%85%D8%B3%D9%88%D8%AF",
+    "sample_verses": [
+      {
+        "first_hemistich": "عن المرء لا تسأل وسل عن قرينه",
+        "second_hemistich": "فكل قرين بالمقارن يقتدي"
+      },
+      {
+        "first_hemistich": "عن المرء لا تسأل وسل عن قرينه",
+        "second_hemistich": "فكل قرين بالمقارن يقتدي"
+      },
+      {
+        "first_hemistich": "لك النصح يا ذات العفاف المسود",
+        "second_hemistich": "يصوغ لألي عقدة كل مرشد"
+      },
+      {
+        "first_hemistich": "دعي النقص واستهدي بسيارة العلا",
+        "second_hemistich": "وعدي معدات السعادة وانجدي"
+      }
+    ],
+    "analysis_template": {
+      "query_summary": "مستخدم يريد قصيدة عربية كلاسيكية تحمل معاني العزة والإرشاد.",
+      "situation_context": "يريد مقطعاً عربيًا فصيحاً يحفّز السامعين على الثبات والاعتزاز.",
+      "emotions": [
+        "فخر",
+        "عزة",
+        "أمل"
+      ],
+      "intensity": 3,
+      "tone": "حماسي",
+      "relationship_stage": "غير محدد",
+      "preferred_style": "حديث معاصر",
+      "poetic_form": "شعر عمودي",
+      "preferred_bahr": "طويل",
+      "preferred_bahr_subtype": "تام",
+      "preferred_rhyme_letter": "د",
+      "poem_categories": [
+        "قصائد عامه"
+      ],
+      "keywords": [
+        "المرء",
+        "تسأل",
+        "وسل",
+        "قرينه",
+        "فكل",
+        "قرين",
+        "بالمقارن",
+        "يقتدي",
+        "النصح",
+        "ذات"
+      ],
+      "location_mentions": [],
+      "time_reference": "زمن ممتد",
+      "poetic_goal": "نصح وإرشاد",
+      "story_perspective": "أنا",
+      "audience_focus": "الجمهور العام",
+      "name_mentioned": null,
+      "sentiment_polarity": "محايد إيجابي",
+      "length_preference": "متوسطة طويلة",
+      "language_register": "فصحى حديثة",
+      "regional_dialect": "فصحى",
+      "themes": [
+        "العدل والظلم",
+        "الفخر والاعتزاز"
+      ],
+      "avoid_topics": [],
+      "metaphor_density": "متوسط",
+      "rhyme_preference": "موحد (قافية واحدة)",
+      "pace": "بطيء وتأملي",
+      "complexity_level": "متوسط",
+      "era_preference": "معاصر (1950-الآن)",
+      "poet_gender_preference": "ذكر",
+      "nsfw": false,
+      "explanation_level": "متوسط",
+      "embedding_prompt": "ابحث عن قصيدة بأسلوب حديث معاصر من البحر طويل بقافية د تحكي عن العدل والظلم، الفخر والاعتزاز وتعبر عن مشاعر فخر، عزة، أمل لتلبي هدف نصح وإرشاد.",
+      "confidence": 3,
+      "ambiguity_level": 3,
+      "context_clarity": 3,
+      "debug_notes": "المعطيات مبنية على بيانات التعريف والأبيات المختارة وقد تحتاج مراجعة بشرية."
+    }
+  },
+  {
+    "poem_id": 24,
+    "era": "Ottoman",
+    "poem_title": "رُبَّ شَمسٍ طَلَعَت بِدُجًى",
+    "poet": "حمدون بن الحاج السلمي",
+    "poet_gender": "m",
+    "meter": "madeed",
+    "sub_meter": "majzuu",
+    "bahr": "مديد",
+    "bahr_part": "مجزوء",
+    "rhyme": "raa",
+    "qafiyah": "ر",
+    "type_ar": "قصائد قصيره",
+    "type_en": "short poems",
+    "link": "https://poetry.dctabudhabi.ae/#/poems/114244-%D8%B1%D8%A8-%D8%B4%D9%85%D8%B3-%D8%B7%D9%84%D8%B9%D8%AA-%D8%A8%D8%AF%D8%AC%D9%89",
+    "sample_verses": [
+      {
+        "first_hemistich": "رب نار بت أرمقها",
+        "second_hemistich": "تقضم الهندي والغارا"
+      },
+      {
+        "first_hemistich": "رب نار بت أرمقها",
+        "second_hemistich": "تقضم الهندي والغارا"
+      },
+      {
+        "first_hemistich": "رب شمس طلعت بدجى",
+        "second_hemistich": "فمحت حالكه أنوارا"
+      },
+      {
+        "first_hemistich": "بذراعي والهلال له",
+        "second_hemistich": "من سنا خلخالها غارا"
+      }
+    ],
+    "analysis_template": {
+      "query_summary": "قارئ يحتاج مقطعاً قصيراً من الحكمة يلخص دروس الحياة بلغة رشيقة.",
+      "situation_context": "يبحث عن ومضة شعرية قصيرة يقولها في مجلس ثقافي لتلخيص الحكمة.",
+      "emotions": [
+        "أمل",
+        "تفاؤل",
+        "رضا"
+      ],
+      "intensity": 3,
+      "tone": "تأملي",
+      "relationship_stage": "غير محدد",
+      "preferred_style": "كلاسيكي قديم",
+      "poetic_form": "شعر عمودي",
+      "preferred_bahr": "مديد",
+      "preferred_bahr_subtype": "مجزوء",
+      "preferred_rhyme_letter": "ر",
+      "poem_categories": [
+        "قصائد قصيره"
+      ],
+      "keywords": [
+        "نار",
+        "أرمقها",
+        "تقضم",
+        "الهندي",
+        "والغارا",
+        "شمس",
+        "طلعت",
+        "بدجى",
+        "فمحت",
+        "حالكه"
+      ],
+      "location_mentions": [],
+      "time_reference": "زمن ممتد",
+      "poetic_goal": "نصح وإرشاد",
+      "story_perspective": "أنا",
+      "audience_focus": "الجمهور العام",
+      "name_mentioned": null,
+      "sentiment_polarity": "محايد إيجابي",
+      "length_preference": "قصيرة",
+      "language_register": "فصحى كلاسيكية",
+      "regional_dialect": "فصحى",
+      "themes": [
+        "الفلسفة والحكمة",
+        "القيم البدوية"
+      ],
+      "avoid_topics": [],
+      "metaphor_density": "متوسط",
+      "rhyme_preference": "موحد (قافية واحدة)",
+      "pace": "بطيء وتأملي",
+      "complexity_level": "معقد",
+      "era_preference": "عثماني",
+      "poet_gender_preference": "ذكر",
+      "nsfw": false,
+      "explanation_level": "تفصيلي",
+      "embedding_prompt": "ابحث عن قصيدة بأسلوب كلاسيكي قديم من البحر مديد بقافية ر تحكي عن الفلسفة والحكمة، القيم البدوية وتعبر عن مشاعر أمل، تفاؤل، رضا لتلبي هدف نصح وإرشاد.",
+      "confidence": 3,
+      "ambiguity_level": 3,
+      "context_clarity": 3,
+      "debug_notes": "المعطيات مبنية على بيانات التعريف والأبيات المختارة وقد تحتاج مراجعة بشرية."
+    }
+  },
+  {
+    "poem_id": 25,
+    "era": "Modern",
+    "poem_title": "عليك سلام الله دأبا يؤوب",
+    "poet": "محمد بن الشيخ سيدي",
+    "poet_gender": "m",
+    "meter": "taweel",
+    "sub_meter": "complete",
+    "bahr": "طويل",
+    "bahr_part": "تام",
+    "rhyme": "baa",
+    "qafiyah": "ب",
+    "type_ar": "قصائد عامه",
+    "type_en": "general",
+    "link": "https://poetry.dctabudhabi.ae/#/poems/118313-%D8%B9%D9%84%D9%8A%D9%83-%D8%B3%D9%84%D8%A7%D9%85-%D8%A7%D9%84%D9%84%D9%87-%D8%AF%D8%A3%D8%A8%D8%A7-%D9%8A%D8%A4%D9%88%D8%A8",
+    "sample_verses": [
+      {
+        "first_hemistich": "تعفق بالارطى لها وارادها",
+        "second_hemistich": "رجال فبذت نبلهم وكليب"
+      },
+      {
+        "first_hemistich": "عليك سلام الله دأبا يؤوب",
+        "second_hemistich": "باطيب من نيل الوصال حبيب"
+      },
+      {
+        "first_hemistich": "يطاوعه التكميل في كل مسلك",
+        "second_hemistich": "على رغمه طوع الزمام اديب"
+      },
+      {
+        "first_hemistich": "فللشمس دلو من سناه صغيرة",
+        "second_hemistich": "وللمسك ايضا من شذاه ذنوب"
+      }
+    ],
+    "analysis_template": {
+      "query_summary": "مستخدم يريد قصيدة عربية كلاسيكية تحمل معاني العزة والإرشاد.",
+      "situation_context": "يريد مقطعاً عربيًا فصيحاً يحفّز السامعين على الثبات والاعتزاز.",
+      "emotions": [
+        "فخر",
+        "عزة",
+        "أمل"
+      ],
+      "intensity": 3,
+      "tone": "حماسي",
+      "relationship_stage": "غير محدد",
+      "preferred_style": "حديث معاصر",
+      "poetic_form": "شعر عمودي",
+      "preferred_bahr": "طويل",
+      "preferred_bahr_subtype": "تام",
+      "preferred_rhyme_letter": "ب",
+      "poem_categories": [
+        "قصائد عامه"
+      ],
+      "keywords": [
+        "تعفق",
+        "بالارطى",
+        "لها",
+        "وارادها",
+        "رجال",
+        "فبذت",
+        "نبلهم",
+        "وكليب",
+        "عليك",
+        "سلام"
+      ],
+      "location_mentions": [],
+      "time_reference": "زمن ممتد",
+      "poetic_goal": "نصح وإرشاد",
+      "story_perspective": "أنا",
+      "audience_focus": "الجمهور العام",
+      "name_mentioned": null,
+      "sentiment_polarity": "محايد إيجابي",
+      "length_preference": "متوسطة طويلة",
+      "language_register": "فصحى حديثة",
+      "regional_dialect": "فصحى",
+      "themes": [
+        "العدل والظلم",
+        "الفخر والاعتزاز"
+      ],
+      "avoid_topics": [],
+      "metaphor_density": "متوسط",
+      "rhyme_preference": "موحد (قافية واحدة)",
+      "pace": "بطيء وتأملي",
+      "complexity_level": "متوسط",
+      "era_preference": "معاصر (1950-الآن)",
+      "poet_gender_preference": "ذكر",
+      "nsfw": false,
+      "explanation_level": "متوسط",
+      "embedding_prompt": "ابحث عن قصيدة بأسلوب حديث معاصر من البحر طويل بقافية ب تحكي عن العدل والظلم، الفخر والاعتزاز وتعبر عن مشاعر فخر، عزة، أمل لتلبي هدف نصح وإرشاد.",
+      "confidence": 3,
+      "ambiguity_level": 3,
+      "context_clarity": 3,
+      "debug_notes": "المعطيات مبنية على بيانات التعريف والأبيات المختارة وقد تحتاج مراجعة بشرية."
+    }
+  },
+  {
+    "poem_id": 26,
+    "era": "Ayyubid",
+    "poem_title": "لقد عمَّ جُودُ الأفضَلَ السَّيِّدَ الوَرَى",
+    "poet": "أسامة بن منقذ",
+    "poet_gender": "m",
+    "meter": "unspecified",
+    "sub_meter": "",
+    "bahr": "",
+    "bahr_part": "",
+    "rhyme": "baa",
+    "qafiyah": "ب",
+    "type_ar": "قصائد مدح",
+    "type_en": "praise poems",
+    "link": "https://poetry.dctabudhabi.ae/#/poems/31993-%D9%84%D9%82%D8%AF-%D8%B9%D9%85-%D8%AC%D9%88%D8%AF-%D8%A7%D9%84%D8%A3%D9%81%D8%B6%D9%84-%D8%A7%D9%84%D8%B3%D9%8A%D8%AF-%D8%A7%D9%84%D9%88%D8%B1%D9%89",
+    "sample_verses": [
+      {
+        "first_hemistich": "وفي كل حي قد خبطت بنعمة",
+        "second_hemistich": "فحق لشأس من نداك ذنوب"
+      },
+      {
+        "first_hemistich": "وفي كل حي قد خبطت بنعمة",
+        "second_hemistich": "فحق لشأس من نداك ذنوب"
+      },
+      {
+        "first_hemistich": "لقد عم جود الأفضل السيد الورى",
+        "second_hemistich": "وأغنى غناء الغيث حيث يصوب"
+      },
+      {
+        "first_hemistich": "أعدت ربيع الناس في كل بلدة",
+        "second_hemistich": "فليس بها للرائدين جدوب"
+      }
+    ],
+    "analysis_template": {
+      "query_summary": "باحث عن قصيدة مدح تقليدية تمجد الممدوح وتبرز مروءته وكرمه.",
+      "situation_context": "يستعد لمدح شيخ القبيلة أو قائد كريم في محفل عام ويحتاج أبياتاً فخمة.",
+      "emotions": [
+        "فخر",
+        "امتنان",
+        "عزة"
+      ],
+      "intensity": 3,
+      "tone": "ملهم",
+      "relationship_stage": "غير محدد",
+      "preferred_style": "كلاسيكي قديم",
+      "poetic_form": "شعر عمودي",
+      "preferred_bahr": "غير محدد",
+      "preferred_bahr_subtype": "غير محدد",
+      "preferred_rhyme_letter": "ب",
+      "poem_categories": [
+        "قصائد مدح"
+      ],
+      "keywords": [
+        "وفي",
+        "خبطت",
+        "بنعمة",
+        "فحق",
+        "لشأس",
+        "نداك",
+        "ذنوب",
+        "لقد",
+        "جود",
+        "الأفضل"
+      ],
+      "location_mentions": [],
+      "time_reference": "الحاضر",
+      "poetic_goal": "احتفال",
+      "story_perspective": "أنا",
+      "audience_focus": "القبيلة",
+      "name_mentioned": null,
+      "sentiment_polarity": "إيجابي",
+      "length_preference": "غير محدد",
+      "language_register": "فصحى كلاسيكية",
+      "regional_dialect": "فصحى",
+      "themes": [
+        "الفخر والاعتزاز",
+        "العائلة والقبيلة"
+      ],
+      "avoid_topics": [],
+      "metaphor_density": "متوسط",
+      "rhyme_preference": "موحد (قافية واحدة)",
+      "pace": "غير محدد",
+      "complexity_level": "معقد",
+      "era_preference": "إسلامي مبكر",
+      "poet_gender_preference": "ذكر",
+      "nsfw": false,
+      "explanation_level": "تفصيلي",
+      "embedding_prompt": "ابحث عن قصيدة بأسلوب كلاسيكي قديم من البحر موزون بقافية ب تحكي عن الفخر والاعتزاز، العائلة والقبيلة وتعبر عن مشاعر فخر، امتنان، عزة لتلبي هدف احتفال.",
+      "confidence": 3,
+      "ambiguity_level": 3,
+      "context_clarity": 3,
+      "debug_notes": "المعطيات مبنية على بيانات التعريف والأبيات المختارة وقد تحتاج مراجعة بشرية."
+    }
+  },
+  {
+    "poem_id": 27,
+    "era": "Ottoman",
+    "poem_title": "ألا من مبلغٌ فتيانَ فهمٍ",
+    "poet": "حمدون بن الحاج السلمي",
+    "poet_gender": "m",
+    "meter": "wafer",
+    "sub_meter": "complete",
+    "bahr": "وافر",
+    "bahr_part": "تام",
+    "rhyme": "noon",
+    "qafiyah": "ن",
+    "type_ar": "قصائد عامه",
+    "type_en": "general",
+    "link": "https://poetry.dctabudhabi.ae/#/poems/114429-%D8%A3%D9%84%D8%A7-%D9%85%D9%86-%D9%85%D8%A8%D9%84%D8%BA-%D9%81%D8%AA%D9%8A%D8%A7%D9%86-%D9%81%D9%87%D9%85",
+    "sample_verses": [
+      {
+        "first_hemistich": "ألا من مبلغ فتيان فهم",
+        "second_hemistich": "بما لاقيت عند رحى بطان"
+      },
+      {
+        "first_hemistich": "بأني قد لقيت الغول تهوي",
+        "second_hemistich": "بسهب كالصحيفة صحصحان"
+      },
+      {
+        "first_hemistich": "بأني قد لقيت الغول تهوي",
+        "second_hemistich": "بسهب كالصحيفة صحصحان"
+      },
+      {
+        "first_hemistich": "فأضربها بلا دهش فخرت",
+        "second_hemistich": "صريعا لليدين وللجران"
+      }
+    ],
+    "analysis_template": {
+      "query_summary": "مستخدم يريد قصيدة عربية كلاسيكية تحمل معاني العزة والإرشاد.",
+      "situation_context": "يريد مقطعاً عربيًا فصيحاً يحفّز السامعين على الثبات والاعتزاز.",
+      "emotions": [
+        "فخر",
+        "عزة",
+        "أمل"
+      ],
+      "intensity": 3,
+      "tone": "حماسي",
+      "relationship_stage": "غير محدد",
+      "preferred_style": "كلاسيكي قديم",
+      "poetic_form": "شعر عمودي",
+      "preferred_bahr": "وافر",
+      "preferred_bahr_subtype": "تام",
+      "preferred_rhyme_letter": "ن",
+      "poem_categories": [
+        "قصائد عامه"
+      ],
+      "keywords": [
+        "ألا",
+        "مبلغ",
+        "فتيان",
+        "فهم",
+        "بما",
+        "لاقيت",
+        "عند",
+        "رحى",
+        "بطان",
+        "بأني"
+      ],
+      "location_mentions": [],
+      "time_reference": "زمن ممتد",
+      "poetic_goal": "نصح وإرشاد",
+      "story_perspective": "أنا",
+      "audience_focus": "الجمهور العام",
+      "name_mentioned": null,
+      "sentiment_polarity": "محايد إيجابي",
+      "length_preference": "متوسطة طويلة",
+      "language_register": "فصحى كلاسيكية",
+      "regional_dialect": "فصحى",
+      "themes": [
+        "العدل والظلم",
+        "الفخر والاعتزاز"
+      ],
+      "avoid_topics": [],
+      "metaphor_density": "متوسط",
+      "rhyme_preference": "موحد (قافية واحدة)",
+      "pace": "متوسط",
+      "complexity_level": "معقد",
+      "era_preference": "عثماني",
+      "poet_gender_preference": "ذكر",
+      "nsfw": false,
+      "explanation_level": "تفصيلي",
+      "embedding_prompt": "ابحث عن قصيدة بأسلوب كلاسيكي قديم من البحر وافر بقافية ن تحكي عن العدل والظلم، الفخر والاعتزاز وتعبر عن مشاعر فخر، عزة، أمل لتلبي هدف نصح وإرشاد.",
+      "confidence": 3,
+      "ambiguity_level": 3,
+      "context_clarity": 3,
+      "debug_notes": "المعطيات مبنية على بيانات التعريف والأبيات المختارة وقد تحتاج مراجعة بشرية."
+    }
+  },
+  {
+    "poem_id": 28,
+    "era": "Modern",
+    "poem_title": "أهاجك برق في دجى الليل لامع",
+    "poet": "علي الشيخ جعفر",
+    "poet_gender": "m",
+    "meter": "taweel",
+    "sub_meter": "complete",
+    "bahr": "طويل",
+    "bahr_part": "تام",
+    "rhyme": "eain",
+    "qafiyah": "ع",
+    "type_ar": "قصائد عامه",
+    "type_en": "general",
+    "link": "https://poetry.dctabudhabi.ae/#/poems/104412-%D8%A3%D9%87%D8%A7%D8%AC%D9%83-%D8%A8%D8%B1%D9%82-%D9%81%D9%8A-%D8%AF%D8%AC%D9%89-%D8%A7%D9%84%D9%84%D9%8A%D9%84-%D9%84%D8%A7%D9%85%D8%B9",
+    "sample_verses": [
+      {
+        "first_hemistich": "فبت كأني ساورتني ضئيلة",
+        "second_hemistich": "من الرقش في أنيابها السم ناقع"
+      },
+      {
+        "first_hemistich": "أهاجك برق في دجى الليل لامع",
+        "second_hemistich": "نعم واستخفتك الربوع البلاقع"
+      },
+      {
+        "first_hemistich": "أضاء فجلباب الظلام ممزق",
+        "second_hemistich": "كما مزق النقع السيوف القواطع"
+      },
+      {
+        "first_hemistich": "أما وامتطاء العيس في كل مهمه",
+        "second_hemistich": "مواضي كما شاء الهوى ورواجع"
+      }
+    ],
+    "analysis_template": {
+      "query_summary": "مستخدم يريد قصيدة عربية كلاسيكية تحمل معاني العزة والإرشاد.",
+      "situation_context": "يريد مقطعاً عربيًا فصيحاً يحفّز السامعين على الثبات والاعتزاز.",
+      "emotions": [
+        "فخر",
+        "عزة",
+        "أمل"
+      ],
+      "intensity": 3,
+      "tone": "حماسي",
+      "relationship_stage": "غير محدد",
+      "preferred_style": "حديث معاصر",
+      "poetic_form": "شعر عمودي",
+      "preferred_bahr": "طويل",
+      "preferred_bahr_subtype": "تام",
+      "preferred_rhyme_letter": "ع",
+      "poem_categories": [
+        "قصائد عامه"
+      ],
+      "keywords": [
+        "فبت",
+        "كأني",
+        "ساورتني",
+        "ضئيلة",
+        "الرقش",
+        "أنيابها",
+        "السم",
+        "ناقع",
+        "أهاجك",
+        "برق"
+      ],
+      "location_mentions": [],
+      "time_reference": "زمن ممتد",
+      "poetic_goal": "نصح وإرشاد",
+      "story_perspective": "أنا",
+      "audience_focus": "الجمهور العام",
+      "name_mentioned": null,
+      "sentiment_polarity": "محايد إيجابي",
+      "length_preference": "متوسطة طويلة",
+      "language_register": "فصحى حديثة",
+      "regional_dialect": "فصحى",
+      "themes": [
+        "العدل والظلم",
+        "الفخر والاعتزاز"
+      ],
+      "avoid_topics": [],
+      "metaphor_density": "متوسط",
+      "rhyme_preference": "موحد (قافية واحدة)",
+      "pace": "بطيء وتأملي",
+      "complexity_level": "متوسط",
+      "era_preference": "معاصر (1950-الآن)",
+      "poet_gender_preference": "ذكر",
+      "nsfw": false,
+      "explanation_level": "متوسط",
+      "embedding_prompt": "ابحث عن قصيدة بأسلوب حديث معاصر من البحر طويل بقافية ع تحكي عن العدل والظلم، الفخر والاعتزاز وتعبر عن مشاعر فخر، عزة، أمل لتلبي هدف نصح وإرشاد.",
+      "confidence": 3,
+      "ambiguity_level": 3,
+      "context_clarity": 3,
+      "debug_notes": "المعطيات مبنية على بيانات التعريف والأبيات المختارة وقد تحتاج مراجعة بشرية."
+    }
+  },
+  {
+    "poem_id": 29,
+    "era": "Ottoman",
+    "poem_title": "كتائب صبري مُزّقت بعيونه",
+    "poet": "علي الغراب الصفاقسي",
+    "poet_gender": "m",
+    "meter": "taweel",
+    "sub_meter": "complete",
+    "bahr": "طويل",
+    "bahr_part": "تام",
+    "rhyme": "baa",
+    "qafiyah": "ب",
+    "type_ar": "قصائد عامه",
+    "type_en": "general",
+    "link": "https://poetry.dctabudhabi.ae/#/poems/65190-%D9%83%D8%AA%D8%A7%D8%A6%D8%A8-%D8%B5%D8%A8%D8%B1%D9%8A-%D9%85%D8%B2%D9%82%D8%AA-%D8%A8%D8%B9%D9%8A%D9%88%D9%86%D9%87",
+    "sample_verses": [
+      {
+        "first_hemistich": "ولا عيب فيهم غير أن سيوفهم",
+        "second_hemistich": "بهن فلول من قراع الكتائب"
+      },
+      {
+        "first_hemistich": "ولا عيب فيهم غير أن سيوفهم",
+        "second_hemistich": "بهن فلول من قراع الكتائب"
+      },
+      {
+        "first_hemistich": "كتائب صبري مزقت بعيونه",
+        "second_hemistich": "لذاك اشتكت مما بها في الهوادب"
+      },
+      {
+        "first_hemistich": "يقول عذولي قد تشكت جفونه",
+        "second_hemistich": "وذلك عيب قلت لست بصائب"
+      }
+    ],
+    "analysis_template": {
+      "query_summary": "مستخدم يريد قصيدة عربية كلاسيكية تحمل معاني العزة والإرشاد.",
+      "situation_context": "يريد مقطعاً عربيًا فصيحاً يحفّز السامعين على الثبات والاعتزاز.",
+      "emotions": [
+        "فخر",
+        "عزة",
+        "أمل"
+      ],
+      "intensity": 3,
+      "tone": "حماسي",
+      "relationship_stage": "غير محدد",
+      "preferred_style": "كلاسيكي قديم",
+      "poetic_form": "شعر عمودي",
+      "preferred_bahr": "طويل",
+      "preferred_bahr_subtype": "تام",
+      "preferred_rhyme_letter": "ب",
+      "poem_categories": [
+        "قصائد عامه"
+      ],
+      "keywords": [
+        "عيب",
+        "فيهم",
+        "غير",
+        "سيوفهم",
+        "بهن",
+        "فلول",
+        "قراع",
+        "الكتائب",
+        "كتائب",
+        "صبري"
+      ],
+      "location_mentions": [],
+      "time_reference": "زمن ممتد",
+      "poetic_goal": "نصح وإرشاد",
+      "story_perspective": "أنا",
+      "audience_focus": "الجمهور العام",
+      "name_mentioned": null,
+      "sentiment_polarity": "محايد إيجابي",
+      "length_preference": "متوسطة طويلة",
+      "language_register": "فصحى كلاسيكية",
+      "regional_dialect": "فصحى",
+      "themes": [
+        "العدل والظلم",
+        "الفخر والاعتزاز"
+      ],
+      "avoid_topics": [],
+      "metaphor_density": "متوسط",
+      "rhyme_preference": "موحد (قافية واحدة)",
+      "pace": "بطيء وتأملي",
+      "complexity_level": "معقد",
+      "era_preference": "عثماني",
+      "poet_gender_preference": "ذكر",
+      "nsfw": false,
+      "explanation_level": "تفصيلي",
+      "embedding_prompt": "ابحث عن قصيدة بأسلوب كلاسيكي قديم من البحر طويل بقافية ب تحكي عن العدل والظلم، الفخر والاعتزاز وتعبر عن مشاعر فخر، عزة، أمل لتلبي هدف نصح وإرشاد.",
+      "confidence": 3,
+      "ambiguity_level": 3,
+      "context_clarity": 3,
+      "debug_notes": "المعطيات مبنية على بيانات التعريف والأبيات المختارة وقد تحتاج مراجعة بشرية."
+    }
+  },
+  {
+    "poem_id": 30,
+    "era": "Modern",
+    "poem_title": "ذكرت صبابتي من بعد حينٍ",
+    "poet": "زينب فواز",
+    "poet_gender": "f",
+    "meter": "wafer",
+    "sub_meter": "complete",
+    "bahr": "وافر",
+    "bahr_part": "تام",
+    "rhyme": "noon",
+    "qafiyah": "ن",
+    "type_ar": "قصائد مدح",
+    "type_en": "praise poems",
+    "link": "https://poetry.dctabudhabi.ae/#/poems/121106-%D8%B0%D9%83%D8%B1%D8%AA-%D8%B5%D8%A8%D8%A7%D8%A8%D8%AA%D9%8A-%D9%85%D9%86-%D8%A8%D8%B9%D8%AF-%D8%AD%D9%8A%D9%86",
+    "sample_verses": [
+      {
+        "first_hemistich": "ذكرت صبابتي من بعد حين",
+        "second_hemistich": "فعاد لي القديم من الجنون"
+      },
+      {
+        "first_hemistich": "وحن الى الحبيب القلب مني",
+        "second_hemistich": "فهاج غرامه قبل السكون"
+      },
+      {
+        "first_hemistich": "اتطلب سلوة مني رجال",
+        "second_hemistich": "أقل الناس علما باليقين"
+      }
+    ],
+    "analysis_template": {
+      "query_summary": "باحث عن قصيدة مدح تقليدية تمجد الممدوح وتبرز مروءته وكرمه.",
+      "situation_context": "يستعد لمدح شيخ القبيلة أو قائد كريم في محفل عام ويحتاج أبياتاً فخمة.",
+      "emotions": [
+        "فخر",
+        "امتنان",
+        "عزة"
+      ],
+      "intensity": 3,
+      "tone": "ملهم",
+      "relationship_stage": "غير محدد",
+      "preferred_style": "حديث معاصر",
+      "poetic_form": "شعر عمودي",
+      "preferred_bahr": "وافر",
+      "preferred_bahr_subtype": "تام",
+      "preferred_rhyme_letter": "ن",
+      "poem_categories": [
+        "قصائد مدح"
+      ],
+      "keywords": [
+        "ذكرت",
+        "صبابتي",
+        "بعد",
+        "حين",
+        "فعاد",
+        "القديم",
+        "الجنون",
+        "وحن",
+        "الى",
+        "الحبيب"
+      ],
+      "location_mentions": [],
+      "time_reference": "الحاضر",
+      "poetic_goal": "احتفال",
+      "story_perspective": "أنا",
+      "audience_focus": "القبيلة",
+      "name_mentioned": null,
+      "sentiment_polarity": "إيجابي",
+      "length_preference": "متوسطة طويلة",
+      "language_register": "فصحى حديثة",
+      "regional_dialect": "فصحى",
+      "themes": [
+        "الفخر والاعتزاز",
+        "العائلة والقبيلة"
+      ],
+      "avoid_topics": [],
+      "metaphor_density": "متوسط",
+      "rhyme_preference": "موحد (قافية واحدة)",
+      "pace": "متوسط",
+      "complexity_level": "متوسط",
+      "era_preference": "معاصر (1950-الآن)",
+      "poet_gender_preference": "أنثى",
+      "nsfw": false,
+      "explanation_level": "متوسط",
+      "embedding_prompt": "ابحث عن قصيدة بأسلوب حديث معاصر من البحر وافر بقافية ن تحكي عن الفخر والاعتزاز، العائلة والقبيلة وتعبر عن مشاعر فخر، امتنان، عزة لتلبي هدف احتفال.",
+      "confidence": 3,
+      "ambiguity_level": 3,
+      "context_clarity": 3,
+      "debug_notes": "المعطيات مبنية على بيانات التعريف والأبيات المختارة وقد تحتاج مراجعة بشرية."
+    }
+  }
+]
