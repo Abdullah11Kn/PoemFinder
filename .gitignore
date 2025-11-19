@@ -1,0 +1,10 @@
+__pycache__/
+*.pyc
+.venv/
+.env
+.DS_Store
+chroma_db/
+bm25_index.pkl
+test_chroma_db_annotations/
+test_hybrid_db/
+AraPoems_Dataset.csv

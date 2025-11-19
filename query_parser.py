@@ -1,80 +1,57 @@
 #!/usr/bin/env python3
 """
-Query Parser - Extract ONLY explicitly mentioned metadata from user queries
-Don't guess or hallucinate - only extract what's clearly stated
+Query Parser - Extract metadata using structured LLM output (AnalysisTemplate)
 """
 
 import json
 import requests
 from typing import Dict, Optional, Any
 from csv_indexer import PoemsIndexer
-
+from feelings_analyzer import AnalysisTemplate
+import config
 
 class QueryParser:
-    """Parse user queries to extract ONLY explicit metadata."""
+    """Parse user queries to extract metadata using structured LLM output."""
 
     def __init__(
         self,
         indexer: PoemsIndexer,
-        model_name: str = "iKhalid/ALLaM:7b",
-        ollama_url: str = "http://localhost:11434",
+        model_name: str = config.OLLAMA_MODEL,
+        ollama_url: str = config.OLLAMA_URL,
     ):
-        """
-        Initialize parser with indexer and model.
-
-        Args:
-            indexer: PoemsIndexer instance
-            model_name: Name of Ollama model
-            ollama_url: URL of Ollama server
-        """
         self.indexer = indexer
         self.model_name = model_name
         self.ollama_url = ollama_url
 
     def parse_metadata(self, user_query: str) -> Dict[str, Any]:
         """
-        Extract ONLY explicitly mentioned metadata from query.
-        Don't guess, don't hallucinate - only extract what's clearly stated.
-
-        Returns dict with:
-        - poet: str or None (only if explicitly named)
-        - meter: str or None (only if explicitly mentioned)
-        - era: str or None (only if explicitly mentioned)
-        - type: str or None (only if explicitly mentioned)
-        - query_summary: str (emotional/thematic intent)
+        Extract metadata using AnalysisTemplate schema.
         """
-        prompt = f"""أنت متخصص في تحليل استعلامات الشعر.
-
-IMPORTANT: استخرج ONLY المعلومات التي ذُكرت EXPLICITLY في السؤال.
-لا تخمن، لا تفترض - فقط استخرج ما هو واضح مباشر.
-
-استعلام المستخدم: "{user_query}"
-
-إذا ذُكر الشاعر باسمه مباشرة → استخرج الاسم
-إذا لم يُذكر → ضع null
-
-إذا ذُكر البحر/الوزن باسمه → استخرج الاسم
-إذا لم يُذكر → ضع null
-
-نفس الشيء للعصر والنوع - ONLY إذا ذُكرت explicitly.
-
-أرجع JSON فقط (بدون نص إضافي):
-{{
-  "poet": "اسم الشاعر إذا ذُكر، وإلا null",
-  "meter": "البحر إذا ذُكر، وإلا null",
-  "era": "العصر إذا ذُكر، وإلا null",
-  "type": "نوع القصيدة إذا ذُكر، وإلا null",
-  "query_summary": "ملخص ما يبحث عنه المستخدم عاطفياً وموضوعياً"
-}}"""
+        print("🔍 Parsing query with structured analysis...")
+        
+        # Get the schema from AnalysisTemplate
+        schema = AnalysisTemplate.ollama_format()
+        
+        prompt = f"""
+        Analyze the following user query about Arabic poetry.
+        Extract all relevant metadata, emotions, and preferences.
+        
+        User Query: "{user_query}"
+        
+        Respond ONLY with valid JSON matching the schema.
+        """
 
         try:
-            print("🔍 Parsing query...")
             response = requests.post(
                 f"{self.ollama_url}/api/generate",
                 json={
                     "model": self.model_name,
                     "prompt": prompt,
+                    "format": schema,  # Force structured output
                     "stream": False,
+                    "options": {
+                        "temperature": 0.1  # Low temperature for deterministic extraction
+                    }
                 },
                 timeout=60,
             )
@@ -84,62 +61,72 @@ IMPORTANT: استخرج ONLY المعلومات التي ذُكرت EXPLICITLY �
                 return self._create_default_metadata(user_query)
 
             response_text = response.json().get("response", "")
-
-            # Extract JSON
+            
+            # Parse JSON
             try:
-                start = response_text.find("{")
-                end = response_text.rfind("}") + 1
-                if start >= 0 and end > start:
-                    data = json.loads(response_text[start:end])
-                else:
-                    return self._create_default_metadata(user_query)
+                data = json.loads(response_text)
             except json.JSONDecodeError:
+                print("⚠️  Failed to parse JSON from LLM")
                 return self._create_default_metadata(user_query)
 
-            # Use extracted data directly (trust the AI)
-            return self._process_metadata(data)
+            # Process and map to internal format
+            return self._process_metadata(data, user_query)
 
         except Exception as e:
             print(f"⚠️  Parser error: {e}")
             return self._create_default_metadata(user_query)
 
-    def _process_metadata(self, data: Dict) -> Dict[str, Any]:
-        """Process extracted metadata."""
+    def _process_metadata(self, data: Dict, original_query: str) -> Dict[str, Any]:
+        """
+        Map AnalysisTemplate fields to the system's metadata format.
+        """
+        # Initialize with defaults
         result = {
             "poet": None,
             "poet_found": True,
             "meter": None,
             "era": None,
             "type": None,
-            "query_summary": data.get("query_summary", "بحث عن شعر"),
+            "query_summary": data.get("query_summary", original_query),
+            "full_analysis": data  # Keep the full rich analysis for scoring
         }
 
-        # Only use extracted values, minimal processing
-        poet = data.get("poet")
-        if poet and poet.lower() not in ["null", "none", ""]:
-            # Verify poet exists
-            found_poet = self.indexer.find_poet(poet)
+        # Map Poet (name_mentioned)
+        poet_name = data.get("name_mentioned")
+        if poet_name and poet_name.lower() not in ["null", "none", ""]:
+            found_poet = self.indexer.find_poet(poet_name)
             if found_poet:
                 result["poet"] = found_poet
                 result["poet_found"] = True
             else:
-                result["poet"] = poet
+                result["poet"] = poet_name
                 result["poet_found"] = False
 
-        # Use meter directly if extracted
-        meter = data.get("meter")
-        if meter and meter.lower() not in ["null", "none", ""]:
-            result["meter"] = meter
+        # Map Meter (preferred_bahr)
+        meter = data.get("preferred_bahr")
+        if meter and meter not in ["أيّهما", "غير محدد"]:
+            # Try to find exact meter name in index
+            found_meter = self.indexer.find_meter(meter)
+            if found_meter:
+                result["meter"] = found_meter
 
-        # Use era directly if extracted
-        era = data.get("era")
-        if era and era.lower() not in ["null", "none", ""]:
-            result["era"] = era
+        # Map Era (era_preference)
+        era = data.get("era_preference")
+        if era and era not in ["أيّهما", "غير محدد"]:
+            # Map LLM era names to dataset era names if needed
+            # For now, try direct lookup
+            found_era = self.indexer.find_era(era)
+            if found_era:
+                result["era"] = found_era
 
-        # Use type directly if extracted
-        poem_type = data.get("type")
-        if poem_type and poem_type.lower() not in ["null", "none", ""]:
-            result["type"] = poem_type
+        # Map Type (poem_categories)
+        categories = data.get("poem_categories", [])
+        if categories and categories[0] != "غير محدد":
+            # Just take the first one for strict filtering
+            # In Phase 3 we can support multi-category filtering
+            found_type = self.indexer.find_type(categories[0])
+            if found_type:
+                result["type"] = found_type
 
         return result
 
@@ -152,4 +139,5 @@ IMPORTANT: استخرج ONLY المعلومات التي ذُكرت EXPLICITLY �
             "era": None,
             "type": None,
             "query_summary": query,
+            "full_analysis": {}
         }
