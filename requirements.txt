@@ -1,0 +1,8 @@
+polars
+pandas
+chromadb
+sentence-transformers
+rank-bm25
+requests
+pyarrow
+tqdm

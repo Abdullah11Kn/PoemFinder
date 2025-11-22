@@ -33,7 +33,7 @@ class DataManager:
                 config.DATASET_PATH,
                 ignore_errors=True,  # Handle malformed lines gracefully
                 infer_schema_length=10000
-            )
+            ).with_row_index("poem_id")
             print(f"✅ Loaded {len(self._df)} poems efficiently.")
         except Exception as e:
             print(f"❌ Error loading data: {e}")

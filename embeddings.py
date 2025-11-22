@@ -10,6 +10,12 @@ import numpy as np
 import chromadb
 from sentence_transformers import SentenceTransformer
 import pandas as pd
+import logging
+from tqdm import tqdm
+import config
+
+# Configure logging
+logger = logging.getLogger(__name__)
 
 
 class SemanticSearchEngine:
@@ -17,7 +23,7 @@ class SemanticSearchEngine:
 
     def __init__(
         self,
-        model_name: str = "intfloat/multilingual-e5-large",
+        model_name: str = None,  # Will use config default
         db_path: str = "./chroma_db",
         collection_name: str = "poems"
     ):
@@ -29,14 +35,18 @@ class SemanticSearchEngine:
             db_path: Path to ChromaDB persistent storage
             collection_name: Name of the ChromaDB collection
         """
+        # Use config default if not specified
+        if model_name is None:
+            model_name = config.EMBEDDING_MODEL
+            
         self.model_name = model_name
         self.db_path = db_path
         self.collection_name = collection_name
 
         # Initialize the embedding model
-        print(f"Loading embedding model: {model_name}...")
+        logger.info(f"Loading embedding model: {model_name}...")
         self.model = SentenceTransformer(model_name)
-        print(f"Model loaded. Embedding dimension: {self.model.get_sentence_embedding_dimension()}")
+        logger.info(f"Model loaded. Embedding dimension: {self.model.get_sentence_embedding_dimension()}")
 
         # Initialize ChromaDB with persistent storage (new API)
         os.makedirs(db_path, exist_ok=True)
@@ -80,20 +90,23 @@ class SemanticSearchEngine:
         self,
         poems_df: pd.DataFrame,
         batch_size: int = 100,
-        clear_existing: bool = False
+        clear_existing: bool = False,
+        checkpoint_every: int = 10000
     ) -> int:
         """
-        Index poems into ChromaDB collection.
+        Index poems into ChromaDB collection with progress bars and checkpointing.
 
         Args:
             poems_df: DataFrame with poem data (requires columns: poem_id, first_hemistich, poet, etc.)
             batch_size: Number of poems to embed at once
             clear_existing: Whether to clear existing collection first
+            checkpoint_every: Save progress every N poems
 
         Returns:
             Number of poems indexed
         """
         if clear_existing:
+            logger.warning("Clearing existing collection...")
             self.client.delete_collection(name=self.collection_name)
             self.collection = self.client.get_or_create_collection(
                 name=self.collection_name,
@@ -101,49 +114,71 @@ class SemanticSearchEngine:
             )
 
         total_poems = len(poems_df)
-        print(f"Indexing {total_poems} poems into ChromaDB...")
+        logger.info(f"Indexing {total_poems} poems into ChromaDB...")
 
         indexed_count = 0
+        failed_batches = []
 
-        for batch_start in range(0, total_poems, batch_size):
-            batch_end = min(batch_start + batch_size, total_poems)
-            batch = poems_df.iloc[batch_start:batch_end]
+        # Use tqdm for progress tracking
+        with tqdm(total=total_poems, desc="Indexing poems", unit="poem") as pbar:
+            for batch_start in range(0, total_poems, batch_size):
+                batch_end = min(batch_start + batch_size, total_poems)
+                batch = poems_df.iloc[batch_start:batch_end]
 
-            # Prepare poem texts for embedding
-            poem_texts = batch['first_hemistich'].fillna('').astype(str).tolist()
+                try:
+                    # Prepare poem texts for embedding
+                    poem_texts = batch['first_hemistich'].fillna('').astype(str).tolist()
 
-            # Get poem IDs and metadata
-            poem_ids = [f"poem_{i}" for i in batch.index]
+                    # Get poem IDs and metadata
+                    poem_ids = [f"poem_{i}" for i in batch.index]
 
-            metadatas = []
-            for idx, row in batch.iterrows():
-                metadata = {
-                    'poem_id': str(row.get('poem_id', idx)),
-                    'poet': str(row.get('poet', 'Unknown')),
-                    'meter': str(row.get('meter', 'Unknown')),
-                    'era': str(row.get('era', 'Unknown')),
-                    'rhyme': str(row.get('rhyme', 'Unknown')),
-                    'first_hemistich': str(row.get('first_hemistich', '')),
-                    'second_hemistich': str(row.get('second_hemistich', ''))
-                }
-                metadatas.append(metadata)
+                    metadatas = []
+                    for idx, row in batch.iterrows():
+                        metadata = {
+                            'poem_id': str(row.get('poem_id', idx)),
+                            'poet': str(row.get('poet', 'Unknown')),
+                            'meter': str(row.get('meter', 'Unknown')),
+                            'era': str(row.get('era', 'Unknown')),
+                            'rhyme': str(row.get('rhyme', 'Unknown')),
+                            'first_hemistich': str(row.get('first_hemistich', '')),
+                            'second_hemistich': str(row.get('second_hemistich', ''))
+                        }
+                        metadatas.append(metadata)
 
-            # Embed the batch
-            embeddings = self.embed_texts(poem_texts)
+                    # Embed the batch
+                    embeddings = self.embed_texts(poem_texts)
 
-            # Add to ChromaDB
-            self.collection.add(
-                ids=poem_ids,
-                embeddings=embeddings,
-                metadatas=metadatas
-            )
+                    # Add to ChromaDB
+                    self.collection.add(
+                        ids=poem_ids,
+                        embeddings=embeddings,
+                        metadatas=metadatas
+                    )
 
-            indexed_count += len(batch)
-            if (batch_end) % (batch_size * 5) == 0:
-                print(f"  Indexed {batch_end}/{total_poems} poems...")
+                    indexed_count += len(batch)
+                    pbar.update(len(batch))
 
-        print(f"Successfully indexed {indexed_count} poems.")
+                    # Checkpoint
+                    if indexed_count % checkpoint_every == 0:
+                        self.persist()
+                        logger.info(f"Checkpoint: {indexed_count}/{total_poems} poems indexed")
+
+                except Exception as e:
+                    logger.error(f"Failed to index batch {batch_start}-{batch_end}: {e}")
+                    failed_batches.append((batch_start, batch_end))
+                    # Continue with next batch instead of failing entirely
+                    pbar.update(len(batch))
+                    continue
+
+        # Final persist
+        self.persist()
+        
+        if failed_batches:
+            logger.warning(f"Failed to index {len(failed_batches)} batches: {failed_batches}")
+        
+        logger.info(f"Successfully indexed {indexed_count}/{total_poems} poems.")
         return indexed_count
+
 
     def semantic_search(
         self,
