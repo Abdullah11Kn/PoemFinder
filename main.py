@@ -53,7 +53,7 @@ class EnhancedPoemFinder:
         self.indexer = PoemsIndexer(dataset_path)
         
         # Enable A/B testing with qwen3:8b
-        comparison_models = ['qwen3:8b']  # Add more models here if needed
+        comparison_models = ['qwen3:8b', 'gpt-oss:120b-cloud']  # Add more models here if needed
         self.parser = QueryParser(
             self.indexer, 
             ollama_model, 
@@ -86,7 +86,8 @@ class EnhancedPoemFinder:
         self,
         user_query: str,
         top_k: int = 5,
-        use_hybrid: bool = True
+        use_hybrid: bool = True,
+        preferred_model: str = None
     ) -> Dict:
         """
         Process query through complete pipeline.
@@ -98,7 +99,7 @@ class EnhancedPoemFinder:
         print("-" * 70)
         print(f"User Query: '{user_query}'")
         
-        metadata = self.parser.parse_metadata(user_query, use_comparison=self.use_comparison)
+        metadata = self.parser.parse_metadata(user_query, use_comparison=self.use_comparison, preferred_model=preferred_model)
         
         # Check if comparison mode is active
         if metadata.get('comparison_mode'):

@@ -173,6 +173,9 @@ class HybridSearchEngine:
             best['group_count'] = len(item['all_verses'])
             best['link'] = item['poem_info'].get('link')
             best['poem_title'] = item['poem_info'].get('poem_title')
+            best['البحر'] = item['poem_info'].get('البحر')
+            best['قافية'] = item['poem_info'].get('قافية')
+            best['type_ar'] = item['poem_info'].get('type_ar')
             final_output.append(best)
             
 
@@ -327,8 +330,14 @@ class HybridSearchEngine:
                         candidate_scores.sort(key=lambda x: x[1], reverse=True)
                         best_candidates = candidate_scores[:needed]
                     else:
-                        logger.info("Taking first available candidates from filtered set...")
-                        best_candidates = [(pid, 0.0) for pid in candidate_ids[:needed]]
+                        logger.info("Taking random candidates from filtered set...")
+                        import random
+                        # Shuffle or sample to avoid always showing the same top rows
+                        if len(candidate_ids) > needed:
+                            selected_ids = random.sample(candidate_ids, needed)
+                        else:
+                            selected_ids = candidate_ids
+                        best_candidates = [(pid, 0.0) for pid in selected_ids]
                     
                     target_ids = [c[0] for c in best_candidates]
                     fallback_rows = filtered_df.filter(pl.col('poem_id').is_in(target_ids))
