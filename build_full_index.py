@@ -38,9 +38,15 @@ def build_bm25_index():
         df['second_hemistich'].fill_null("")
     )
     
-    # Tokenize (simple split for now)
-    print("Tokenizing...")
-    tokenized_corpus = [t.split() for t in tqdm(texts_series.to_list(), desc="Tokenizing")]
+    # Tokenize with Arabic normalization
+    print("Tokenizing with Arabic normalization...")
+    from arabic_utils import normalize_arabic
+    
+    # Define tokenizer function
+    def arabic_tokenizer(text):
+        return normalize_arabic(text).split()
+
+    tokenized_corpus = [arabic_tokenizer(t) for t in tqdm(texts_series.to_list(), desc="Tokenizing")]
 
     print("Building BM25 object...")
     bm25 = BM25Okapi(tokenized_corpus)

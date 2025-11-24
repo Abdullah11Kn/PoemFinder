@@ -20,17 +20,18 @@ import config
 class AnalysisTemplate(BaseModel):
     """Structured output for poem analysis (Optimized for Arabic LLMs)."""
     # Core Metadata (Simple names, Arabic descriptions)
-    poet: str = Field(default="", description="اسم الشاعر إن وجد (مثال: المتنبي)")
-    era: str = Field(default="", description="العصر الأدبي (مثال: العصر العباسي)")
-    meter: str = Field(default="", description="بحر القصيدة (مثال: الطويل)")
-    rhyme: str = Field(default="", description="حرف القافية (مثال: م)")
-    category: str = Field(default="", description="غرض القصيدة (مثال: غزل، مدح)")
+    poet: str = Field(default="", description="اسم الشاعر إن وجد (مثال: المتنبي). استخدم نص فارغ \"\" إذا لم يُذكر")
+    era: str = Field(default="", description="العصر الأدبي (مثال: العصر العباسي). استخدم نص فارغ \"\" إذا لم يُذكر")
+    meter: str = Field(default="", description="بحر القصيدة (مثال: الطويل). استخدم نص فارغ \"\" إذا لم يُذكر")
+    rhyme: str = Field(default="", description="حرف القافية (مثال: م). استخدم نص فارغ \"\" إذا لم يُذكر")
+    category: str = Field(default="", description="غرض القصيدة (مثال: غزل، مدح). استخدم نص فارغ \"\" إذا لم يُذكر")
     
     # Search Helpers
-    keywords: List[str] = Field(default_factory=list, description="كلمات مفتاحية للبحث (3-5 كلمات)")
-    embedding_prompt: str = Field(default="", description="وصف دلالي للبحث")
-    emotions: List[str] = Field(default_factory=list, description="المشاعر الموجودة في النص")
-    tone: str = Field(default="", description="نبرة النص (مثال: حزين، فخر)")
+    keywords: List[str] = Field(default_factory=list, description="كلمات مفتاحية للبحث (3-5 كلمات). استخدم قائمة فارغة [] إذا لم توجد")
+    embedding_prompt: str = Field(default="", description="وصف دلالي للبحث. استخدم نص فارغ \"\" إذا لم يُذكر")
+    emotions: List[str] = Field(default_factory=list, description="المشاعر الموجودة في النص. استخدم قائمة فارغة [] إذا لم تُذكر صراحة")
+    tone: str = Field(default="", description="نبرة النص (مثال: حزين، فخر). استخدم نص فارغ \"\" إذا لم تُذكر")
+    alpha: float = Field(default=0.6, description="قيمة التوازن بين البحث الدلالي والبحث بالكلمات (0.0 إلى 1.0). 1.0 يعني بحث دلالي كامل، 0.0 يعني بحث كلمات دقيق.")
 
     @classmethod
     def ollama_format(cls):
@@ -61,20 +62,23 @@ class QueryParser:
         self.ollama_url = ollama_url
         self.comparison_models = comparison_models or []
 
-    def parse_metadata(self, user_query: str, use_comparison: bool = False) -> Dict[str, Any]:
+    def parse_metadata(self, user_query: str, use_comparison: bool = False, preferred_model: str = None) -> Dict[str, Any]:
         """
         Parse query and extract metadata.
         
         Args:
             user_query: User's search query
             use_comparison: If True and comparison_models set, run both models
+            preferred_model: The model to use for the final result
         """
         if use_comparison and self.comparison_models:
-            return self._parse_with_comparison(user_query)
+            return self._parse_with_comparison(user_query, preferred_model)
         else:
-            return self._parse_single_model(user_query, self.model_name)
+            # If specific model requested but no comparison, use it
+            target_model = preferred_model if preferred_model else self.model_name
+            return self._parse_single_model(user_query, target_model)
     
-    def _parse_with_comparison(self, user_query: str) -> Dict[str, Any]:
+    def _parse_with_comparison(self, user_query: str, preferred_model: str = None) -> Dict[str, Any]:
         """
         Run multiple models and return comparison results.
         """
@@ -95,12 +99,21 @@ class QueryParser:
                 print(f"  ⚠️ Model {model} failed: {e}")
                 results[model] = {"error": str(e)}
         
+        # Determine which result to use as primary
+        primary_result = None
+        if preferred_model and preferred_model in results:
+            print(f"\n👉 Using preferred model: {preferred_model}")
+            primary_result = results[preferred_model]
+        else:
+            print(f"\n👉 Using default model: {self.model_name}")
+            primary_result = results[self.model_name]
+
         # Return combined results with comparison flag
         return {
             "comparison_mode": True,
             "models": results,
-            # Use primary model's result as default for backward compatibility
-            **results[self.model_name]
+            # Use selected model's result as default for backward compatibility
+            **primary_result
         }
     
     def _parse_single_model(self, user_query: str, model_name: str) -> Dict[str, Any]:
@@ -114,27 +127,123 @@ class QueryParser:
         prompt = f"""
 تعليمات صارمة: استخرج فقط المعلومات المذكورة صراحة في الاستعلام. لا تفترض أو تستنتج أي شيء.
 
+قاعدة أساسية: اكتب قيمة الحقل بنفس النص الذي استخدمه المستخدم في الاستعلام، بدون إعادة صياغة أو ترجمة أو اختصار (ما عدا حقل embedding_prompt).
+
 الاستعلام: "{user_query}"
 
-استخرج المعلومات التالية فقط إذا ذُكرت صراحة:
-- poet: اسم الشاعر (فقط إذا ذُكر في الاستعلام)
-- era: العصر (فقط إذا ذُكر مثل "العصر العباسي")
-- meter: البحر الشعري (فقط إذا ذُكر)
-- rhyme: القافية - احرف فقط (مثال: إذا قال "قافية اللام" اكتب "ل"، "قافية الميم" اكتب "م")
-- category: الغرض الشعري (فقط إذا ذُكر مثل "غزل" أو "مدح" أو "رثاء")
-- keywords: كلمات مفتاحية من الاستعلام نفسه (ليس من معرفتك عن الموضوع)
-- embedding_prompt: إعادة صياغة بسيطة للاستعلام للبحث الدلالي
-- emotions: المشاعر (فقط إذا ذُكرت صراحة مثل "حزين" أو "فرح")
-- tone: نبرة النص (فقط إذا ذُكرت صراحة)
+استخرج المعلومات التالية:
 
-تحويل أسماء الحروف للقافية:
-اللام → ل، الميم → م، النون → ن، القاف → ق، الباء → ب، الراء → ر، الدال → د، الفاء → ف
+1. poet (اسم الشاعر):
+   - لـ poet انسخ اسم الشاعر من الاستعلام كما هو حرفياً
+   - فقط إذا ذُكر اسم الشاعر في الاستعلام
+   - مثال: إذا قال المستخدم "المتنبي" اكتب "المتنبي"، إذا قال "أبو الطيب المتنبي" اكتب "أبو الطيب المتنبي"
 
-قواعد مهمة:
-1. إذا لم يُذكر شيء، اتركه فارغاً ""
-2. لا تستنتج الغرض من اسم الشاعر (مثلاً: أبو العلاء المعري لا يعني رثاء)
-3. لا تستنتج المشاعر من الموضوع
-4. استخرج فقط ما قاله المستخدم حرفياً
+2. era (العصر):
+   - لـ era انسخ عبارة العصر كما ظهرت في الاستعلام
+   - أمثلة: "العصر الجاهلي"، "العصر العباسي"، "صدر الإسلام"، "العصر الحديث"
+   - لا تترجم أو تختصر
+
+3. meter (البحر الشعري):
+   - لـ meter انسخ اسم البحر كما كتبه المستخدم
+   - أمثلة: "بحر الرجز"، "الرجز"، "الطويل"، "البسيط"
+   - لا تضف أو تحذف كلمة "بحر"
+
+4. category (الغرض الشعري):
+   - لـ category انسخ الغرض كما ذكره المستخدم
+   - أمثلة: "رثاء"، "مدح"، "غزل"، "هجاء"
+   - لا تستنتج الغرض من اسم الشاعر
+
+5. alpha (قيمة التوازن 0.0 - 1.0):
+   - حدد قيمة alpha بناءً على نوع الاستعلام:
+   - 1.0 (بحث دلالي بحت): للبحث عن معاني، مشاعر، أو مواضيع عامة (مثال: "قصيدة عن الحزن"، "شعر عن الشجاعة").
+   - 0.0 (بحث كلمات دقيق): للبحث عن كلمات محددة في نص البيت، أو شطر بيت محدد (مثال: "كلمة سيف"، "شطر بيت...").
+   - 0.5 (متوازن): للبحث المختلط (مثال: "قصيدة حزينة للمتنبي").
+   - ملاحظة: لا تخفض قيمة alpha بسبب القافية أو البحر، لأنها تُعالج بفلتر منفصل.
+
+5. rhyme (القافية):
+   - استخرج حرف القافية فقط
+   - إذا قال "قافية اللام" اكتب "ل"، "قافية الميم" اكتب "م"
+   - تحويل: اللام→ل، الميم→م، النون→ن، القاف→ق، الباء→ب، الراء→ر، الدال→د، الفاء→ف
+
+6. keywords (كلمات مفتاحية):
+   - اختر ٣ إلى ٥ كلمات مفتاحية مهمة من الاستعلام نفسه
+   - ممنوع إضافة كلمات غير موجودة في الاستعلام
+   - ممنوع تكرار الكلمات
+   - تجنّب حروف الجر (في، على، من، إلى...) والضمائر (أنا، أنت، هو...)
+   - ممنوع استخدام الكلمات العامة جداً مثل: "قصيدة"، "شعر"، "أبيات"، "اريد"، "ابغى"، "عن"، "بحر"، "قافية"
+   - ركز على الأسماء والصفات المميزة فقط (مثل: "المتنبي"، "غزل"، "حزين"، "الليل")
+
+7. embedding_prompt (وصف للبحث الدلالي):
+   - أعد صياغة الاستعلام في جملة أو عبارة قصيرة وواضحة (٣–٢٠ كلمة)
+   - احذف عبارات الطلب مثل: «أريد»، «اعطني»، «لو سمحت»، «ممكن»
+   - لا تضف أسماء شعراء أو عصور أو بحور أو أغراض جديدة غير المذكورة في الاستعلام
+   - لا تضف أمثلة أبيات أو معلومات من معرفتك الخاصة
+
+8. emotions (المشاعر):
+   - كلمات تصف شعوراً صريحاً (حزين، سعيد، غاضب، يائس، إلخ)
+   - فقط إذا كتبها المستخدم صراحة
+   - لا تستنتج المشاعر من الموضوع
+
+9. tone (النبرة):
+   - وصف للأسلوب/الصوت فقط إذا طلبه المستخدم صراحة (بنبرة حماسية، بأسلوب ساخر، بأسلوب رسمي)
+   - لا تستنتج النبرة من الموضوع
+
+قواعد التنسيق الصارمة:
+- أجب بكائن JSON واحد فقط (One JSON Object)، بدون أي نص إضافي أو تعليقات أو Markdown.
+- الحقول النصية يجب أن تكون سلاسل نصية JSON (Strings).
+- الحقول القائمة يجب أن تكون مصفوفات نصية JSON (Arrays of Strings).
+
+قواعد القيم الفارغة:
+- للحقول النصية (poet, era, meter, rhyme, category, embedding_prompt, tone): إذا لم يُذكر → استخدم ""
+- للحقول القائمة (keywords, emotions): إذا لم تُذكر → استخدم []
+
+أمثلة توضيحية (Few-Shot Examples):
+
+مثال 1:
+الاستعلام: "ابغا قصيدة للشاعر ابن الزيات بقافية الفاء"
+الإجابة الصحيحة:
+{{
+    "poet": "ابن الزيات",
+    "era": "",
+    "meter": "",
+    "rhyme": "ف",
+    "category": "",
+    "keywords": ["ابن الزيات"],
+    "embedding_prompt": "قصيدة للشاعر ابن الزيات تنتهي بحرف الفاء",
+    "emotions": [],
+    "tone": ""
+}}
+(لاحظ: لم نستنتج العصر العباسي ولا الرثاء. القافية "ف". الكلمات المفتاحية خالية من "قصيدة" و"قافية")
+
+مثال 2:
+الاستعلام: "قصائد حزينة من العصر الجاهلي"
+الإجابة الصحيحة:
+{{
+    "poet": "",
+    "era": "العصر الجاهلي",
+    "meter": "",
+    "rhyme": "",
+    "category": "",
+    "keywords": ["حزينة", "العصر الجاهلي"],
+    "embedding_prompt": "قصائد حزينة تعود للعصر الجاهلي",
+    "emotions": ["حزين"],
+    "tone": ""
+}}
+
+مثال 3:
+الاستعلام: "شعر غزل للمتنبي"
+الإجابة الصحيحة:
+{{
+    "poet": "المتنبي",
+    "era": "",
+    "meter": "",
+    "rhyme": "",
+    "category": "غزل",
+    "keywords": ["غزل", "المتنبي"],
+    "embedding_prompt": "شعر غزل للشاعر المتنبي",
+    "emotions": [],
+    "tone": ""
+}}
 
 أجب بصيغة JSON فقط.
 """
@@ -353,3 +462,53 @@ class QueryParser:
             "query_summary": query,
             "full_analysis": {}
         }
+    def get_raw_answer(self, query: str, model_name: str = None) -> str:
+        """
+        Get a direct raw answer from the LLM for the user's query.
+        
+        Args:
+            query: User's search query
+            model_name: Optional model override
+            
+        Returns:
+            String containing the LLM's detailed answer
+        """
+        target_model = model_name or self.model_name
+        
+        # Enhanced prompt for longer, more detailed responses
+        system_prompt = (
+            "انت باحث متخصص في الشعر العربي. قم بالرد على هذا الطلب بتفصيل:\n"
+            "1. اذكر القصيدة الأقرب للطلب (قصيدة حقيقية فقط)\n"
+            "2. اذكر اسم الشاعر والعصر\n"
+            "3. اكتب بعض الأبيات المميزة من القصيدة\n"
+            "4. قدم نبذة قصيرة عن القصيدة أو سياقها\n\n"
+            "تعليمات صارمة:\n"
+            "- لا تؤلف أي قصيدة من عندك\n"
+            "- فقط القصائد التي قالها الشعراء العرب مسموحة\n"
+            "- اجعل الإجابة مفصلة ومفيدة (200-300 كلمة تقريباً)"
+        )
+        
+        try:
+            payload = {
+                "model": target_model,
+                "messages": [
+                    {"role": "system", "content": system_prompt},
+                    {"role": "user", "content": query}
+                ],
+                "stream": False,
+                "options": {
+                    "temperature": 0.7,  # Slightly creative but grounded
+                    "num_ctx": 8192,  # Increased context window
+                    "num_predict": 512  # Allow longer responses (~200-300 words in Arabic)
+                }
+            }
+            
+            response = requests.post(f"{self.ollama_url}/api/chat", json=payload)
+            response.raise_for_status()
+            
+            result = response.json()
+            return result.get("message", {}).get("content", "")
+            
+        except Exception as e:
+            logger.error(f"Error getting raw answer: {e}")
+            return ""

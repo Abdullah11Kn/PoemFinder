@@ -1,6 +1,6 @@
 """
-Semantic Embeddings Module - Multilingual E5 Large Model with ChromaDB
-This module handles semantic search using pre-trained multilingual embeddings.
+Semantic Embeddings Module - BGE-M3 Model with ChromaDB
+This module handles semantic search using the official BGE-M3 implementation.
 """
 
 import os
@@ -8,7 +8,7 @@ import json
 from typing import List, Dict, Optional, Tuple
 import numpy as np
 import chromadb
-from sentence_transformers import SentenceTransformer
+from FlagEmbedding import BGEM3FlagModel
 import pandas as pd
 import logging
 from tqdm import tqdm
@@ -19,11 +19,11 @@ logger = logging.getLogger(__name__)
 
 
 class SemanticSearchEngine:
-    """Semantic search engine using ChromaDB and multilingual-e5-large embeddings."""
+    """Semantic search engine using ChromaDB and BGE-M3 embeddings."""
 
     def __init__(
         self,
-        model_name: str = None,  # Will use config default
+        model_name: str = None,
         db_path: str = "./chroma_db",
         collection_name: str = "poems"
     ):
@@ -31,7 +31,7 @@ class SemanticSearchEngine:
         Initialize the semantic search engine.
 
         Args:
-            model_name: HuggingFace model ID (multilingual-e5-large)
+            model_name: Model ID (default: BAAI/bge-m3)
             db_path: Path to ChromaDB persistent storage
             collection_name: Name of the ChromaDB collection
         """
@@ -43,12 +43,15 @@ class SemanticSearchEngine:
         self.db_path = db_path
         self.collection_name = collection_name
 
-        # Initialize the embedding model
-        logger.info(f"Loading embedding model: {model_name}...")
-        self.model = SentenceTransformer(model_name)
-        logger.info(f"Model loaded. Embedding dimension: {self.model.get_sentence_embedding_dimension()}")
+        # Initialize the BGE-M3 model (official implementation)
+        logger.info(f"Loading BGE-M3 model: {model_name}...")
+        self.model = BGEM3FlagModel(
+            model_name,
+            use_fp16=True  # Speeds up computation with minimal performance loss
+        )
+        logger.info(f"BGE-M3 model loaded successfully")
 
-        # Initialize ChromaDB with persistent storage (new API)
+        # Initialize ChromaDB with persistent storage
         os.makedirs(db_path, exist_ok=True)
         self.client = chromadb.PersistentClient(path=db_path)
 
@@ -60,7 +63,7 @@ class SemanticSearchEngine:
 
     def embed_text(self, text: str) -> np.ndarray:
         """
-        Embed a single text using the multilingual-e5-large model.
+        Embed a single text using BGE-M3.
 
         Args:
             text: Text to embed
@@ -68,9 +71,12 @@ class SemanticSearchEngine:
         Returns:
             numpy array of embeddings
         """
-        # Add 'query:' prefix for query texts in E5 model (recommended for semantic search)
-        prefixed_text = f"query: {text}" if len(text.split()) > 1 else text
-        return self.model.encode(prefixed_text, convert_to_numpy=True)
+        result = self.model.encode(
+            [text],
+            batch_size=1,
+            max_length=8192
+        )
+        return result['dense_vecs'][0]
 
     def embed_texts(self, texts: List[str]) -> List[np.ndarray]:
         """
@@ -82,9 +88,12 @@ class SemanticSearchEngine:
         Returns:
             List of numpy arrays
         """
-        # Add 'passage:' prefix for document texts in E5 model
-        prefixed_texts = [f"passage: {text}" for text in texts]
-        return self.model.encode(prefixed_texts, convert_to_numpy=True).tolist()
+        result = self.model.encode(
+            texts,
+            batch_size=12,
+            max_length=8192
+        )
+        return result['dense_vecs'].tolist()
 
     def index_poems(
         self,
@@ -126,34 +135,85 @@ class SemanticSearchEngine:
                 batch = poems_df.iloc[batch_start:batch_end]
 
                 try:
-                    # Prepare poem texts for embedding
-                    poem_texts = batch['first_hemistich'].fillna('').astype(str).tolist()
-
-                    # Get poem IDs and metadata
-                    poem_ids = [f"poem_{i}" for i in batch.index]
-
-                    metadatas = []
+                    # Group verses by poem_id
+                    grouped_poems = {}
                     for idx, row in batch.iterrows():
-                        metadata = {
-                            'poem_id': str(row.get('poem_id', idx)),
-                            'poet': str(row.get('poet', 'Unknown')),
-                            'meter': str(row.get('meter', 'Unknown')),
-                            'era': str(row.get('era', 'Unknown')),
-                            'rhyme': str(row.get('rhyme', 'Unknown')),
-                            'first_hemistich': str(row.get('first_hemistich', '')),
-                            'second_hemistich': str(row.get('second_hemistich', ''))
-                        }
-                        metadatas.append(metadata)
+                        pid = str(row.get('poem_id', idx))
+                        if pid not in grouped_poems:
+                            grouped_poems[pid] = {
+                                'verses': [],
+                                'metadata': {
+                                    'poem_id': pid,
+                                    'poet': str(row.get('poet', 'Unknown')),
+                                    'meter': str(row.get('meter', 'Unknown')),
+                                    'era': str(row.get('era', 'Unknown')),
+                                    'rhyme': str(row.get('rhyme', 'Unknown')),
+                                    'type_ar': str(row.get('type_ar', 'Unknown')),
+                                    'poem_title': str(row.get('poem_title', 'Unknown'))
+                                }
+                            }
+                        
+                        # Add verse text
+                        first = str(row.get('first_hemistich', '')).strip()
+                        second = str(row.get('second_hemistich', '')).strip()
+                        verse_text = f"{first} {second}".strip()
+                        if verse_text:
+                            grouped_poems[pid]['verses'].append(verse_text)
 
-                    # Embed the batch
-                    embeddings = self.embed_texts(poem_texts)
+                    # Create enriched documents
+                    ids = []
+                    documents = []
+                    metadatas = []
 
-                    # Add to ChromaDB
-                    self.collection.add(
-                        ids=poem_ids,
-                        embeddings=embeddings,
-                        metadatas=metadatas
-                    )
+                    for pid, data in grouped_poems.items():
+                        meta = data['metadata']
+                        verses = data['verses']
+                        
+                        # Construct Enriched Text (The "Golden" Format)
+                        # Title: ...
+                        # Poet: ...
+                        # Era: ...
+                        # Category: ...
+                        # Text: ...
+                        enriched_text = (
+                            f"Title: {meta['poem_title']}\n"
+                            f"Poet: {meta['poet']}\n"
+                            f"Era: {meta['era']}\n"
+                            f"Category: {meta['type_ar']}\n"
+                            f"Text:\n" + 
+                            "\n".join(verses)
+                        )
+                        
+                        ids.append(pid)
+                        documents.append(enriched_text)
+                        
+                        # Store full metadata for hybrid filtering
+                        metadatas.append({
+                            'poem_id': pid,
+                            'poet': meta['poet'],
+                            'meter': meta['meter'],
+                            'era': meta['era'],
+                            'rhyme': meta['rhyme'],
+                            'type_ar': meta['type_ar'],
+                            'poem_title': meta['poem_title'],
+                            # Store first few lines for preview if needed
+                            'preview': "\n".join(verses[:3]) if verses else ""
+                        })
+
+                    if documents:
+                        # Embed the documents
+                        embeddings = self.embed_texts(documents)
+
+                        # Add to ChromaDB
+                        self.collection.add(
+                            ids=ids,
+                            embeddings=embeddings,
+                            metadatas=metadatas,
+                            documents=documents # Store the text too for debugging/retrieval
+                        )
+
+                        indexed_count += len(ids)
+                        pbar.update(len(batch)) # Update by rows processed, roughly
 
                     indexed_count += len(batch)
                     pbar.update(len(batch))

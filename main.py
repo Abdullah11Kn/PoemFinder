@@ -8,9 +8,11 @@ Phase 2: LLM Analysis (ALLaM) - Metadata + Emotional Analysis
 Phase 3: Hybrid Retrieval - Hard Filtering + Vector Search + Keyword Boost
 """
 
-import json
 import sys
-from typing import Dict, List, Optional
+import os
+import logging
+import time
+from typing import List, Dict, Optional
 import pandas as pd
 import polars as pl
 import config
@@ -53,14 +55,14 @@ class EnhancedPoemFinder:
         self.indexer = PoemsIndexer(dataset_path)
         
         # Enable A/B testing with qwen3:8b
-        comparison_models = ['qwen3:8b']  # Add more models here if needed
+        comparison_models = ['qwen3:8b', 'gpt-oss:120b-cloud']  # Add more models here if needed
         self.parser = QueryParser(
             self.indexer, 
             ollama_model, 
             ollama_url,
             comparison_models=comparison_models
         )
-        self.use_comparison = True  # Set to False to disable comparison
+        self.use_comparison = False  # Disabled - use only user-selected model
 
         # Initialize semantic components if available
         if self.use_semantic:
@@ -86,11 +88,16 @@ class EnhancedPoemFinder:
         self,
         user_query: str,
         top_k: int = 5,
-        use_hybrid: bool = True
+        use_hybrid: bool = True,
+        preferred_model: str = None
     ) -> Dict:
         """
         Process query through complete pipeline.
         """
+        start_time = time.time()
+        print("\n" + "=" * 70)
+        print("🚀 STARTING SEARCH PIPELINE")
+        print("-" * 70)
         use_hybrid = use_hybrid and self.use_semantic
 
         # STAGE 1: Analysis (Common for both pipelines)
@@ -98,7 +105,19 @@ class EnhancedPoemFinder:
         print("-" * 70)
         print(f"User Query: '{user_query}'")
         
-        metadata = self.parser.parse_metadata(user_query, use_comparison=self.use_comparison)
+        # 2. Parse Query (LLM)
+        print("\n🧠 Analyzing Query with LLM...")
+        analysis_start = time.time()
+        metadata = self.parser.parse_metadata(user_query, use_comparison=self.use_comparison, preferred_model=preferred_model)
+        
+        # Get Raw Answer (Parallel or sequential)
+        print("\n💬 Getting Raw Answer...")
+        # The instruction implies `model_name` but `preferred_model` is the parameter here.
+        # Assuming `preferred_model` should be passed if available, otherwise default.
+        raw_answer = self.parser.get_raw_answer(user_query, model_name=preferred_model if preferred_model else self.parser.ollama_model)
+        
+        analysis_duration = time.time() - analysis_start
+        print(f"✅ Analysis complete in {analysis_duration:.2f}s")
         
         # Check if comparison mode is active
         if metadata.get('comparison_mode'):
@@ -106,10 +125,21 @@ class EnhancedPoemFinder:
         else:
             self._display_single_extraction(metadata)
         
-        if use_hybrid:
-            return self._process_hybrid(user_query, metadata, top_k)
+        # 3. Search Pipeline
+        result = {}
+        if use_hybrid: # Use the `use_hybrid` flag determined earlier
+            result = self._process_hybrid(user_query, metadata, top_k)
         else:
-            return self._process_traditional(user_query, metadata, top_k)
+            result = self._process_traditional(user_query, metadata, top_k)
+            
+        # Add raw answer to result
+        result['raw_answer'] = raw_answer
+        
+        total_duration = time.time() - start_time
+        result['execution_time'] = total_duration
+        
+        print(f"\n🏁 Total execution time: {total_duration:.2f}s")
+        return result # Return the result dictionary
     
     def _display_comparison(self, metadata: Dict):
         """Display side-by-side comparison of multiple models."""
@@ -251,16 +281,19 @@ class EnhancedPoemFinder:
             'tone': full_analysis.get('tone')
         }
 
+        # Extract alpha from LLM analysis, default to 0.6 if not found
+        alpha = full_analysis.get('alpha', 0.6)
+
         print("\n🔍 Hybrid Retrieval...")
         print(f"   Search Query: '{llm_output['search_query']}'")
         print(f"   Filters: Poet={llm_output.get('poet') or 'Any'}, Era={llm_output.get('era_preference')}, Type={llm_output.get('poetic_theme') or 'Any'}")
-        print(f"   Alpha: 0.6 (60% semantic, 40% keyword boost)")
+        print(f"   Alpha: {alpha} (Dynamic from LLM)")
         
         try:
             poems = self.hybrid_engine.search(
                 llm_output=llm_output,
                 top_k=top_k,
-                alpha=0.6  # 60% semantic, 40% keyword
+                alpha=alpha
             )
             
             print(f"\n✅ Found {len(poems)} results")

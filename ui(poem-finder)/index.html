@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Qwafi.AI - محرك بحث الشعر العربي</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Amiri:ital,wght@0,400;0,700;1,400;1,700&family=IBM+Plex+Sans+Arabic:wght@100;200;300;400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <script>
+      tailwind.config = {
+        theme: {
+          extend: {
+            fontFamily: {
+              sans: ['"IBM Plex Sans Arabic"', "sans-serif"],
+              poetry: ['"Amiri"', "serif"],
+            },
+            colors: {
+              heritage: {
+                base: "#FDFBF7", // Very warm, light cream/sand
+                paper: "#F2EADD", // Parchment/Aged paper
+                ink: "#3E2723", // Deep Brown/Coffee (instead of black)
+                gold: "#C19A5B", // Antique Gold
+                brown: "#5D4037", // Primary Brand Color (Leather/Earth)
+                accent: "#8D6E63", // Secondary softer brown
+              },
+            },
+            backgroundImage: {
+              pattern:
+                "url('data:image/svg+xml,%3Csvg width=\\'250\\' height=\\'250\\' viewBox=\\'0 0 250 250\\' xmlns=\\'http://www.w3.org/2000/svg\\'%3E%3Cg fill=\\'%23C19A5B\\' fill-opacity=\\'0.15\\' font-family=\\'Amiri, Scheherazade, Traditional Arabic, serif\\' font-weight=\\'bold\\'%3E%3Ctext x=\\'10\\' y=\\'20\\' font-size=\\'12\\' transform=\\'rotate(45, 10, 20)\\'%3E%D8%A7%3C/text%3E%3Ctext x=\\'50\\' y=\\'40\\' font-size=\\'10\\' transform=\\'rotate(-20, 50, 40)\\'%3E%D8%A8%3C/text%3E%3Ctext x=\\'90\\' y=\\'15\\' font-size=\\'14\\' transform=\\'rotate(90, 90, 15)\\'%3E%D8%AC%3C/text%3E%3Ctext x=\\'130\\' y=\\'50\\' font-size=\\'9\\' transform=\\'rotate(-45, 130, 50)\\'%3E%D8%AF%3C/text%3E%3Ctext x=\\'170\\' y=\\'30\\' font-size=\\'12\\' transform=\\'rotate(120, 170, 30)\\'%3E%D9%87%3C/text%3E%3Ctext x=\\'210\\' y=\\'50\\' font-size=\\'11\\' transform=\\'rotate(-90, 210, 50)\\'%3E%D9%88%3C/text%3E%3Ctext x=\\'240\\' y=\\'20\\' font-size=\\'13\\' transform=\\'rotate(30, 240, 20)\\'%3E%D8%B2%3C/text%3E%3Ctext x=\\'30\\' y=\\'80\\' font-size=\\'10\\' transform=\\'rotate(-60, 30, 80)\\'%3E%D8%AD%3C/text%3E%3Ctext x=\\'70\\' y=\\'60\\' font-size=\\'14\\' transform=\\'rotate(15, 70, 60)\\'%3E%D8%B7%3C/text%3E%3Ctext x=\\'110\\' y=\\'90\\' font-size=\\'9\\' transform=\\'rotate(150, 110, 90)\\'%3E%D9%8A%3C/text%3E%3Ctext x=\\'150\\' y=\\'70\\' font-size=\\'12\\' transform=\\'rotate(-20, 150, 70)\\'%3E%D9%83%3C/text%3E%3Ctext x=\\'190\\' y=\\'85\\' font-size=\\'10\\' transform=\\'rotate(45, 190, 85)\\'%3E%D9%84%3C/text%3E%3Ctext x=\\'230\\' y=\\'65\\' font-size=\\'14\\' transform=\\'rotate(-90, 230, 65)\\'%3E%D9%85%3C/text%3E%3Ctext x=\\'10\\' y=\\'130\\' font-size=\\'12\\' transform=\\'rotate(30, 10, 130)\\'%3E%D9%86%3C/text%3E%3Ctext x=\\'50\\' y=\\'110\\' font-size=\\'9\\' transform=\\'rotate(-70, 50, 110)\\'%3E%D8%B3%3C/text%3E%3Ctext x=\\'90\\' y=\\'140\\' font-size=\\'13\\' transform=\\'rotate(10, 90, 140)\\'%3E%D8%B9%3C/text%3E%3Ctext x=\\'130\\' y=\\'120\\' font-size=\\'10\\' transform=\\'rotate(-40, 130, 120)\\'%3E%D9%81%3C/text%3E%3Ctext x=\\'170\\' y=\\'150\\' font-size=\\'12\\' transform=\\'rotate(80, 170, 150)\\'%3E%D8%B5%3C/text%3E%3Ctext x=\\'210\\' y=\\'130\\' font-size=\\'14\\' transform=\\'rotate(-15, 210, 130)\\'%3E%D9%82%3C/text%3E%3Ctext x=\\'250\\' y=\\'110\\' font-size=\\'9\\' transform=\\'rotate(50, 250, 110)\\'%3E%D8%B1%3C/text%3E%3Ctext x=\\'20\\' y=\\'180\\' font-size=\\'12\\' transform=\\'rotate(-20, 20, 180)\\'%3E%D8%B4%3C/text%3E%3Ctext x=\\'60\\' y=\\'160\\' font-size=\\'10\\' transform=\\'rotate(90, 60, 160)\\'%3E%D8%AA%3C/text%3E%3Ctext x=\\'100\\' y=\\'190\\' font-size=\\'14\\' transform=\\'rotate(-50, 100, 190)\\'%3E%D8%AB%3C/text%3E%3Ctext x=\\'140\\' y=\\'170\\' font-size=\\'9\\' transform=\\'rotate(25, 140, 170)\\'%3E%D8%AE%3C/text%3E%3Ctext x=\\'180\\' y=\\'200\\' font-size=\\'12\\' transform=\\'rotate(-65, 180, 200)\\'%3E%D8%B0%3C/text%3E%3Ctext x=\\'220\\' y=\\'180\\' font-size=\\'10\\' transform=\\'rotate(100, 220, 180)\\'%3E%D8%B6%3C/text%3E%3Ctext x=\\'20\\' y=\\'230\\' font-size=\\'14\\' transform=\\'rotate(-10, 20, 230)\\'%3E%D8%B8%3C/text%3E%3Ctext x=\\'60\\' y=\\'210\\' font-size=\\'9\\' transform=\\'rotate(55, 60, 210)\\'%3E%D8%BA%3C/text%3E%3Ctext x=\\'100\\' y=\\'240\\' font-size=\\'12\\' transform=\\'rotate(-35, 100, 240)\\'%3E%D8%A6%3C/text%3E%3Ctext x=\\'140\\' y=\\'220\\' font-size=\\'10\\' transform=\\'rotate(75, 140, 220)\\'%3E%D8%A4%3C/text%3E%3Ctext x=\\'180\\' y=\\'250\\' font-size=\\'13\\' transform=\\'rotate(-85, 180, 250)\\'%3E%D9%89%3C/text%3E%3Ctext x=\\'220\\' y=\\'230\\' font-size=\\'9\\' transform=\\'rotate(40, 220, 230)\\'%3E%D8%A9%3C/text%3E%3Ctext x=\\'35\\' y=\\'35\\' font-size=\\'8\\' transform=\\'rotate(130, 35, 35)\\'%3E%D8%B9%3C/text%3E%3Ctext x=\\'85\\' y=\\'75\\' font-size=\\'9\\' transform=\\'rotate(-120, 85, 75)\\'%3E%D9%86%3C/text%3E%3Ctext x=\\'155\\' y=\\'25\\' font-size=\\'8\\' transform=\\'rotate(60, 155, 25)\\'%3E%D9%82%3C/text%3E%3Ctext x=\\'205\\' y=\\'105\\' font-size=\\'9\\' transform=\\'rotate(-30, 205, 105)\\'%3E%D8%B3%3C/text%3E%3Ctext x=\\'25\\' y=\\'155\\' font-size=\\'8\\' transform=\\'rotate(170, 25, 155)\\'%3E%D9%81%3C/text%3E%3Ctext x=\\'125\\' y=\\'185\\' font-size=\\'9\\' transform=\\'rotate(-80, 125, 185)\\'%3E%D8%B1%3C/text%3E%3Ctext x=\\'195\\' y=\\'215\\' font-size=\\'8\\' transform=\\'rotate(20, 195, 215)\\'%3E%D9%85%3C/text%3E%3Ctext x=\\'235\\' y=\\'15\\' font-size=\\'9\\' transform=\\'rotate(-140, 235, 15)\\'%3E%D9%87%3C/text%3E%3Ctext x=\\'15\\' y=\\'205\\' font-size=\\'8\\' transform=\\'rotate(95, 15, 205)\\'%3E%D8%AD%3C/text%3E%3Ctext x=\\'75\\' y=\\'245\\' font-size=\\'9\\' transform=\\'rotate(-50, 75, 245)\\'%3E%D8%A8%3C/text%3E%3Ctext x=\\'165\\' y=\\'235\\' font-size=\\'8\\' transform=\\'rotate(10, 165, 235)\\'%3E%D8%B7%3C/text%3E%3Ctext x=\\'225\\' y=\\'25\\' font-size=\\'9\\' transform=\\'rotate(-160, 225, 25)\\'%3E%D9%8A%3C/text%3E%3Ctext x=\\'45\\' y=\\'15\\' font-size=\\'11\\' transform=\\'rotate(80, 45, 15)\\'%3E%D8%B6%3C/text%3E%3Ctext x=\\'115\\' y=\\'35\\' font-size=\\'13\\' transform=\\'rotate(-25, 115, 35)\\'%3E%D8%B5%3C/text%3E%3Ctext x=\\'185\\' y=\\'55\\' font-size=\\'10\\' transform=\\'rotate(140, 185, 55)\\'%3E%D8%AB%3C/text%3E%3Ctext x=\\'215\\' y=\\'95\\' font-size=\\'12\\' transform=\\'rotate(-110, 215, 95)\\'%3E%D9%82%3C/text%3E%3Ctext x=\\'55\\' y=\\'125\\' font-size=\\'9\\' transform=\\'rotate(45, 55, 125)\\'%3E%D9%81%3C/text%3E%3Ctext x=\\'95\\' y=\\'195\\' font-size=\\'14\\' transform=\\'rotate(-90, 95, 195)\\'%3E%D8%BA%3C/text%3E%3Ctext x=\\'135\\' y=\\'215\\' font-size=\\'11\\' transform=\\'rotate(65, 135, 215)\\'%3E%D8%B9%3C/text%3E%3C/g%3E%3C/svg%3E')",
+            },
+          },
+        },
+      };
+    </script>
+    <style>
+      body {
+        background-color: #fdfbf7;
+        color: #3e2723;
+      }
+      /* Custom scrollbar */
+      ::-webkit-scrollbar {
+        width: 8px;
+      }
+      ::-webkit-scrollbar-track {
+        background: #fdfbf7;
+      }
+      ::-webkit-scrollbar-thumb {
+        background: #c19a5b;
+        border-radius: 4px;
+      }
+      ::-webkit-scrollbar-thumb:hover {
+        background: #5d4037;
+      }
+
+      /* Selection color */
+      ::selection {
+        background: #5d4037;
+        color: #fdfbf7;
+      }
+    </style>
+    <script type="importmap">
+      {
+        "imports": {
+          "lucide-react": "https://aistudiocdn.com/lucide-react@^0.554.0",
+          "@google/genai": "https://aistudiocdn.com/@google/genai@^1.30.0",
+          "react/": "https://aistudiocdn.com/react@^19.2.0/",
+          "react": "https://aistudiocdn.com/react@^19.2.0",
+          "react-dom/": "https://aistudiocdn.com/react-dom@^19.2.0/"
+        }
+      }
+    </script>
+    <link rel="stylesheet" href="/index.css" />
+  </head>
+  <body class="bg-pattern">
+    <div id="root"></div>
+    <script type="module" src="/index.tsx"></script>
+  </body>
+</html>

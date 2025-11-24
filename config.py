@@ -18,7 +18,7 @@ ANNOTATIONS_PATH = BASE_DIR / "poem_annotations_best.json"
 # Model Settings
 OLLAMA_MODEL = os.getenv("OLLAMA_MODEL", "iKhalid/ALLaM:7b")
 OLLAMA_URL = os.getenv("OLLAMA_URL", "http://localhost:11434")
-EMBEDDING_MODEL = "intfloat/multilingual-e5-large"
+EMBEDDING_MODEL = "BAAI/bge-m3"
 
 # Search Settings
 DEFAULT_TOP_K = 5
