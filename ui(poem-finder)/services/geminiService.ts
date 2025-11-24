@@ -3,7 +3,7 @@ import { Poem } from "../types";
 // Get API URL from environment or use default
 
 
-export const searchPoems = async (query: string, model?: string): Promise<{ poems: Poem[], rawAnswer?: string }> => {
+export const searchPoems = async (query: string, model?: string): Promise<{ poems: Poem[], rawAnswer?: string, interactionId?: string }> => {
   try {
     const API_URL = '/api/search';
     const response = await fetch(API_URL, {
@@ -30,7 +30,8 @@ export const searchPoems = async (query: string, model?: string): Promise<{ poem
 
     return { 
       poems: data.poems || [], 
-      rawAnswer: data.raw_answer 
+      rawAnswer: data.raw_answer,
+      interactionId: data.interaction_id
     };
 
   } catch (error) {
@@ -91,5 +92,35 @@ export const getRawAnswer = async (query: string, model?: string): Promise<strin
     }
     
     throw new Error("حدث خطأ أثناء الحصول على الإجابة. يرجى المحاولة مرة أخرى.");
+  }
+};
+
+export const sendFeedback = async (
+  interactionId: string,
+  feedbackType: 'like' | 'best' | 'copy' | 'all_bad',
+  poemId?: string,
+  feedbackText?: string
+): Promise<void> => {
+  try {
+    const API_URL = '/api/feedback';
+    const response = await fetch(API_URL, {
+      method: 'POST',
+      headers: {
+        'Content-Type': 'application/json',
+      },
+      body: JSON.stringify({
+        interaction_id: interactionId,
+        feedback_type: feedbackType,
+        poem_id: poemId,
+        feedback_text: feedbackText
+      }),
+    });
+
+    if (!response.ok) {
+      throw new Error('Failed to send feedback');
+    }
+  } catch (error) {
+    console.error('Error sending feedback:', error);
+    // Fail silently - we don't want to interrupt user flow
   }
 };

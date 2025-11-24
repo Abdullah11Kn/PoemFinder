@@ -1,9 +1,9 @@
 import React, { useState } from 'react';
 import Header from './components/Header';
 import PoemCard from './components/PoemCard';
-import { searchPoems, getRawAnswer } from './services/geminiService';
+import { searchPoems, getRawAnswer, sendFeedback } from './services/geminiService';
 import { Poem, SearchState } from './types';
-import { Search, Loader2, Sparkles } from 'lucide-react';
+import { Search, Loader2, Sparkles, X } from 'lucide-react';
 import RawAnswerCard from './components/RawAnswerCard';
 
 const App: React.FC = () => {
@@ -18,6 +18,8 @@ const App: React.FC = () => {
   const [selectedModel, setSelectedModel] = useState<string>("iKhalid/ALLaM:7b");
   const [bestResultIndex, setBestResultIndex] = useState<number | null>(null);
   const [likedResults, setLikedResults] = useState<Set<number>>(new Set());
+  const [showBadModal, setShowBadModal] = useState(false);
+  const [badFeedbackText, setBadFeedbackText] = useState('');
 
   const handleSearch = async (e: React.FormEvent) => {
     e.preventDefault();
@@ -43,11 +45,12 @@ const App: React.FC = () => {
       }));
       
       // Wait for full search results
-      const { poems } = await poemsPromise;
+      const { poems, interactionId } = await poemsPromise;
       setState(prev => ({
         ...prev,
         loading: false,
-        results: poems
+        results: poems,
+        interactionId: interactionId
       }));
       
     } catch (err: any) {
@@ -59,16 +62,24 @@ const App: React.FC = () => {
     }
   };
 
-  const handleBestResult = (index: number) => {
+  const handleBestResult = async (index: number) => {
     if (bestResultIndex === index) {
-      setBestResultIndex(null); // Unselect if clicking the same one
+      // Unselect
+      setBestResultIndex(null);
     } else {
+      // Select and send feedback
       setBestResultIndex(index);
-      console.log('Best result selected:', state.results[index]);
+      
+      if (state.interactionId) {
+        const poemId = state.results[index].title; // Use title as ID
+        await sendFeedback(state.interactionId, 'best', poemId);
+      }
     }
   };
 
-  const handleLikeResult = (index: number) => {
+  const handleLikeResult = async (index: number) => {
+    const wasLiked = likedResults.has(index);
+    
     setLikedResults(prev => {
       const newSet = new Set(prev);
       if (newSet.has(index)) {
@@ -76,9 +87,34 @@ const App: React.FC = () => {
       } else {
         newSet.add(index);
       }
-      console.log('Liked results:', Array.from(newSet).map(i => state.results[i].title));
       return newSet;
     });
+    
+    // Send feedback only when liking (not unliking)
+    if (!wasLiked && state.interactionId) {
+      const poemId = state.results[index].title;
+      await sendFeedback(state.interactionId, 'like', poemId);
+    }
+  };
+  
+  const handleCopy = async (index: number) => {
+    if (state.interactionId) {
+      const poemId = state.results[index].title;
+      await sendFeedback(state.interactionId, 'copy', poemId);
+    }
+  };
+  
+  const handleAllBad = () => {
+    setShowBadModal(true);
+  };
+  
+  const submitBadFeedback = async () => {
+    if (state.interactionId) {
+      await sendFeedback(state.interactionId, 'all_bad', undefined, badFeedbackText);
+      setShowBadModal(false);
+      setBadFeedbackText('');
+      alert('شكراً لملاحظاتك! سنعمل على تحسين النتائج.');
+    }
   };
 
   return (
@@ -234,6 +270,7 @@ const App: React.FC = () => {
                                 isLiked={likedResults.has(index)}
                                 onBest={() => handleBestResult(index)}
                                 onLike={() => handleLikeResult(index)}
+                                onCopy={() => handleCopy(index)}
                             />
                         ))}
                         
@@ -242,12 +279,7 @@ const App: React.FC = () => {
                             <p className="text-center text-heritage-ink/60 mb-4 font-medium">كيف كانت النتائج؟</p>
                             <div className="flex justify-center gap-4 flex-wrap">
                                 <button
-                                    onClick={() => {
-                                        console.log('Query:', state.query);
-                                        console.log('Model:', selectedModel);
-                                        console.log('Feedback: All results are bad');
-                                        alert('شكراً لملاحظاتك! سنعمل على تحسين النتائج.');
-                                    }}
+                                    onClick={handleAllBad}
                                     className="flex items-center gap-2 px-6 py-3 bg-red-50 hover:bg-red-100 border border-red-200 text-red-700 rounded-full transition-all font-medium shadow-sm hover:shadow"
                                 >
                                     <span className="text-xl">😞</span>
@@ -279,6 +311,58 @@ const App: React.FC = () => {
             </p>
         </div>
       </footer>
+      
+      {/* Feedback Modal */}
+      {showBadModal && (
+        <div className="fixed inset-0 bg-black/50 flex items-center justify-center z-50 p-4">
+          <div className="bg-white rounded-2xl max-w-lg w-full p-6 shadow-2xl relative">
+            <button
+              onClick={() => {
+                setShowBadModal(false);
+                setBadFeedbackText('');
+              }}
+              className="absolute top-4 right-4 p-2 hover:bg-gray-100 rounded-full transition-colors"
+            >
+              <X size={20} className="text-gray-600" />
+            </button>
+            
+            <h3 className="text-2xl font-bold text-heritage-brown mb-4 font-poetry">
+              ساعدنا في التحسين
+            </h3>
+            
+            <p className="text-heritage-ink/70 mb-4 font-sans">
+              ما الذي كنت تبحث عنه؟ تفاصيل أكثر ستساعدنا على تحس ين النتائج:
+            </p>
+            
+            <textarea
+              value={badFeedbackText}
+              onChange={(e) => setBadFeedbackText(e.target.value)}
+              className="w-full border-2 border-heritage-gold/20 rounded-lg p-4 min-h-32 focus:outline-none focus:border-heritage-gold resize-none font-sans"
+              placeholder="مثلاً: كنت أبحث عن قصيدة حزينة للمتنبي..."
+              dir="rtl"
+            />
+            
+            <div className="flex gap-3 mt-4">
+              <button
+                onClick={submitBadFeedback}
+                className="flex-1 bg-heritage-brown text-white py-3 rounded-full font-semibold hover:bg-heritage-brown/90 transition-colors shadow-md"
+                disabled={!badFeedbackText.trim()}
+              >
+                إرسال الملاحظات
+              </button>
+              <button
+                onClick={() => {
+                  setShowBadModal(false);
+                  setBadFeedbackText('');
+                }}
+                className="px-6 py-3 border border-gray-300 rounded-full font-semibold hover:bg-gray-50 transition-colors"
+              >
+                إلغاء
+              </button>
+            </div>
+          </div>
+        </div>
+      )}
     </div>
   );
 };

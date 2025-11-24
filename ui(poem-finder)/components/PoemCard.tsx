@@ -9,12 +9,18 @@ interface PoemCardProps {
   isLiked?: boolean;
   onBest?: () => void;
   onLike?: () => void;
+  onCopy?: () => void;
 }
 
-const PoemCard: React.FC<PoemCardProps> = ({ poem, index, isBest = false, isLiked = false, onBest, onLike }) => {
+const PoemCard: React.FC<PoemCardProps> = ({ poem, index, isBest = false, isLiked = false, onBest, onLike, onCopy }) => {
   const handleCopy = () => {
     const text = `${poem.title}\n${poem.poet}\n\n${poem.verses.map(v => `${v.first}   ${v.second}`).join('\n')}`;
     navigator.clipboard.writeText(text);
+    
+    // Trigger feedback callback
+    if (onCopy) {
+      onCopy();
+    }
   };
 
   return (

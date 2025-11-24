@@ -21,4 +21,5 @@ export interface SearchState {
   searched: boolean;
   error: string | null;
   rawAnswer?: string;
+  interactionId?: string;
 }

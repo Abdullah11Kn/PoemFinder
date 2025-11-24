@@ -10,6 +10,7 @@ from typing import Dict, List
 import traceback
 
 from main import EnhancedPoemFinder
+from feedback_manager import FeedbackManager
 
 app = Flask(__name__)
 CORS(app)  # Enable CORS for all routes
@@ -18,6 +19,11 @@ CORS(app)  # Enable CORS for all routes
 print("Initializing PoemFinder...")
 finder = EnhancedPoemFinder(use_semantic=True)
 print("PoemFinder ready!")
+
+# Initialize Feedback Manager
+print("Initializing FeedbackManager...")
+feedback_mgr = FeedbackManager(db_path="feedback.db")
+print("FeedbackManager ready!")
 
 
 # Era translations
@@ -171,12 +177,22 @@ def search():
         poems = result.get('poems', [])
         formatted_poems = [format_poem_for_ui(poem) for poem in poems]
         
+        # Log the interaction
+        interaction_id = feedback_mgr.log_interaction(
+            query=query,
+            model=model or "default",
+            metadata=result.get('llm_output', {}),
+            results=poems,
+            raw_answer=result.get('raw_answer', '')
+        )
+        
         return jsonify({
             "status": "success",
             "query": query,
             "poems": formatted_poems,
             "pipeline": result.get('pipeline', 'hybrid'),
-            "raw_answer": result.get('raw_answer', '')
+            "raw_answer": result.get('raw_answer', ''),
+            "interaction_id": interaction_id  # Return ID for frontend to use
         })
     
     except Exception as e:
@@ -239,6 +255,55 @@ def raw_answer():
         return jsonify({
             "status": "error",
             "message": "حدث خطأ أثناء معالجة الطلب. يرجى المحاولة مرة أخرى."
+        }), 500
+
+
+@app.route('/api/feedback', methods=['POST'])
+def feedback():
+    """
+    Receive user feedback.
+    
+    Request:
+    {
+        "interaction_id": "uuid",
+        "feedback_type": "like" | "best" | "copy" | "all_bad",
+        "poem_id": "optional",
+        "feedback_text": "optional text for all_bad"
+    }
+    """
+    try:
+        data = request.get_json()
+        
+        if not data or 'interaction_id' not in data or 'feedback_type' not in data:
+            return jsonify({
+                "status": "error",
+                "message": "Missing required fields"
+            }), 400
+        
+        interaction_id = data['interaction_id']
+        feedback_type = data['feedback_type']
+        poem_id = data.get('poem_id')
+        feedback_text = data.get('feedback_text')
+        
+        # Log the feedback
+        feedback_mgr.log_feedback(
+            interaction_id=interaction_id,
+            feedback_type=feedback_type,
+            poem_id=poem_id,
+            feedback_text=feedback_text
+        )
+        
+        return jsonify({
+            "status": "success",
+            "message": "Feedback received"
+        })
+    
+    except Exception as e:
+        print(f"Error processing feedback: {e}")
+        traceback.print_exc()
+        return jsonify({
+            "status": "error",
+            "message": "Failed to process feedback"
         }), 500
 
 
