@@ -3,7 +3,7 @@ import Header from './components/Header';
 import PoemCard from './components/PoemCard';
 import { searchPoems, getRawAnswer, sendFeedback } from './services/geminiService';
 import { Poem, SearchState } from './types';
-import { Search, Loader2, Sparkles, X } from 'lucide-react';
+import { Search, Loader2, Sparkles, X, Linkedin, Info } from 'lucide-react';
 import RawAnswerCard from './components/RawAnswerCard';
 
 const App: React.FC = () => {
@@ -20,6 +20,8 @@ const App: React.FC = () => {
   const [likedResults, setLikedResults] = useState<Set<number>>(new Set());
   const [showBadModal, setShowBadModal] = useState(false);
   const [badFeedbackText, setBadFeedbackText] = useState('');
+  const [showAboutModal, setShowAboutModal] = useState(false);
+  const [showModelInfo, setShowModelInfo] = useState<string | null>(null);
 
   const handleSearch = async (e: React.FormEvent) => {
     e.preventDefault();
@@ -116,10 +118,27 @@ const App: React.FC = () => {
       alert('شكراً لملاحظاتك! سنعمل على تحسين النتائج.');
     }
   };
+  
+  const handleLogoClick = () => {
+    // Reset to landing page
+    setState({
+      query: '',
+      results: [],
+      loading: false,
+      searched: false,
+      error: null
+    });
+    setBestResultIndex(null);
+    setLikedResults(new Set());
+  };
+  
+  const handleAboutClick = () => {
+    setShowAboutModal(true);
+  };
 
   return (
     <div className="min-h-screen font-sans text-heritage-ink flex flex-col">
-      <Header />
+      <Header onLogoClick={handleLogoClick} onAboutClick={handleAboutClick} />
 
       <main className="flex-grow container mx-auto px-4 pb-20">
         {/* Search Section - Changes layout based on search state */}
@@ -146,45 +165,89 @@ const App: React.FC = () => {
           <form onSubmit={handleSearch} className="w-full max-w-3xl relative group z-10 flex flex-col gap-4">
             
             {/* Model Selector */}
-            <div className="flex justify-center">
-                <div className="inline-flex bg-white/80 backdrop-blur-sm border border-heritage-gold/20 rounded-full p-1 shadow-sm">
-                    <button
-                        type="button"
-                        onClick={() => setSelectedModel("iKhalid/ALLaM:7b")}
-                        className={`px-4 py-1.5 rounded-full text-sm font-medium transition-all duration-300 ${
-                            selectedModel === "iKhalid/ALLaM:7b" 
-                            ? "bg-heritage-brown text-white shadow-sm" 
-                            : "text-heritage-ink/60 hover:text-heritage-brown"
-                        }`}
-                    >
-                        🤖 علاّم (ALLaM)
-                    </button>
-                    <button
-                        type="button"
-                        onClick={() => setSelectedModel("qwen3:8b")}
-                        className={`px-4 py-1.5 rounded-full text-sm font-medium transition-all duration-300 ${
-                            selectedModel === "qwen3:8b" 
-                            ? "bg-heritage-brown text-white shadow-sm" 
-                            : "text-heritage-ink/60 hover:text-heritage-brown"
-                        }`}
-                    >
-                        🧠 Qwen
-                    </button>
-                    <button
-                        type="button"
-                        onClick={() => setSelectedModel("gpt-oss:120b-cloud")}
-                        className={`px-4 py-1.5 rounded-full text-sm font-medium transition-all duration-300 ${
-                            selectedModel === "gpt-oss:120b-cloud" 
-                            ? "bg-heritage-brown text-white shadow-sm" 
-                            : "text-heritage-ink/60 hover:text-heritage-brown"
-                        }`}
-                    >
-                        ☁️ GPT-OSS (Cloud)
-                    </button>
+            {/* Model Selector */}
+            <div className="flex justify-center relative">
+                <div className="inline-flex bg-white/80 backdrop-blur-sm border border-heritage-gold/20 rounded-full p-1 shadow-sm relative z-20">
+                    
+                    {/* ALLaM Button */}
+                    <div className="relative group/model">
+                        <button
+                            type="button"
+                            onClick={() => setSelectedModel("iKhalid/ALLaM:7b")}
+                            className={`flex items-center gap-2 px-4 py-1.5 rounded-full text-sm font-medium transition-all duration-300 ${
+                                selectedModel === "iKhalid/ALLaM:7b" 
+                                ? "bg-heritage-brown text-white shadow-sm" 
+                                : "text-heritage-ink/60 hover:text-heritage-brown"
+                            }`}
+                        >
+                            <span>🤖 علاّم (ALLaM)</span>
+                            <div 
+                                onClick={(e) => {
+                                    e.stopPropagation();
+                                    setShowModelInfo(showModelInfo === "allam" ? null : "allam");
+                                }}
+                                className={`p-0.5 rounded-full hover:bg-white/20 transition-colors ${selectedModel === "iKhalid/ALLaM:7b" ? "text-white/80" : "text-heritage-ink/40"}`}
+                            >
+                                <Info size={14} />
+                            </div>
+                        </button>
+                        
+                        {/* Info Tooltip for ALLaM */}
+                        {showModelInfo === "allam" && (
+                            <div className="absolute top-full mt-3 left-1/2 -translate-x-1/2 w-64 bg-white rounded-xl shadow-xl border border-heritage-gold/20 p-4 text-center z-30 animate-scale-in">
+                                <div className="absolute -top-2 left-1/2 -translate-x-1/2 w-4 h-4 bg-white border-t border-l border-heritage-gold/20 rotate-45"></div>
+                                <h4 className="font-bold text-heritage-brown mb-1">علاّم (ALLaM)</h4>
+                                <p className="text-xs text-heritage-ink/70 leading-relaxed">
+                                    نموذج لغوي عربي متطور تم تدريبه بواسطة الهيئة السعودية للبيانات والذكاء الاصطناعي (سدايا). يتميز بفهم عميق للثقافة والشعر العربي.
+                                </p>
+                            </div>
+                        )}
+                    </div>
+
+                    {/* Qwen Button */}
+                    <div className="relative group/model">
+                        <button
+                            type="button"
+                            onClick={() => setSelectedModel("qwen3:8b")}
+                            className={`flex items-center gap-2 px-4 py-1.5 rounded-full text-sm font-medium transition-all duration-300 ${
+                                selectedModel === "qwen3:8b" 
+                                ? "bg-heritage-brown text-white shadow-sm" 
+                                : "text-heritage-ink/60 hover:text-heritage-brown"
+                            }`}
+                        >
+                            <span>🧠 Qwen</span>
+                            <div 
+                                onClick={(e) => {
+                                    e.stopPropagation();
+                                    setShowModelInfo(showModelInfo === "qwen" ? null : "qwen");
+                                }}
+                                className={`p-0.5 rounded-full hover:bg-white/20 transition-colors ${selectedModel === "qwen3:8b" ? "text-white/80" : "text-heritage-ink/40"}`}
+                            >
+                                <Info size={14} />
+                            </div>
+                        </button>
+
+                        {/* Info Tooltip for Qwen */}
+                        {showModelInfo === "qwen" && (
+                            <div className="absolute top-full mt-3 left-1/2 -translate-x-1/2 w-64 bg-white rounded-xl shadow-xl border border-heritage-gold/20 p-4 text-center z-30 animate-scale-in">
+                                <div className="absolute -top-2 left-1/2 -translate-x-1/2 w-4 h-4 bg-white border-t border-l border-heritage-gold/20 rotate-45"></div>
+                                <h4 className="font-bold text-heritage-brown mb-1">Qwen 2.5</h4>
+                                <p className="text-xs text-heritage-ink/70 leading-relaxed">
+                                    نموذج عالمي قوي من شركة Alibaba، يتميز بأداء عالي في الفهم والتحليل المنطقي، ويدعم العربية بشكل ممتاز.
+                                </p>
+                            </div>
+                        )}
+                    </div>
+
                 </div>
+                
+                {/* Click outside listener to close tooltips */}
+                {showModelInfo && (
+                    <div className="fixed inset-0 z-10" onClick={() => setShowModelInfo(null)}></div>
+                )}
             </div>
 
-            <div className="relative shadow-lg rounded-full transition-shadow duration-300 group-hover:shadow-xl">
+            <div className="relative shadow-lg rounded-full transition-shadow duration-300 group-hover:shadow-xl animate-scale-in">
                 <input
                 type="text"
                 value={state.query}
@@ -193,11 +256,11 @@ const App: React.FC = () => {
                 className="w-full py-5 pr-16 pl-6 text-lg md:text-xl bg-white border-2 border-heritage-gold/20 rounded-full focus:outline-none focus:border-heritage-gold focus:ring-4 focus:ring-heritage-gold/10 transition-all placeholder:text-heritage-ink/30 text-heritage-ink"
                 />
                 
-                <div className="absolute inset-y-0 right-2 flex items-center pr-2">
+                <div className="absolute inset-y-0 right-2 flex items-center pr-2 pointer-events-none">
                      <Search className="text-heritage-gold w-6 h-6" />
                 </div>
 
-                <div className="absolute inset-y-0 left-2 flex items-center">
+                <div className="absolute inset-y-0 left-2 hidden md:flex items-center">
                     <button 
                         type="submit"
                         disabled={state.loading || !state.query.trim()}
@@ -211,6 +274,23 @@ const App: React.FC = () => {
                     </button>
                 </div>
             </div>
+
+            {/* Mobile Search Button */}
+            <button 
+                type="submit"
+                disabled={state.loading || !state.query.trim()}
+                className="md:hidden w-full bg-heritage-brown text-white p-4 rounded-full shadow-lg font-bold text-lg mt-2 flex items-center justify-center gap-2 hover:bg-heritage-brown/90 transition-all active:scale-95 animate-slide-up"
+            >
+                {state.loading ? (
+                    <Loader2 className="animate-spin" size={24} />
+                ) : (
+                    <>
+                        <Search size={20} />
+                        <span>بحث</span>
+                    </>
+                )}
+            </button>
+
           </form>
         </div>
 
@@ -239,7 +319,7 @@ const App: React.FC = () => {
                         <p className="text-red-800 text-lg font-medium">{state.error}</p>
                     </div>
                 ) : state.results.length > 0 ? (
-                    <div className="space-y-8">
+                    <div className="space-y-8 animate-slide-up">
 
 
                         <div className="flex items-center gap-4 mb-8 px-2">
@@ -289,7 +369,7 @@ const App: React.FC = () => {
                         </div>
                     </div>
                 ) : (
-                    <div className="text-center py-24 bg-heritage-paper rounded-3xl border border-dashed border-heritage-gold/30">
+                    <div className="text-center py-24 bg-heritage-paper rounded-3xl border border-dashed border-heritage-gold/30 animate-fade-in">
                         <Sparkles className="mx-auto h-12 w-12 text-heritage-gold/50 mb-4" />
                         <h3 className="text-2xl font-bold text-heritage-brown mb-2">لم نعثر على قصائد مطابقة</h3>
                         <p className="text-heritage-ink/50">حاول البحث بكلمات مختلفة أو عن موضوع أوسع.</p>
@@ -301,13 +381,24 @@ const App: React.FC = () => {
         )}
       </main>
       
-      <footer className="border-t border-heritage-gold/10 py-8 bg-heritage-paper mt-auto">
-        <div className="container mx-auto px-4 text-center">
-            <div className="flex justify-center items-center gap-2 text-heritage-brown font-bold text-lg mb-2 font-poetry">
-                 باحث القوافي
+      <footer className="border-t border-heritage-gold/10 py-8 bg-heritage-paper mt-auto relative overflow-hidden">
+        <div className="absolute inset-0 bg-[url('https://www.transparenttextures.com/patterns/arabesque.png')] opacity-5 pointer-events-none"></div>
+        <div className="container mx-auto px-4 flex flex-col items-center gap-4 relative z-10">
+            
+            <div className="flex items-center gap-6">
+                <a 
+                    href="https://www.linkedin.com/in/abdullah-al-kandari-a363011ba/" 
+                    target="_blank" 
+                    rel="noopener noreferrer"
+                    className="group flex items-center gap-2 px-4 py-2 bg-white border border-heritage-gold/20 rounded-full text-heritage-brown hover:bg-heritage-brown hover:text-white transition-all duration-300 shadow-sm hover:shadow-md"
+                >
+                    <Linkedin size={18} className="group-hover:scale-110 transition-transform" />
+                    <span className="font-medium text-sm">تواصل معنا</span>
+                </a>
             </div>
-            <p className="text-heritage-ink/40 text-sm">
-                جميع الحقوق محفوظة © {new Date().getFullYear()}
+
+            <p className="text-heritage-ink/40 text-sm font-medium">
+                جميع الحقوق محفوظة © {new Date().getFullYear()} Qwafi.AI
             </p>
         </div>
       </footer>
@@ -359,6 +450,91 @@ const App: React.FC = () => {
               >
                 إلغاء
               </button>
+            </div>
+          </div>
+        </div>
+      )}
+      
+      {/* About Modal */}
+      {showAboutModal && (
+        <div className="fixed inset-0 bg-black/60 backdrop-blur-sm flex items-center justify-center z-50 p-4 animate-in fade-in duration-200">
+          <div className="bg-[#FDFBF7] rounded-3xl max-w-2xl w-full p-0 shadow-2xl relative max-h-[85vh] overflow-y-auto border border-heritage-gold/20">
+            
+            {/* Modal Header with Pattern */}
+            <div className="relative bg-heritage-brown text-white p-8 overflow-hidden">
+                <div className="absolute inset-0 bg-[url('https://www.transparenttextures.com/patterns/arabesque.png')] opacity-10"></div>
+                <div className="absolute -bottom-10 -right-10 w-40 h-40 bg-heritage-gold/20 rounded-full blur-3xl"></div>
+                
+                <button
+                  onClick={() => setShowAboutModal(false)}
+                  className="absolute top-4 right-4 p-2 bg-white/10 hover:bg-white/20 rounded-full transition-colors backdrop-blur-md z-10"
+                >
+                  <X size={20} className="text-white" />
+                </button>
+
+                <div className="relative z-10">
+                    <h2 className="text-3xl md:text-4xl font-bold mb-2 font-poetry">
+                    عن Qwafi.AI
+                    </h2>
+                    <p className="text-heritage-gold/90 text-lg font-medium">
+                        حيث يلتقي عبق التراث بذكاء المستقبل
+                    </p>
+                </div>
+            </div>
+            
+            <div className="p-8 space-y-8">
+              
+              {/* Mission Section */}
+              <div className="space-y-4">
+                <p className="text-lg text-heritage-ink/80 leading-relaxed font-medium">
+                  <strong className="text-heritage-brown">Qwafi.AI</strong> ليس مجرد محرك بحث، بل هو رحلة استكشافية في أعماق ديوان العرب. نستخدم أحدث تقنيات الذكاء الاصطناعي لفهم ذائقتك الشعرية والبحث في المعاني والدلالات، لا مجرد الكلمات.
+                </p>
+              </div>
+              
+              {/* Features Grid */}
+              <div className="grid md:grid-cols-2 gap-4">
+                <div className="bg-white p-5 rounded-2xl border border-heritage-gold/10 shadow-sm hover:shadow-md transition-shadow">
+                    <div className="w-10 h-10 bg-heritage-gold/10 rounded-xl flex items-center justify-center text-heritage-brown mb-3">
+                        <Sparkles size={20} />
+                    </div>
+                    <h3 className="font-bold text-heritage-brown mb-1">بحث دلالي عميق</h3>
+                    <p className="text-sm text-heritage-ink/60">يفهم المعنى والمشاعر وراء كلماتك، حتى لو لم تكن دقيقة.</p>
+                </div>
+
+                <div className="bg-white p-5 rounded-2xl border border-heritage-gold/10 shadow-sm hover:shadow-md transition-shadow">
+                    <div className="w-10 h-10 bg-heritage-gold/10 rounded-xl flex items-center justify-center text-heritage-brown mb-3">
+                        <Search size={20} />
+                    </div>
+                    <h3 className="font-bold text-heritage-brown mb-1">مكتبة ضخمة</h3>
+                    <p className="text-sm text-heritage-ink/60">أكثر من 1.4 مليون بيت شعر من العصر الجاهلي وحتى الحديث.</p>
+                </div>
+              </div>
+              
+              {/* Tech Section */}
+              <div className="bg-heritage-paper border border-heritage-gold/20 rounded-2xl p-6 relative overflow-hidden">
+                <div className="absolute top-0 right-0 w-20 h-20 bg-heritage-gold/5 rounded-bl-full"></div>
+                
+                <h3 className="font-bold text-heritage-brown mb-3 flex items-center gap-2">
+                    <span>🛠️</span>
+                    <span>تقنياتنا</span>
+                </h3>
+                <p className="text-heritage-ink/70 text-sm leading-relaxed">
+                  نفتخر باستخدام نماذج لغوية متطورة مثل <strong>ALLaM</strong> و <strong>Qwen</strong>، مدعومة بخوارزميات بحث هجين (Hybrid Search) تجمع بين دقة الكلمات المفتاحية وذكاء البحث المتجهي (Vector Search) لتقديم نتائج لا تضاهى.
+                </p>
+              </div>
+              
+              <div className="pt-4 border-t border-heritage-gold/10 text-center">
+                <p className="text-heritage-ink/40 text-sm font-medium mb-6">
+                  صُنع بكل حب لخدمة لغة الضاد وأهلها 🤍
+                </p>
+                
+                <button
+                  onClick={() => setShowAboutModal(false)}
+                  className="w-full bg-heritage-brown text-white py-4 rounded-xl font-bold hover:bg-heritage-brown/90 transition-all shadow-lg hover:shadow-xl active:scale-[0.98]"
+                >
+                  إغلاق
+                </button>
+              </div>
             </div>
           </div>
         </div>
