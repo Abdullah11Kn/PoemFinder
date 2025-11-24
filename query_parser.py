@@ -31,6 +31,7 @@ class AnalysisTemplate(BaseModel):
     embedding_prompt: str = Field(default="", description="وصف دلالي للبحث. استخدم نص فارغ \"\" إذا لم يُذكر")
     emotions: List[str] = Field(default_factory=list, description="المشاعر الموجودة في النص. استخدم قائمة فارغة [] إذا لم تُذكر صراحة")
     tone: str = Field(default="", description="نبرة النص (مثال: حزين، فخر). استخدم نص فارغ \"\" إذا لم تُذكر")
+    alpha: float = Field(default=0.6, description="قيمة التوازن بين البحث الدلالي والبحث بالكلمات (0.0 إلى 1.0). 1.0 يعني بحث دلالي كامل، 0.0 يعني بحث كلمات دقيق.")
 
     @classmethod
     def ollama_format(cls):
@@ -148,9 +149,16 @@ class QueryParser:
    - لا تضف أو تحذف كلمة "بحر"
 
 4. category (الغرض الشعري):
-   - لـ category انسخ كلمة الغرض كما هي
-   - أمثلة: "غزل"، "مدح"، "رثاء"، "فخر"، "حكمة"
+   - لـ category انسخ الغرض كما ذكره المستخدم
+   - أمثلة: "رثاء"، "مدح"، "غزل"، "هجاء"
    - لا تستنتج الغرض من اسم الشاعر
+
+5. alpha (قيمة التوازن 0.0 - 1.0):
+   - حدد قيمة alpha بناءً على نوع الاستعلام:
+   - 1.0 (بحث دلالي بحت): للبحث عن معاني، مشاعر، أو مواضيع عامة (مثال: "قصيدة عن الحزن"، "شعر عن الشجاعة").
+   - 0.0 (بحث كلمات دقيق): للبحث عن كلمات محددة في نص البيت، أو شطر بيت محدد (مثال: "كلمة سيف"، "شطر بيت...").
+   - 0.5 (متوازن): للبحث المختلط (مثال: "قصيدة حزينة للمتنبي").
+   - ملاحظة: لا تخفض قيمة alpha بسبب القافية أو البحر، لأنها تُعالج بفلتر منفصل.
 
 5. rhyme (القافية):
    - استخرج حرف القافية فقط
@@ -454,3 +462,53 @@ class QueryParser:
             "query_summary": query,
             "full_analysis": {}
         }
+    def get_raw_answer(self, query: str, model_name: str = None) -> str:
+        """
+        Get a direct raw answer from the LLM for the user's query.
+        
+        Args:
+            query: User's search query
+            model_name: Optional model override
+            
+        Returns:
+            String containing the LLM's detailed answer
+        """
+        target_model = model_name or self.model_name
+        
+        # Enhanced prompt for longer, more detailed responses
+        system_prompt = (
+            "انت باحث متخصص في الشعر العربي. قم بالرد على هذا الطلب بتفصيل:\n"
+            "1. اذكر القصيدة الأقرب للطلب (قصيدة حقيقية فقط)\n"
+            "2. اذكر اسم الشاعر والعصر\n"
+            "3. اكتب بعض الأبيات المميزة من القصيدة\n"
+            "4. قدم نبذة قصيرة عن القصيدة أو سياقها\n\n"
+            "تعليمات صارمة:\n"
+            "- لا تؤلف أي قصيدة من عندك\n"
+            "- فقط القصائد التي قالها الشعراء العرب مسموحة\n"
+            "- اجعل الإجابة مفصلة ومفيدة (200-300 كلمة تقريباً)"
+        )
+        
+        try:
+            payload = {
+                "model": target_model,
+                "messages": [
+                    {"role": "system", "content": system_prompt},
+                    {"role": "user", "content": query}
+                ],
+                "stream": False,
+                "options": {
+                    "temperature": 0.7,  # Slightly creative but grounded
+                    "num_ctx": 8192,  # Increased context window
+                    "num_predict": 512  # Allow longer responses (~200-300 words in Arabic)
+                }
+            }
+            
+            response = requests.post(f"{self.ollama_url}/api/chat", json=payload)
+            response.raise_for_status()
+            
+            result = response.json()
+            return result.get("message", {}).get("content", "")
+            
+        except Exception as e:
+            logger.error(f"Error getting raw answer: {e}")
+            return ""

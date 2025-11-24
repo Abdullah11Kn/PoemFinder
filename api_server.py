@@ -175,7 +175,8 @@ def search():
             "status": "success",
             "query": query,
             "poems": formatted_poems,
-            "pipeline": result.get('pipeline', 'hybrid')
+            "pipeline": result.get('pipeline', 'hybrid'),
+            "raw_answer": result.get('raw_answer', '')
         })
     
     except Exception as e:
@@ -184,6 +185,60 @@ def search():
         return jsonify({
             "status": "error",
             "message": "حدث خطأ أثناء البحث. يرجى المحاولة مرة أخرى."
+        }), 500
+
+
+@app.route('/api/raw-answer', methods=['POST'])
+def raw_answer():
+    """
+    Get raw LLM answer only (fast endpoint).
+    
+    Request:
+    {
+        "query": "search query here",
+        "model": "model name" (optional)
+    }
+    
+    Response:
+    {
+        "status": "success",
+        "query": "user query",
+        "raw_answer": "LLM response"
+    }
+    """
+    try:
+        data = request.get_json()
+        
+        if not data or 'query' not in data:
+            return jsonify({
+                "status": "error",
+                "message": "يرجى تقديم استعلام البحث"
+            }), 400
+        
+        query = data['query'].strip()
+        model = data.get('model')
+        
+        if not query:
+            return jsonify({
+                "status": "error",
+                "message": "استعلام البحث فارغ"
+            }), 400
+        
+        # Get raw answer only (fast)
+        raw_answer = finder.parser.get_raw_answer(query, model_name=model)
+        
+        return jsonify({
+            "status": "success",
+            "query": query,
+            "raw_answer": raw_answer
+        })
+    
+    except Exception as e:
+        print(f"Error getting raw answer: {e}")
+        traceback.print_exc()
+        return jsonify({
+            "status": "error",
+            "message": "حدث خطأ أثناء معالجة الطلب. يرجى المحاولة مرة أخرى."
         }), 500
 
 

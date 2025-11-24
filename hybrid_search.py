@@ -10,6 +10,7 @@ import numpy as np
 from rank_bm25 import BM25Okapi
 from embeddings import SemanticSearchEngine
 from data_manager import data_manager
+from arabic_utils import normalize_arabic
 import config
 import polars as pl
 import logging
@@ -293,7 +294,7 @@ class HybridSearchEngine:
             filtered_results = []
             for res in vector_results:
                 try:
-                    pid = int(res['id'])
+                    pid = str(res['poem_id']) # Ensure string ID
                     if pid in valid_ids:
                         filtered_results.append(res)
                 except:
@@ -311,22 +312,30 @@ class HybridSearchEngine:
                 found_ids = set()
                 for res in vector_results:
                     try:
-                        found_ids.add(int(res['id']))
+                        found_ids.add(str(res['poem_id']))
                     except:
                         pass
                 
-                candidate_ids = [pid for pid in filtered_df['poem_id'].to_list() if pid not in found_ids]
+                candidate_ids = [pid for pid in filtered_df['poem_id'].to_list() if str(pid) not in found_ids]
                 
                 if candidate_ids:
                     best_candidates = []
                     if self.enable_bm25 and self.bm25 and keywords:
                         logger.info("Ranking fallback candidates by BM25...")
-                        keyword_tokens = " ".join(keywords).split()
+                        # Use Arabic tokenizer for query
+                        keyword_tokens = normalize_arabic(" ".join(keywords)).split()
+                        
                         all_scores = self.bm25.get_scores(keyword_tokens)
                         candidate_scores = []
                         for pid in candidate_ids:
-                            if pid < len(all_scores):
-                                candidate_scores.append((pid, all_scores[pid]))
+                            # Assuming pid maps to index directly for now (simplified)
+                            # In reality, we need a map. For now, let's assume poem_id is index-based
+                            try:
+                                idx = int(str(pid).replace('poem_', ''))
+                                if idx < len(all_scores):
+                                    candidate_scores.append((pid, all_scores[idx]))
+                            except:
+                                pass
                         candidate_scores.sort(key=lambda x: x[1], reverse=True)
                         best_candidates = candidate_scores[:needed]
                     else:
@@ -354,7 +363,8 @@ class HybridSearchEngine:
                             'rhyme': row.get('rhyme'),
                             'قافية': row.get('قافية'),
                             'similarity_score': 0.1,
-                            'fallback': True
+                            'fallback': True,
+                            'combined_score': 0.1
                         }
                         vector_results.append(res)
                     logger.info(f"Added {len(fallback_rows)} fallback poems.")

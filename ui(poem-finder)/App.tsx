@@ -1,9 +1,10 @@
 import React, { useState } from 'react';
 import Header from './components/Header';
 import PoemCard from './components/PoemCard';
-import { searchPoems } from './services/geminiService';
+import { searchPoems, getRawAnswer } from './services/geminiService';
 import { Poem, SearchState } from './types';
 import { Search, Loader2, Sparkles } from 'lucide-react';
+import RawAnswerCard from './components/RawAnswerCard';
 
 const App: React.FC = () => {
   const [state, setState] = useState<SearchState>({
@@ -15,20 +16,40 @@ const App: React.FC = () => {
   });
 
   const [selectedModel, setSelectedModel] = useState<string>("iKhalid/ALLaM:7b");
+  const [bestResultIndex, setBestResultIndex] = useState<number | null>(null);
+  const [likedResults, setLikedResults] = useState<Set<number>>(new Set());
 
   const handleSearch = async (e: React.FormEvent) => {
     e.preventDefault();
     if (!state.query.trim()) return;
 
-    setState(prev => ({ ...prev, loading: true, searched: true, error: null, results: [] }));
+    // Reset state
+    setState(prev => ({ ...prev, loading: true, searched: true, error: null, results: [], rawAnswer: undefined }));
+    setBestResultIndex(null);
+    setLikedResults(new Set());
 
     try {
-      const poems = await searchPoems(state.query, selectedModel);
+      // Phase 1: Get raw answer first (fast ~5-10s)
+      const rawAnswerPromise = getRawAnswer(state.query, selectedModel);
+      
+      // Phase 2: Full search (slow ~30-60s) - start in parallel
+      const poemsPromise = searchPoems(state.query, selectedModel);
+      
+      // Show raw answer as soon as it arrives
+      const rawAnswer = await rawAnswerPromise;
+      setState(prev => ({
+        ...prev,
+        rawAnswer: rawAnswer
+      }));
+      
+      // Wait for full search results
+      const { poems } = await poemsPromise;
       setState(prev => ({
         ...prev,
         loading: false,
         results: poems
       }));
+      
     } catch (err: any) {
       setState(prev => ({
         ...prev,
@@ -36,6 +57,28 @@ const App: React.FC = () => {
         error: err.message || "حدث خطأ غير متوقع"
       }));
     }
+  };
+
+  const handleBestResult = (index: number) => {
+    if (bestResultIndex === index) {
+      setBestResultIndex(null); // Unselect if clicking the same one
+    } else {
+      setBestResultIndex(index);
+      console.log('Best result selected:', state.results[index]);
+    }
+  };
+
+  const handleLikeResult = (index: number) => {
+    setLikedResults(prev => {
+      const newSet = new Set(prev);
+      if (newSet.has(index)) {
+        newSet.delete(index);
+      } else {
+        newSet.add(index);
+      }
+      console.log('Liked results:', Array.from(newSet).map(i => state.results[i].title));
+      return newSet;
+    });
   };
 
   return (
@@ -136,14 +179,33 @@ const App: React.FC = () => {
         </div>
 
         {/* Results Section */}
-        {state.searched && !state.loading && (
+        {state.searched && (
             <div className="max-w-4xl mx-auto transition-opacity duration-500 opacity-100 animate-fade-in-up">
+                {/* Raw Answer Card - Show immediately when available */}
+                {state.rawAnswer && (
+                    <RawAnswerCard answer={state.rawAnswer} />
+                )}
+                
+                {/* Loading Indicator for Qwafi.AI Search */}
+                {state.loading && state.rawAnswer && (
+                    <div className="flex items-center justify-center gap-4 my-12 px-2 py-8">
+                       <Loader2 className="animate-spin text-heritage-gold" size={24} />
+                       <span className="text-heritage-brown/70 font-medium">
+                         Qwafi.AI يبحث عن أفضل القصائد...
+                       </span>
+                    </div>
+                )}
+                
+                {!state.loading && (
+                <>
                 {state.error ? (
                     <div className="text-center py-12 bg-red-50 rounded-2xl border border-red-100">
                         <p className="text-red-800 text-lg font-medium">{state.error}</p>
                     </div>
                 ) : state.results.length > 0 ? (
                     <div className="space-y-8">
+
+
                         <div className="flex items-center gap-4 mb-8 px-2">
                            <div className="h-px bg-heritage-gold/20 flex-grow"></div>
                            <span className="text-heritage-brown/70 font-medium bg-heritage-gold/10 px-4 py-1 rounded-full text-sm border border-heritage-gold/10">
@@ -152,9 +214,47 @@ const App: React.FC = () => {
                            <div className="h-px bg-heritage-gold/20 flex-grow"></div>
                         </div>
                         
+                        {/* Qwafi.AI Results Separator */}
+                        <div className="flex items-center gap-4 my-12 px-2">
+                           <div className="h-px bg-gradient-to-r from-transparent via-heritage-gold/40 to-transparent flex-grow"></div>
+                           <div className="flex items-center gap-3 bg-gradient-to-r from-heritage-brown to-heritage-gold text-white px-6 py-3 rounded-full shadow-md">
+                             <Sparkles size={20} className="animate-pulse" />
+                             <span className="font-bold text-sm md:text-base">نتائج Qwafi.AI</span>
+                             <Sparkles size={20} className="animate-pulse" />
+                           </div>
+                           <div className="h-px bg-gradient-to-r from-transparent via-heritage-gold/40 to-transparent flex-grow"></div>
+                        </div>
+                        
                         {state.results.map((poem, index) => (
-                            <PoemCard key={index} poem={poem} index={index} />
+                            <PoemCard 
+                                key={index} 
+                                poem={poem} 
+                                index={index}
+                                isBest={bestResultIndex === index}
+                                isLiked={likedResults.has(index)}
+                                onBest={() => handleBestResult(index)}
+                                onLike={() => handleLikeResult(index)}
+                            />
                         ))}
+                        
+                        {/* Feedback Section */}
+                        <div className="mt-12 pt-8 border-t border-heritage-gold/20">
+                            <p className="text-center text-heritage-ink/60 mb-4 font-medium">كيف كانت النتائج؟</p>
+                            <div className="flex justify-center gap-4 flex-wrap">
+                                <button
+                                    onClick={() => {
+                                        console.log('Query:', state.query);
+                                        console.log('Model:', selectedModel);
+                                        console.log('Feedback: All results are bad');
+                                        alert('شكراً لملاحظاتك! سنعمل على تحسين النتائج.');
+                                    }}
+                                    className="flex items-center gap-2 px-6 py-3 bg-red-50 hover:bg-red-100 border border-red-200 text-red-700 rounded-full transition-all font-medium shadow-sm hover:shadow"
+                                >
+                                    <span className="text-xl">😞</span>
+                                    <span>جميع النتائج سيئة</span>
+                                </button>
+                            </div>
+                        </div>
                     </div>
                 ) : (
                     <div className="text-center py-24 bg-heritage-paper rounded-3xl border border-dashed border-heritage-gold/30">
@@ -162,6 +262,8 @@ const App: React.FC = () => {
                         <h3 className="text-2xl font-bold text-heritage-brown mb-2">لم نعثر على قصائد مطابقة</h3>
                         <p className="text-heritage-ink/50">حاول البحث بكلمات مختلفة أو عن موضوع أوسع.</p>
                     </div>
+                )}
+                </>
                 )}
             </div>
         )}

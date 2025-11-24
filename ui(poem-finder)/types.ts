@@ -20,4 +20,5 @@ export interface SearchState {
   loading: boolean;
   searched: boolean;
   error: string | null;
+  rawAnswer?: string;
 }

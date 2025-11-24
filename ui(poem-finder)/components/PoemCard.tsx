@@ -5,9 +5,13 @@ import { User, Clock, Copy } from 'lucide-react';
 interface PoemCardProps {
   poem: Poem;
   index: number;
+  isBest?: boolean;
+  isLiked?: boolean;
+  onBest?: () => void;
+  onLike?: () => void;
 }
 
-const PoemCard: React.FC<PoemCardProps> = ({ poem, index }) => {
+const PoemCard: React.FC<PoemCardProps> = ({ poem, index, isBest = false, isLiked = false, onBest, onLike }) => {
   const handleCopy = () => {
     const text = `${poem.title}\n${poem.poet}\n\n${poem.verses.map(v => `${v.first}   ${v.second}`).join('\n')}`;
     navigator.clipboard.writeText(text);
@@ -48,12 +52,6 @@ const PoemCard: React.FC<PoemCardProps> = ({ poem, index }) => {
                         <span>{poem.rhyme}</span>
                     </span>
                 )}
-                {poem.category && (
-                    <span className="flex items-center gap-2 bg-heritage-base px-3 md:px-4 py-1.5 rounded-full border border-heritage-gold/10" title="الغرض">
-                        <span className="text-heritage-gold text-lg leading-none">🏷️</span>
-                        <span>{poem.category}</span>
-                    </span>
-                )}
             </div>
             
              <p className="text-heritage-ink/60 text-xs md:text-sm max-w-2xl font-sans mt-2 px-2">
@@ -81,13 +79,37 @@ const PoemCard: React.FC<PoemCardProps> = ({ poem, index }) => {
         </div>
         
         {/* Footer Actions */}
-        <div className="mt-8 md:mt-10 flex justify-center border-t border-heritage-gold/10 pt-6">
+        <div className="mt-8 md:mt-10 flex justify-center gap-3 border-t border-heritage-gold/10 pt-6 flex-wrap">
             <button 
               onClick={handleCopy}
-              className="flex items-center gap-2 text-heritage-gold hover:text-heritage-brown transition-colors px-6 py-2 rounded-full hover:bg-heritage-brown/5 font-sans border border-transparent hover:border-heritage-gold/20" 
+              className="flex items-center gap-2 text-heritage-gold hover:text-heritage-brown transition-colors px-4 py-2 rounded-full hover:bg-heritage-brown/5 font-sans border border-transparent hover:border-heritage-gold/20" 
             >
-                <Copy size={18} />
-                <span className="font-medium">نسخ القصيدة</span>
+                <Copy size={16} />
+                <span className="font-medium text-sm">نسخ</span>
+            </button>
+            
+            <button 
+              onClick={onLike}
+              className={`flex items-center gap-2 transition-all px-4 py-2 rounded-full font-sans border ${
+                isLiked 
+                  ? 'bg-blue-50 border-blue-300 text-blue-700' 
+                  : 'border-transparent hover:border-blue-200 text-blue-600 hover:text-blue-700 hover:bg-blue-50'
+              }`}
+            >
+                <span className="text-lg">{isLiked ? '👍' : '👍🏻'}</span>
+                <span className="font-medium text-sm">أعجبتني النتيجة</span>
+            </button>
+            
+            <button 
+              onClick={onBest}
+              className={`flex items-center gap-2 transition-all px-4 py-2 rounded-full font-sans border ${
+                isBest 
+                  ? 'bg-yellow-50 border-yellow-400 text-yellow-700 shadow-md' 
+                  : 'border-transparent hover:border-yellow-300 text-yellow-600 hover:text-yellow-700 hover:bg-yellow-50'
+              }`}
+            >
+                <span className="text-lg">{isBest ? '⭐' : '☆'}</span>
+                <span className="font-medium text-sm">أفضل نتيجة</span>
             </button>
         </div>
       </div>
