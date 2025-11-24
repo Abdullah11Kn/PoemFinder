@@ -26,9 +26,10 @@ const Header: React.FC<HeaderProps> = ({ onLogoClick, onAboutClick }) => {
       <div className="flex items-center gap-3">
         <button 
           onClick={onAboutClick}
-          className="px-5 py-2 text-heritage-brown hover:bg-heritage-brown/5 rounded-lg font-medium transition-colors border border-heritage-gold/20 hover:border-heritage-gold"
+          className="px-6 py-2.5 text-heritage-brown bg-white hover:bg-heritage-brown hover:text-white rounded-full font-bold transition-all duration-300 border border-heritage-gold/30 shadow-sm hover:shadow-md active:scale-95 flex items-center gap-2"
         >
-          عن الموقع
+          <span className="text-lg">✨</span>
+          <span>عن الموقع</span>
         </button>
       </div>
     </header>
