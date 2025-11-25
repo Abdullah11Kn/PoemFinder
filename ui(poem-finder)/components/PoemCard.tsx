@@ -25,10 +25,10 @@ const PoemCard: React.FC<PoemCardProps> = ({ poem, index, isBest = false, isLike
 
   return (
     <div 
-      className="bg-white border border-heritage-gold/20 rounded-2xl p-4 md:p-10 shadow-sm hover:shadow-lg transition-all duration-300 relative overflow-hidden group mb-12"
+      className="bg-white border border-heritage-gold/20 rounded-2xl p-4 md:p-10 shadow-sm hover:shadow-xl transition-all duration-500 relative overflow-hidden group mb-12 hover:scale-[1.01] hover:border-heritage-gold/40"
     >
       {/* Decorative corner */}
-      <div className="absolute top-0 left-0 w-24 h-24 bg-gradient-to-br from-heritage-gold/10 to-transparent rounded-br-full pointer-events-none"></div>
+      <div className="absolute top-0 left-0 w-24 h-24 bg-gradient-to-br from-heritage-gold/10 to-transparent rounded-br-full pointer-events-none transition-all duration-500 group-hover:scale-150 group-hover:from-heritage-gold/20"></div>
       
       <div className="relative z-10">
         {/* Header */}

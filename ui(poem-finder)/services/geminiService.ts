@@ -66,8 +66,17 @@ export const getRawAnswer = async (query: string, model?: string): Promise<strin
     });
 
     if (!response.ok) {
-      const errorData = await response.json().catch(() => ({}));
-      throw new Error(errorData.message || 'حدث خطأ أثناء الحصول على الإجابة');
+      let errorMessage = 'حدث خطأ أثناء الحصول على الإجابة';
+      try {
+        const errorData = await response.json();
+        errorMessage = errorData.message || errorMessage;
+      } catch (e) {
+        // If JSON parse fails, try to get text
+        const text = await response.text().catch(() => '');
+        console.error(`API Error (${response.status}):`, text);
+        errorMessage = `خطأ في الخادم (${response.status})`;
+      }
+      throw new Error(errorMessage);
     }
 
     const data = await response.json();

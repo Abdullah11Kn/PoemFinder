@@ -17,10 +17,10 @@ const RawAnswerCard: React.FC<RawAnswerCardProps> = ({ answer }) => {
 
       <div className="relative z-10">
         <div className="flex items-center gap-3 mb-4 border-b border-heritage-gold/10 pb-4">
-          <div className="p-2 bg-heritage-gold/10 rounded-full">
-            <Sparkles size={20} className="text-heritage-gold" />
+          <div className="p-2 bg-gradient-to-br from-heritage-gold/20 to-heritage-brown/10 rounded-full">
+            <Sparkles size={20} className="text-heritage-brown" />
           </div>
-          <h3 className="text-xl font-bold text-heritage-brown font-poetry">
+          <h3 className="text-xl font-bold text-transparent bg-clip-text bg-gradient-to-r from-heritage-brown to-heritage-gold font-poetry">
             إجابة الذكاء الاصطناعي
           </h3>
         </div>

@@ -189,8 +189,8 @@ const App: React.FC = () => {
                             onClick={() => setSelectedModel("iKhalid/ALLaM:7b")}
                             className={`flex items-center gap-2 px-4 py-1.5 rounded-full text-sm font-medium transition-all duration-300 ${
                                 selectedModel === "iKhalid/ALLaM:7b" 
-                                ? "bg-heritage-brown text-white shadow-sm" 
-                                : "text-heritage-ink/60 hover:text-heritage-brown"
+                                ? "bg-gradient-to-r from-heritage-brown to-heritage-accent text-white shadow-md" 
+                                : "text-heritage-ink/60 hover:text-heritage-brown hover:bg-heritage-gold/5"
                             }`}
                         >
                             <span>🤖 علاّم (ALLaM)</span>
@@ -224,8 +224,8 @@ const App: React.FC = () => {
                             onClick={() => setSelectedModel("qwen3:8b")}
                             className={`flex items-center gap-2 px-4 py-1.5 rounded-full text-sm font-medium transition-all duration-300 ${
                                 selectedModel === "qwen3:8b" 
-                                ? "bg-heritage-brown text-white shadow-sm" 
-                                : "text-heritage-ink/60 hover:text-heritage-brown"
+                                ? "bg-gradient-to-r from-heritage-brown to-heritage-accent text-white shadow-md" 
+                                : "text-heritage-ink/60 hover:text-heritage-brown hover:bg-heritage-gold/5"
                             }`}
                         >
                             <span>🧠 Qwen3</span>
@@ -260,7 +260,7 @@ const App: React.FC = () => {
                 )}
             </div>
 
-            <div className="relative shadow-lg rounded-full transition-shadow duration-300 group-hover:shadow-xl animate-scale-in">
+            <div className="relative shadow-lg rounded-full transition-all duration-300 group-hover:shadow-xl animate-scale-in group-hover:-translate-y-1">
                 <input
                 type="text"
                 value={state.query}
@@ -277,12 +277,15 @@ const App: React.FC = () => {
                     <button 
                         type="submit"
                         disabled={state.loading || !state.query.trim()}
-                        className="bg-heritage-brown text-white p-3 rounded-full hover:bg-heritage-brown/90 disabled:opacity-50 disabled:cursor-not-allowed transition-colors shadow-md"
+                                                className="bg-gradient-to-r from-heritage-brown to-heritage-accent hover:from-heritage-gold hover:to-heritage-brown text-white p-3 rounded-full disabled:opacity-50 disabled:cursor-not-allowed transition-all shadow-md hover:shadow-lg active:scale-95 flex items-center gap-2"
                     >
                         {state.loading ? (
                             <Loader2 className="animate-spin" size={24} />
                         ) : (
-                            <span className="font-bold px-2">بحث</span>
+                            <>
+                                <span className="font-bold">بحث</span>
+                                <Search size={18} className="text-white/90" />
+                            </>
                         )}
                     </button>
                 </div>
@@ -292,7 +295,7 @@ const App: React.FC = () => {
             <button 
                 type="submit"
                 disabled={state.loading || !state.query.trim()}
-                className="md:hidden w-full bg-heritage-brown text-white p-4 rounded-full shadow-lg font-bold text-lg mt-2 flex items-center justify-center gap-2 hover:bg-heritage-brown/90 transition-all active:scale-95 animate-slide-up"
+                className="md:hidden w-full bg-gradient-to-r from-heritage-brown to-heritage-accent hover:from-heritage-gold hover:to-heritage-brown text-white p-4 rounded-full shadow-lg font-bold text-lg mt-2 flex items-center justify-center gap-2 transition-all active:scale-95 animate-slide-up"
             >
                 {state.loading ? (
                     <Loader2 className="animate-spin" size={24} />
@@ -310,18 +313,66 @@ const App: React.FC = () => {
         {/* Results Section */}
         {state.searched && (
             <div className="max-w-4xl mx-auto transition-opacity duration-500 opacity-100 animate-fade-in-up">
-                {/* Raw Answer Card - Show immediately when available */}
+                {/* 1. Waiting for Raw Answer State */}
+                {state.loading && !state.rawAnswer && (
+                    <div className="flex flex-col items-center justify-center py-20 animate-fade-in text-center">
+                        <div className="relative mb-6">
+                            <div className="absolute inset-0 bg-heritage-gold/20 rounded-full animate-ping"></div>
+                            <div className="relative bg-white p-4 rounded-full border border-heritage-gold/30 shadow-sm">
+                                <Loader2 className="animate-spin text-heritage-brown" size={32} />
+                            </div>
+                        </div>
+                        <h3 className="text-xl font-bold text-heritage-brown mb-2">جاري الاتصال بالنموذج اللغوي...</h3>
+                        <p className="text-heritage-ink/60 max-w-md">
+                            ننتظر الإجابة الأولية من النموذج. قد تستغرق بضع ثوانٍ حسب سرعة جهازك.
+                        </p>
+                    </div>
+                )}
+
+                {/* 2. Raw Answer Received (Waiting for RAG) */}
                 {state.rawAnswer && (
-                    <RawAnswerCard answer={state.rawAnswer} />
+                    <div className="animate-slide-up">
+                        {/* Context Banner */}
+                        {state.loading && (
+                            <div className="bg-amber-50 border border-amber-200 rounded-xl p-4 mb-6 flex items-start gap-3 animate-fade-in">
+                                <div className="p-2 bg-amber-100 rounded-full text-amber-700 shrink-0">
+                                    <Info size={18} />
+                                </div>
+                                <div>
+                                    <h4 className="font-bold text-amber-800 mb-1">هذه إجابة أولية (Raw Output)</h4>
+                                    <p className="text-sm text-amber-700/80 leading-relaxed">
+                                        هذا ما يعتقده النموذج قبل البحث في المصادر. قد يحتوي على معلومات غير دقيقة أو "هلوسة".
+                                        <br />
+                                        <span className="font-bold">جاري الآن البحث في المصادر الموثوقة لتصحيح النتائج...</span>
+                                    </p>
+                                </div>
+                            </div>
+                        )}
+
+                        <RawAnswerCard answer={state.rawAnswer} />
+                    </div>
                 )}
                 
-                {/* Loading Indicator for Qwafi.AI Search */}
+                {/* 3. Loading Indicator for RAG Search (Progress) */}
                 {state.loading && state.rawAnswer && (
-                    <div className="flex items-center justify-center gap-4 my-12 px-2 py-8">
-                       <Loader2 className="animate-spin text-heritage-gold" size={24} />
-                       <span className="text-heritage-brown/70 font-medium">
-                         Qwafi.AI يبحث عن أفضل القصائد...
-                       </span>
+                    <div className="mt-8 bg-white border border-heritage-gold/20 rounded-2xl p-6 shadow-sm animate-pulse">
+                        <div className="flex items-center gap-4">
+                            <div className="p-3 bg-heritage-gold/10 rounded-full">
+                                <Sparkles className="animate-spin-slow text-heritage-gold" size={24} />
+                            </div>
+                            <div className="flex-1 space-y-2">
+                                <div className="flex justify-between items-center">
+                                    <span className="font-bold text-heritage-brown">Qwafi.AI يبحث عن القصائد...</span>
+                                    <span className="text-xs text-heritage-ink/40">جاري المعالجة</span>
+                                </div>
+                                <div className="h-2 bg-heritage-gold/10 rounded-full overflow-hidden">
+                                    <div className="h-full bg-heritage-gold/60 w-2/3 animate-progress-indeterminate rounded-full"></div>
+                                </div>
+                                <p className="text-sm text-heritage-ink/50">
+                                    نقوم الآن بمطابقة إجابة النموذج مع أكثر من 1.4 مليون بيت شعر لضمان الدقة.
+                                </p>
+                            </div>
+                        </div>
                     </div>
                 )}
                 

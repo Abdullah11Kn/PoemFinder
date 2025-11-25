@@ -145,7 +145,7 @@ def search():
     }
     """
     try:
-        data = request.get_json()
+        data = request.get_json(silent=True)
         
         if not data or 'query' not in data:
             return jsonify({
@@ -223,7 +223,7 @@ def raw_answer():
     }
     """
     try:
-        data = request.get_json()
+        data = request.get_json(silent=True)
         
         if not data or 'query' not in data:
             return jsonify({
@@ -243,6 +243,12 @@ def raw_answer():
         # Get raw answer only (fast)
         raw_answer = finder.parser.get_raw_answer(query, model_name=model)
         
+        if not raw_answer:
+            return jsonify({
+                "status": "error",
+                "message": "فشل النموذج في توليد إجابة. يرجى المحاولة مرة أخرى أو تغيير النموذج."
+            }), 500
+
         return jsonify({
             "status": "success",
             "query": query,
