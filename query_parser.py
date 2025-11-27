@@ -462,6 +462,32 @@ class QueryParser:
             "query_summary": query,
             "full_analysis": {}
         }
+    def _strip_thinking_tags(self, text: str) -> str:
+        """
+        Remove thinking tags and internal reasoning from LLM output.
+        
+        Args:
+            text: Raw LLM response
+            
+        Returns:
+            Cleaned text without thinking tags
+        """
+        if not text:
+            return text
+            
+        # Remove <thinking>...</thinking> tags and their content
+        text = re.sub(r'<thinking>.*?</thinking>', '', text, flags=re.DOTALL | re.IGNORECASE)
+        
+        # Remove other common chain-of-thought markers
+        text = re.sub(r'<thought>.*?</thought>', '', text, flags=re.DOTALL | re.IGNORECASE)
+        text = re.sub(r'\[thinking\].*?\[/thinking\]', '', text, flags=re.DOTALL | re.IGNORECASE)
+        
+        # Clean up extra whitespace
+        text = re.sub(r'\n\s*\n\s*\n', '\n\n', text)  # Replace multiple newlines with double newline
+        text = text.strip()
+        
+        return text
+    
     def get_raw_answer(self, query: str, model_name: str = None) -> str:
         """
         Get a direct raw answer from the LLM for the user's query.
@@ -471,7 +497,7 @@ class QueryParser:
             model_name: Optional model override
             
         Returns:
-            String containing the LLM's detailed answer
+            String containing the LLM's detailed answer (with thinking tags removed)
         """
         target_model = model_name or self.model_name
         
@@ -507,7 +533,10 @@ class QueryParser:
             response.raise_for_status()
             
             result = response.json()
-            return result.get("message", {}).get("content", "")
+            raw_content = result.get("message", {}).get("content", "")
+            
+            # Strip thinking tags before returning
+            return self._strip_thinking_tags(raw_content)
             
         except Exception as e:
             logger.error(f"Error getting raw answer: {e}")

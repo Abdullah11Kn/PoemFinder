@@ -8,3 +8,6 @@ bm25_index.pkl
 test_chroma_db_annotations/
 test_hybrid_db/
 AraPoems_Dataset.csv
+*.log
+*.db
+.claude/

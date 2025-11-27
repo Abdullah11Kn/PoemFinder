@@ -37,6 +37,31 @@ python3 build_full_index.py 3
 
 _(Option 3 builds both the Keyword Index and Vector Database)_
 
+### Running the UI
+
+The project includes a modern React UI located in the `ui(poem-finder)` directory.
+
+**Prerequisites:**
+- Node.js (v18 or higher recommended)
+- NPM (comes with Node.js)
+
+**Steps:**
+1. Navigate to the UI directory:
+   ```bash
+   cd ui(poem-finder)
+   ```
+2. Install dependencies:
+   ```bash
+   npm install
+   ```
+3. Start the development server:
+   ```bash
+   npm run dev
+   ```
+4. Open your browser at `http://localhost:5173`
+
+*Note: Make sure the API server is running (`python api_server.py`) in a separate terminal.*
+
 ## Project Structure & File Descriptions
 
 Here is a detailed explanation of what each file in the project does:
