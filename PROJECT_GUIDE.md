@@ -42,7 +42,7 @@ _(Option 3 builds both the Keyword Index and Vector Database)_
 Here is a detailed explanation of what each file in the project does:
 
 ### 🚀 Core Application
-- **`main_enhanced.py`**: The enhanced main entry point. It runs the interactive loop, handles user input, coordinates the search pipeline, and displays the final results (including fetching full poem text) with improved scoring and display logic.
+- **`main.py`**: The main entry point. It runs the interactive loop, handles user input, coordinates the search pipeline, and displays the final results (including fetching full poem text) with improved scoring and display logic.
 - **`config.py`**: Central configuration file. Stores all file paths, model names (e.g., "iKhalid/ALLaM:7b"), search parameters, and bilingual column mappings. Change settings here to affect the whole app.
 
 ### 🧠 Logic & Intelligence
