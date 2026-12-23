@@ -1,67 +1,139 @@
-# PoemFinder - AI-Powered Arabic Poem Search
+# 📜 Qwafi.AI (PoemFinder) - Project Guide
 
-## Overview
+**Qwafi.AI** is an intelligent, full-stack web application for searching Arabic poetry. It combines the power of Large Language Models (LLMs) with traditional search methods to understand the *meaning* and *feeling* behind a user's query, not just keywords.
 
-PoemFinder is an advanced search engine for Arabic poetry that combines **Traditional Search** (filtering by poet, era, meter) with **Semantic AI Search** (searching by meaning, emotion, and rhyme).
+---
 
-It uses a **Hybrid Pipeline** to deliver the best results:
+## 🏗️ Architecture
 
-1.  **Understanding**: An LLM (ALLaM) analyzes your query to extract metadata (Poet, Era, Rhyme) and keywords.
-2.  **Filtering**: It strictly filters the dataset (e.g., only "Abbasid" era poems).
-3.  **Vector Search**: It finds poems with similar _meaning_ using a Vector Database (ChromaDB).
-4.  **Grouping**: It groups individual verses into full poems for display.
+The project is built as a modern **Hybrid App**:
 
-## How to Run
+### 1. Frontend (UI)
+- **Tech**: React 19, TypeScript, Vite, Tailwind CSS.
+- **Location**: `ui(poem-finder)/`
+- **Features**:
+  - **Responsive Design**: Mobile-first layout with smooth animations.
+  - **Progressive Loading**: Shows raw LLM answer first, then full poem results.
+  - **Feedback System**: Users can Like, Copy, or Report results.
+  - **Dedicated About Page**: Immersive storytelling page.
 
-### Prerequisites
+### 2. Backend (API)
+- **Tech**: Python, Flask.
+- **Location**: `api_server.py`
+- **Features**:
+  - **Hybrid Search**: Combines Vector Search (ChromaDB) + Keyword Search (BM25).
+  - **LLM Integration**: Connects to local Ollama instances (ALLaM, Qwen).
+  - **Feedback Loop**: Stores user interactions in SQLite (`feedback.db`) for future fine-tuning.
 
-- Python 3.10+
-- Dependencies installed (`pip install -r requirements.txt`)
-- Ollama running locally (for AI analysis)
+### 3. AI & Data
+- **LLMs**: `iKhalid/ALLaM:7b` (Saudi) and `qwen3:8b` (Alibaba).
+- **Embeddings**: `BAAI/bge-m3` for state-of-the-art Arabic semantic understanding.
+- **Dataset**: 1.4M+ verses from the `AraPoems_Dataset.csv`.
 
-### Start the Program
+---
 
-Run the main script to enter the interactive search mode:
+## 🎯 Problem & Solution
 
+### The Challenge
+Searching for Arabic poetry is difficult because:
+1.  **Semantic Gap**: Traditional search fails if you don't know the exact words (e.g., searching for "sadness" won't find poems that express grief without using the word "sad").
+2.  **Morphology**: Arabic is complex; a single root word has many forms, confusing standard keyword search.
+3.  **Privacy & Cost**: Using cloud APIs (like OpenAI) for millions of poems is expensive and exposes private data.
+
+### The Solution: Hybrid RAG (Retrieval-Augmented Generation)
+We solved this by building a **Local RAG System**:
+1.  **Hybrid Search**: We combine **Vector Search** (for meaning) with **BM25** (for keywords) to get the best of both worlds.
+2.  **Local Intelligence**: We use **Ollama** to run powerful open-source models (ALLaM, Qwen) locally on your GPU, ensuring privacy and zero cost.
+3.  **Agentic Workflow**: The system doesn't just search; it "thinks" about your query to extract metadata (Poet, Era, Emotion) before searching.
+
+---
+
+## 📖 The Story
+
+It started with a simple frustration. I love Arabic poetry, but I found myself constantly struggling to find specific verses. I would remember a feeling, a metaphor, or a fragmented line, but traditional search engines failed me. They needed exact keywords, but poetry is about *meaning*, not just words.
+
+I realized that if I could teach a machine to understand the "soul" of the poem—the sadness in a eulogy, the pride in a battle hymn—I could unlock the entire history of Arabic literature.
+
+That's when the idea hit me: **Why not use AI?**
+
+I didn't just want a chatbot that hallucinates; I wanted a grounded, accurate search engine that uses AI to *understand* my query and then retrieves the *real* text from a trusted database. This journey led me to explore RAG, Vector Databases, and Local LLMs, turning a personal annoyance into a cutting-edge technical solution.
+
+---
+
+## 🎓 Learning Journey & Goals
+
+This project serves as a practical masterclass in modern AI engineering, covering:
+
+### 1. RAG (Retrieval-Augmented Generation)
+- **Goal**: Learn how to connect an LLM to a private dataset.
+- **Implementation**: We built a pipeline that retrieves relevant poems from a CSV and feeds them to the LLM to generate an answer.
+
+### 2. Local LLMs & Inference
+- **Goal**: Understand how to run and optimize AI models on consumer hardware.
+- **Implementation**: We integrated **Ollama** to run quantized models (7B/8B parameters) efficiently, avoiding cloud dependency.
+
+### 3. Vector Databases & Embeddings
+- **Goal**: Learn how machines "understand" meaning.
+- **Implementation**: We used **ChromaDB** and **BGE-M3** embeddings to convert poetic verses into mathematical vectors for semantic search.
+
+### 4. Full-Stack AI Integration
+- **Goal**: Bridge the gap between Python AI scripts and modern Web UIs.
+- **Implementation**: We built a **Flask API** to serve the AI logic and a **React Frontend** to provide a polished user experience.
+
+---
+
+## 🚀 How to Run (Development)
+
+You need **two terminal windows** open to run the full stack.
+
+### Terminal 1: Backend
 ```bash
-python3 main.py
+# Activate your virtual environment if you have one
+python api_server.py
 ```
+*Runs on `http://localhost:8000`*
 
-### Rebuilding the Index
-
-If you modify the dataset or need to rebuild the search indices:
-
+### Terminal 2: Frontend
 ```bash
-python3 build_full_index.py 3
+cd "ui(poem-finder)"
+npm run dev
 ```
+*Runs on `http://localhost:5173`*
 
-_(Option 3 builds both the Keyword Index and Vector Database)_
+---
 
-## Project Structure & File Descriptions
+## 🌟 Key Features
 
-Here is a detailed explanation of what each file in the project does:
+1.  **Semantic Search**: Understands "sad poem about loss" and finds relevant verses even if they don't contain those exact words.
+2.  **Raw LLM Answer**: Provides a direct, conversational answer from the AI model alongside the search results.
+3.  **Feedback Loop**:
+    - **Explicit**: "Like" and "Best Result" buttons.
+    - **Implicit**: Tracking "Copy" actions.
+    - **Negative**: "All Bad" modal for detailed user feedback.
+4.  **Model Selector**: Switch between **ALLaM** (Specialized in Arabic culture) and **Qwen** (Strong logic) on the fly.
 
-### 🚀 Core Application
-- **`main_enhanced.py`**: The enhanced main entry point. It runs the interactive loop, handles user input, coordinates the search pipeline, and displays the final results (including fetching full poem text) with improved scoring and display logic.
-- **`config.py`**: Central configuration file. Stores all file paths, model names (e.g., "iKhalid/ALLaM:7b"), search parameters, and bilingual column mappings. Change settings here to affect the whole app.
+---
 
-### 🧠 Logic & Intelligence
-- **`query_parser.py`**: The "Brain" of the operation. It uses the LLM (via Ollama) to analyze your query and extract metadata (Poet, Era, Meter, Rhyme, Emotions). It features a robust hybrid merge strategy with confidence scoring and rule-based fallbacks.
-- **`hybrid_search.py`**: The "Engine". It orchestrates the search process with enhanced robustness:
-    1.  **Validation**: Sanitizes LLM output to prevent crashes.
-    2.  **Hard Filtering**: Filters the dataset by Poet/Era/Rhyme.
-    3.  **Vector Search**: Finds poems with similar meaning using ChromaDB.
-    4.  **Keyword Boosting**: Ranks results using BM25 (keyword matching) with optimized edge-case handling.
-    5.  **Grouping**: Groups individual verses into full poems.
-- **`embeddings.py`**: Manages the Vector Database (ChromaDB). Handles loading the embedding model (`intfloat/multilingual-e5-large`) and converting text into vectors. Now includes **progress bars (tqdm)** and **checkpointing** for reliable indexing.
-- **`csv_indexer.py`**: A helper module that handles the "Traditional" search logic. Now features a **unified 3-level fallback** (Exact -> Case-insensitive -> Partial) for finding poets and metadata, ensuring consistent and accurate lookups.
+## 📂 Key Files & Structure
 
-### 💾 Data Management
-- **`data_manager.py`**: A Singleton class that efficiently loads the huge CSV dataset (2M+ poems) into memory using **Polars** (a super-fast DataFrame library). It ensures the data is loaded only once.
-- **`AraPoems_Dataset.csv`**: The massive source dataset containing over 2 million Arabic poem verses.
-- **`chroma_db/`**: The folder containing the pre-computed Vector Index (the "Semantic Brain").
-- **`bm25_index.pkl`**: The pre-computed Keyword Index (for fast keyword matching).
+### Backend
+- **`api_server.py`**: The Flask API entry point.
+- **`query_parser.py`**: The "Brain". Uses LLM to extract metadata (Poet, Era, Emotion) from queries.
+- **`hybrid_search.py`**: The "Engine". Orchestrates Vector + Keyword search.
+- **`feedback_manager.py`**: Manages the SQLite database for user feedback.
+- **`data_manager.py`**: Efficiently loads the massive CSV dataset using Polars.
 
-### 🛠️ Tools & Setup
-- **`build_full_index.py`**: A utility script to rebuild the indices. Run this if you change the dataset. It builds both the Vector Index (ChromaDB) and the Keyword Index (BM25).
-- **`requirements.txt`**: Lists all the Python libraries required to run the project.
+### Frontend (`ui(poem-finder)/`)
+- **`App.tsx`**: Main application logic and routing.
+- **`services/geminiService.ts`**: API client for communicating with the backend.
+- **`components/`**:
+  - **`PoemCard.tsx`**: Displays individual poems with metadata.
+  - **`AboutPage.tsx`**: The "About Us" page.
+  - **`RawAnswerCard.tsx`**: Displays the direct LLM response.
+
+---
+
+## 🌍 Deployment
+
+- **Local Sharing**: See `LOCAL_DEPLOYMENT_GUIDE.md` for sharing via Ngrok.
+- **Production**: See `DEPLOYMENT_CHECKLIST.md` for Docker and Cloud setup.
